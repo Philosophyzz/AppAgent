@@ -1,0 +1,317 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Note-App</h1>
+  </header>
+
+  <main>
+    <section id="note-list-section" data-role="note-list">
+      <header>
+        <h2>笔记列表</h2>
+      </header>
+      <aside>
+        <button id="new-note-btn" data-role="new-note">新建笔记</button>
+      </aside>
+      <div id="notes-container" data-role="notes-container"></div>
+    </section>
+
+    <section id="note-editor-section" data-role="note-editor" style="display:none;">
+      <header>
+        <h2>编辑笔记</h2>
+      </header>
+      <div id="editor-content" data-role="editor-content"></div>
+      <footer>
+        <button id="save-note-btn" data-role="save-note">保存</button>
+        <button id="delete-note-btn" data-role="delete-note">删除</button>
+        <button id="cancel-edit-btn" data-role="cancel-edit">取消</button>
+      </footer>
+    </section>
+
+    <section id="export-section" data-role="export-settings" style="display:none;">
+      <header>
+        <h2>导出笔记</h2>
+      </header>
+      <div id="export-form" data-role="export-form">
+        <label for="export-format">格式：</label>
+        <select id="export-format" data-role="export-format">
+          <option value="txt">.txt</option>
+          <option value="md">.md</option>
+          <option value="pdf">.pdf</option>
+        </select>
+        <button id="export-btn" data-role="export">导出</button>
+      </div>
+    </section>
+
+    <section id="confirmation-dialog-section" data-role="confirmation-dialog" style="display:none;">
+      <header>
+        <h2>确认操作</h2>
+      </header>
+      <div id="dialog-message" data-role="dialog-message"></div>
+      <footer>
+        <button id="confirm-btn" data-role="confirm">确认</button>
+        <button id="cancel-dialog-btn" data-role="cancel">取消</button>
+      </footer>
+    </section>
+  </main>
+
+  <footer>
+
+=== Output ===
+```css
+:root {
+  --bg: #f9f9f9;
+  --accent: #e0e0e0;
+  --text: #333;
+  --text-light: #666;
+  --border: #ddd;
+  --primary: #4a6fa5;
+  --primary-hover: #3a5a80;
+  --danger: #e74c3c;
+  --danger-hover: #c0392b;
+  --success: #27ae60;
+  --success-hover: #219653;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 1rem;
+}
+
+header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h1, h2 {
+  font-weight: 500;
+}
+
+h1 {
+  font-size: 1.8rem;
+  color: var(--text);
+}
+
+h2 {
+  font-size: 1.4rem;
+  color: var(--text-light);
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+section {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+section header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+section header h2 {
+  font-size: 1.3rem;
+}
+
+aside {
+  margin-bottom: 1rem;
+}
+
+button {
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  background-color: var(--primary);
+}
+
+button[data-role="delete-note"] {
+  background-color: var(--danger);
+}
+
+button[data-role="delete-note"]:hover {
+  background-color: var(--danger-hover);
+}
+
+button[data-role="save-note"] {
+  background-color: var(--success);
+}
+
+button[data-role="save-note"]:hover {
+  background-color: var(--success-hover);
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  background-color: #fff;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(74, 111, 165, 0.2);
+}
+
+#notes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.note-card {
+  background-color: var(--accent);
+  border-radius: 6px;
+  padding: 1rem;
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.note-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+}
+
+.note-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.note-card p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+  gap: 0.5rem;
+}
+
+#export-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+#export-form label {
+  font-weight: 500;
+  margin-right: 0.5rem;
+}
+
+#export-form select {
+  flex: 1;
+  min-width: 120px;
+}
+
+#export-form button {
+  flex-shrink: 0;
+}
+
+#dialog-message {
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  color: var(--text-light);
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0.5rem;
+  }
+
+  section {
+    padding: 1rem;
+  }
+
+  #notes-container {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  #export-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #export-form select {
+    width: 100%;
+  }
+
+  #export-form button {
+    width: 100%;
+  }
+
+  header {
+    margin-bottom: 1rem;
+  }
+}
+```

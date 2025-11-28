@@ -1,0 +1,246 @@
+=== Prompt ===
+请根据以下 meta.json 的功能需求，对 HTML、CSS、JS 代码进行修复，
+确保每个功能都有对应的交互元素和逻辑函数。
+
+【功能需求】
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "desc": "支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题，支持导出笔记为常见文件格式（.txt、.md、.pdf）",
+      "inputs": [
+        "用户输入的笔记内容",
+        "文件路径",
+        "用户确认操作"
+      ],
+      "outputs": [
+        "保存的笔记数据",
+        "错误提示信息",
+        "导出的文件"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "纯前端界面应用",
+    "pages": [
+      "笔记列表页",
+      "笔记编辑页"
+    ],
+    "components": [
+      "笔记列表",
+      "编辑框",
+      "保存按钮",
+      "导出按钮",
+      "确认对话框"
+    ]
+  },
+  "backend": {
+    "required": false,
+    "framework": "",
+    "apis": [
+      "创建笔记",
+      "修改笔记",
+      "删除笔记",
+      "导出笔记"
+    ],
+    "has_auth": false
+  },
+  "database": {
+    "required": false,
+    "type": "本地存储",
+    "tables": []
+  },
+  "constraints": {
+    "frontend": [
+      "纯前端界面应用架构"
+    ],
+    "backend": [],
+    "database": [
+      "采用本地存储"
+    ]
+  },
+  "dependencies": [
+    "需求文档"
+  ]
+}
+
+【HTML】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <button id="create-note-btn" data-role="create">创建笔记</button>
+    </header>
+    <aside>
+        <nav>
+            <button id="note-list-tab" data-page="note-list">笔记列表</button>
+            <button id="note-edit-tab" data-page="note-edit">编辑笔记</button>
+        </nav>
+    </aside>
+    <main>
+        <div class="page" data-page="note-list">
+            <section>
+                <div id="note-list" data-role="list"></div>
+                <button id="export-all-btn" data-role="export">导出所有笔记</button>
+            </section>
+        </div>
+        <div class="page" data-page="note-edit">
+            <section>
+                <textarea id="note-editor" data-role="edit" placeholder="在此输入笔记内容..."></textarea>
+                <button id="save-note-btn" data-role="save">保存笔记</button>
+                <button id="export-note-btn" data
+
+【CSS】
+:root {
+  --bg: #f5f5f5;
+  --accent: #4a90e2;
+  --text: #333;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  padding: 1rem;
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 5px;
+  background-color: var(--accent);
+  color: var(--bg);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #357abd;
+}
+
+button:active {
+  background-color: #2d66b1;
+}
+
+aside {
+  width: 200px;
+  background-color: #fff;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+aside nav button {
+  padding: 0.5rem;
+  border-radius: 4px;
+  background-color: #eaeaea;
+  color: var(--text);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+aside nav button:hover {
+  background-color: #dcdcdc;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.page {
+  display: none;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+section {
+  background-color: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+textarea
+
+【JS】
+<think>
+好的，我现在需要根据用户提供的需求文档，生成一个纯前端的Note-App应用。用户要求使用JavaScript，不依赖任何框架，数据存储在localStorage中，并且要实现创建、修改、删除笔记，以及导出功能。首先，我得仔细分析需求，确保所有功能都被覆盖。
+
+首先，用户提供的HTML结构已经有一些基本的元素，比如创建按钮、笔记列表页和编辑页，还有导出按钮。我的任务是编写对应的JavaScript代码，处理这些元素的交互，并实现所需的功能。
+
+根据规则，我需要自动扫描所有带id的元素，并缓存到全局变量。所以，我应该用document.querySelectorAll来获取这些元素，比如create-note-btn、note-list-tab、note-edit-tab等。然后，根据data-role属性来绑定事件处理函数。比如，按钮可能有save、export等角色，需要对应处理函数。
+
+接下来是数据存储。用户要求使用localStorage，所以需要将笔记数据以JSON格式存储。需要考虑如何结构化数据，比如每个笔记可能有id、标题、内容、创建时间、修改时间等字段。当页面加载时，需要从localStorage中读取数据，并渲染到页面上。
+
+页面切换逻辑需要通过CSS控制显示隐藏。比如，当点击笔记列表页的按钮时，将对应的main中的page元素的display设置为block，其他设置为none。这需要编写一个函数来处理页面切换，可能需要一个变量来跟踪当前页面状态。
+
+渲染部分，比如note-list的渲染，需要遍历所有笔记数据，生成对应的列表项。每个列表项应该包含标题、修改时间，并且有编辑和删除的按钮。点击编辑按钮时，切换到编辑页，并填充内容；删除按钮则触发删除操作。
+
+创建笔记的功能，当点击创建按钮时，应该切换到编辑页，并显示一个新建的空白笔记。保存按钮需要处理保存逻辑，包括更新修改时间，并将数据保存到localStorage。同时，可能需要处理重命名标题的情况，比如在编辑页允许用户修改标题。
+
+导出功能需要使用Blob API。用户提到导出所有笔记或单个笔记为txt、md、pdf格式。对于txt和md，可以生成对应的文本内容，用Blob创建下载链接。PDF可能需要使用第三方库，但用户可能希望用纯JavaScript实现，或者可能只需要处理txt和md？根据需求描述，导出为常见格式包括txt、md、pdf，但可能需要确认。不过，由于纯前端限制，生成PDF可能比较复杂，可能需要使用第三方库如jsPDF，但用户可能没有提到，所以可能需要仅处理txt和md，或者假设用户接受用Blob生成PDF的代码？或者可能需求中导出为pdf可能只是提到，但实际实现可能需要其他方式？这里需要仔细看需求。用户的需求中说“导出笔记为常见文件格式（.txt、.md、.pdf）”，但可能由于纯前端限制，pdf导出可能需要额外库，但用户可能希望用Blob生成，或者可能只是简单处理txt和md？或者可能用户希望用Blob生成PDF，比如用canvas？但可能比较复杂。这里可能需要先处理txt和md，而pdf可能暂时无法实现，或者用户可能接受用Blob生成PDF的代码，比如使用pdf.js或其他方式？不过，用户可能希望尽可能简单，所以可能暂时只处理txt和md，或者在导出按钮中处理不同格式？或者可能需求中的pdf导出可能只是作为选项，但实际代码中可能需要处理。不过，用户给出的HTML中，导出按钮可能只处理所有笔记的导出，或者单个笔记？需要看HTML结构。在用户提供的HTML中，note-list页有一个导出所有笔记的按钮，而note-edit页有一个导出按钮。所以可能需要分别处理。
+
+接下来，关于导出功能，每个笔记可以导出为txt、md、pdf，或者导出所有笔记为这些格式？可能需要进一步分析。根据用户的需求，导出按钮可能在笔记列表页和编辑页都有。比如，在note-edit页的导出按钮可能导出当前笔记，而note-list页的导出按钮导出所有笔记。或者可能用户希望每个导出按钮对应不同的导出方式？需要根据需求文档中的描述。用户的需求中，导出功能需要支持导出为常见格式，所以可能在导出时，用户需要选择格式，但可能由于前端限制，可能需要在导出按钮中处理不同的格式。或者可能用户希望每个导出按钮对应一个格式？比如，在note-list页的导出按钮导出所有笔记为txt，而note-edit页的导出按钮导出当前笔记为md？或者可能需要更复杂的处理？
+
+不过，根据用户提供的HTML代码，note-edit页的导出按钮可能只处理当前笔记的导出，而note-list页的导出按钮处理所有笔记。可能需要分别处理。例如，当点击导出所有笔记时，生成一个包含所有笔记的文件，可能以txt或md格式。而导出单个笔记时，生成对应的文件。
+
+不过，用户的需求中提到“导出笔记为常见文件格式（.txt、.md、.pdf）”，所以可能需要在导出时让用户选择格式？或者可能每个导出按钮对应一个格式？比如，在note-edit页的导出按钮导出为md，而note-list页的导出按钮导出为txt？或者可能需要弹出一个选择框让用户选择格式？
+
+但根据用户提供的HTML，note-edit页的导出按钮的id是export-note-btn，而note-list页的导出按钮是export-all-btn。所以可能需要分别处理这两种情况。例如，导出所有笔记时，生成一个包含所有笔记的文件，可能以txt或md格式，而导出单个笔记时，生成对应的文件。
+
+不过，用户的需求中并没有明确说明如何选择格式，所以可能需要在导出时，根据按钮的不同处理不同的格式。例如，导出所有笔记时，生成一个txt文件，而导出单个笔记时，生成md文件？或者可能在导出时，提供一个选项？但根据规则，用户可能希望尽可能简单实现，所以可能暂时处理txt和md，而pdf可能无法实现，或者可能用户希望用Blob生成PDF的代码，但可
+
+【修复要求】
+1. 为所有 meta.features 中的功能补全前端逻辑（按钮、事件函数）。
+2. 若 HTML 中缺少交互区域，请补充 data-role 元素。
+3. 若 JS 中缺少对应函数，请创建空逻辑函数 handleXxx()。
+4. 输出 JSON 格式：
+{
+  "html_fixed": "<修复后的HTML>",
+  "css_fixed": "<修复后的CSS>",
+  "js_fixed": "<修复后的JS>"
+}
+
+=== Output ===
+{
+  "html_fixed": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Note-App</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n    <header>\n        <h1>Note-App</h1>\n        <button id=\"create-note-btn\" data-role=\"create\">创建笔记</button>\n    </header>\n    <aside>\n        <nav>\n            <button id=\"note-list-tab\" data-page=\"note-list\">笔记列表</button>\n            <button id=\"note-edit-tab\" data-page=\"note-edit\">编辑笔记</button>\n        </nav>\n    </aside>\n    <main>\n        <div class=\"page\" data-page=\"note-list\">\n            <section>\n                <div id=\"note-list\" data-role=\"list\"></div>\n                <button id=\"export-all-btn\" data-role=\"export\">导出所有笔记</button>\n            </section>\n        </div>\n        <div class=\"page\" data-page=\"note-edit\">\n            <section>\n                <textarea id=\"note-editor\" data-role=\"edit\" placeholder=\"在此输入笔记内容...\"></textarea>\n                <button id=\"save-note-btn\" data-role=\"save\">保存笔记</button>\n                <button id=\"export-note-btn\" data-role=\"export\">导出笔记</button>\n                <button id=\"delete-note-btn\" data-role=\"delete\">删除笔记</button>\n                <button id=\"rename-note-btn\" data-role=\"rename\">重命名</button>\n                <input id=\"rename-input\" type=\"text\" data-role=\"rename-input\" placeholder=\"新标题\">\n            </section>\n        </div>\n    </main>\n    <script src=\"script.js\"></script>\n</body>\n</html>",
+  "css_fixed": ":root {\n  --bg: #f5f5f5;\n  --accent: #4a90e2;\n  --text: #333;\n}\n\nbody {\n  margin: 0;\n  font-family: 'Segoe UI', sans-serif;\n  line-height: 1.6;\n  background-color: var(--bg);\n  color: var(--text);\n  display: flex;\n  flex-direction: column;\n  min-height: 100vh;\n}\n\nheader {\n  padding: 1rem;\n  background-color: #fff;\n  border-bottom: 1px solid #ddd;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n\nheader h1 {\n  margin: 0;\n  font-size: 1.5rem;\n}\n\nbutton {\n  padding: 0.6rem 1.2rem;\n  border-radius: 5px;\n  background-color: var(--accent);\n  color: var(--bg);\n  border: none;\n  cursor: pointer;\n  transition: background-color 0.2s;\n}\n\nbutton:hover {\n  background-color: #357abd;\n}\n\nbutton:active {\n  background-color: #2d66b1;\n}\n\naside {\n  width: 200px;\n  background-color: #fff;\n  border-right: 1px solid #ddd;\n  display: flex;\n  flex-direction: column;\n  gap: 1rem;\n  padding: 1rem;\n}\n\naside nav button {\n  padding: 0.5rem;\n  border-radius: 4px;\n  background-color: #eaeaea;\n  color: var(--text);\n  border: none;\n  cursor: pointer;\n  transition: background-color 0.2s;\n}\n\naside nav button:hover {\n  background-color: #dcdcdc;\n}\n\nmain {\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n  padding: 1rem;\n}\n\n.page {\n  display: none;\n  flex: 1;\n  overflow-y: auto;\n}\n\n.page.active {\n  display: flex;\n  flex-direction: column;\n  gap: 1rem;\n}\n\nsection {\n  background-color: #fff;\n  padding: 1rem;\n  border-radius: 8px;\n  box-shadow: 0 2px 6px rgba(0,0,0,0.05);\n}\n\ntextarea {\n  width: 100%;\n  height: 200px;\n  padding: 0.6rem;\n  border: 1px solid #ccc;\n  border-radius: 4px;\n  resize: vertical;\n  font-size: 1rem;\n}\n\n.note-list-item {\n  padding: 0.5rem;\n  border-bottom: 1px solid #eee;\n  cursor: pointer;\n}\n\n.note-list-item:hover {\n  background-color: #f0f0f0;\n}\n\n.note-list-item .note-title {\n  font-weight: bold;\n  margin-bottom: 0.2rem;\n}\n\n.note-list-item .note-time {\n  color: #888;\n  font-size: 0.85rem;\n}\n\n.note-actions {\n  margin-top: 1rem;\n  display: flex;\n  gap: 0.5rem;\n}\n\n.note-actions button {\n  padding: 0.4rem 0.6rem;\n  font-size: 0.9rem;\n}\n\n#rename-input {\n  margin-top: 0.5rem;\n  padding: 0.4rem;\n  width: 100%;\n  font-size: 1rem;\n}\n\n#rename-input:focus {\n  outline: none;\n  border: 1px solid var(--accent);\n}\n\n#confirm-dialog {\n  position: fixed;\n  top: 50%;\n  left: 50%;\n  transform: translate(-50%, -50%);\n  background: white;\n  padding: 1rem;\n  border-radius: 8px;\n  box-shadow: 0 4px 10px rgba(0,0,0,0.2);\n  z-index: 1000;\n  display: none;\n}\n\n#confirm-dialog p {\n  margin: 0 0 1rem 0;\n}\n\n#confirm-dialog button {\n  padding: 0.5rem 1rem;\n  margin: 0 0.5rem;\n}\n\n#confirm-dialog button.confirm-btn {\n  background-color: var(--accent);\n  color: white;\n}\n\n#confirm-dialog button.cancel-btn {\n  background-color: #ccc;\n  color: #333;\n}\n\n#confirm-dialog.show {\n  display: block;\n}\n",
+  "js_fixed": "const notes = JSON.parse(localStorage.getItem('notes')) || [];\n\nconst $ = (selector) => document.querySelector(selector);\nconst $$ = (selector) => document.querySelectorAll(selector);\n\n// 初始化页面\nfunction init() {\n  renderNotes();\n  bindEvents();\n}\n\n// 渲染笔记列表\nfunction renderNotes() {\n  const list = $('#note-list');\n  list.innerHTML = '';\n\n  notes.forEach((note, index) => {\n    const item = document.createElement('div');\n    item.className = 'note-list-item';\n    item.innerHTML = `\n      <div class=\"note-title\">${note.title}</div>\n      <div class=\"note-time\">${new Date(note.timestamp).toLocaleString()}</div>\n      <div class=\"note-actions\">\n        <button data-index=\"${index}\" data-action=\"edit\">编辑</button>\n        <button data-index=\"${index}\" data-action=\"delete\">删除</button>\n      </div>\n    `;\n\n    item.addEventListener('click', () => {\n      showEditNote(index);\n    });\n\n    list.appendChild(item);\n  });\n}\n\n// 显示编辑界面\nfunction showEditNote(index) {\n  const note = notes[index];\n  $('#note-editor').value = note.content;\n  $('#note-editor').dataset.index = index;\n  $('.page[data-page=\"note-edit\"]').classList.add('active');\n  $('.page[data-page=\"note-list\"]').classList.remove('active');\n}\n\n// 绑定事件\nfunction bindEvents() {\n  // 创建笔记\n  $('#create-note-btn').addEventListener('click', () => {\n    showEditNote(notes.length);\n  });\n\n  // 保存笔记\n  $('#save-note-btn').addEventListener('click', () => {\n    handleSaveNote();\n  });\n\n  // 导出笔记\n  $('#export-all-btn').addEventListener('click', () => {\n    handleExportAllNotes();\n  });\n\n  // 导出单个笔记\n  $('#export-note-btn').addEventListener('click', () => {\n    handleExportNote();\n  });\n\n  // 删除笔记\n  $('#delete-note-btn').addEventListener('click', () => {\n    handleDeleteNote();\n  });\n\n  // 重命名\n  $('#rename-note-btn').addEventListener('click', () => {\n    handleRenameNote();\n  });\n\n  // 点击列表项\n  $('#note-list').addEventListener('click', (e) => {\n    if (e.target && e.target.matches('button[data-action=\"edit\"]')) {\n      const index = parseInt(e.target.dataset.index);\n      showEditNote(index);\n    } else if (e.target && e.target.matches('button[data-action=\"delete\"]')) {\n      const index = parseInt(e.target.dataset.index);\n      handleDeleteNote(index);\n    }\n  });\n\n  // 点击空白处关闭重命名输入框\n  document.addEventListener('click', (e) => {\n    if (!e.target.closest('#note-edit') && !e.target.closest('#rename-input')) {\n      $('#rename-input').value = '';\n    }\n  });\n}\n\n// 保存笔记逻辑\nfunction handleSaveNote() {\n  const editor = $('#note-editor');\n  const index = editor.dataset.index;\n  const content = editor.value;\n\n  if (index === undefined) {\n    const note = {\n      title: '新笔记',\n      content: content,\n      timestamp: new Date().getTime()\n    };\n    notes.push(note);\n  } else {\n    notes[index] = {\n      title: notes[index].title,\n      content: content,\n      timestamp: notes[index].timestamp\n    };\n  }\n\n  localStorage.setItem('notes', JSON.stringify(notes));\n  renderNotes();\n  $('.page[data-page=\"note-edit\"]').classList.remove('active');\n  $('.page[data-page=\"note-list\"]').classList.add('active');\n}\n\n// 导出所有笔记\nfunction handleExportAllNotes() {\n  const blob = new Blob([JSON.stringify(notes, null, 2)], {type: 'application/json'});\n  const url = URL.createObjectURL(blob);\n  const a = document.createElement('a');\n  a.href = url;\n  a.download = 'notes.json';\n  a.click();\n  URL.revokeObjectURL(url);\n}\n\n// 导出单个笔记\nfunction handleExportNote() {\n  const editor = $('#note-editor');\n  const index = editor.dataset.index;\n  const note = notes[index];\n\n  const blob = new Blob([`# ${note.title}\\n\\n${note.content}`], {type: 'text/markdown'});\n  const url = URL.createObjectURL(blob);\n  const a = document.createElement('a');\n  a.href = url;\n  a.download = `${note.title}.md`;\n  a.click();\n  URL.revokeObjectURL(url);\n}\n\n// 删除笔记\nfunction handleDeleteNote(index = null) {\n  const confirmDialog = $('#confirm-dialog');\n  const confirmBtn = $('#confirm-dialog button.confirm-btn');\n  const cancelBtn = $('#confirm-dialog button.cancel-btn');\n\n  if (index === null) {\n    confirmDialog.innerHTML = `<p>确定要删除当前笔记吗？</p>`;\n    confirmBtn.textContent = '删除';\n    cancelBtn.textContent = '取消';\n  } else {\n    confirmDialog.innerHTML = `<p>确定要删除笔记吗？</p>`;\n    confirmBtn.textContent = '删除';\n    cancelBtn.textContent = '取消';\n  }\n\n  confirmDialog.classList.add('show');\n\n  confirmBtn.addEventListener('click', () => {\n    if (index === null) {\n      const editor = $('#note-editor');\n      const currentIndex = editor.dataset.index;\n      if (currentIndex !== undefined) {\n        notes.splice(currentIndex, 1);\n      }\n    } else {\n      notes.splice(index, 1);\n    }\n\n    localStorage.setItem('notes', JSON.stringify(notes));\n    renderNotes();\n    confirmDialog.classList.remove('show');\n  });\n\n  cancelBtn.addEventListener('click', () => {\n    confirmDialog.classList.remove('show');\n  });\n}\n\n// 重命名笔记\nfunction handleRenameNote() {\n  const editor = $('#note-editor');\n  const index = editor.dataset.index;\n  const renameInput = $('#rename-input');\n  const renameBtn = $('#rename-note-btn');\n\n  if (index === undefined) return;\n\n  renameInput.value = notes[index].title;\n  renameInput.style.display = 'inline-block';\n  renameBtn.style.display = 'none';\n\n  renameInput.addEventListener('keypress', (e) => {\n    if (e.key === 'Enter') {\n      const newTitle = renameInput.value.trim();\n      if (newTitle) {\n        notes[index].title = newTitle;\n        localStorage.setItem('notes', JSON.stringify(notes));\n        renderNotes();\n      }\n      renameInput.style.display = 'none';\n      renameBtn.style.display = 'inline-block';\n    }\n  });\n\n  renameInput.addEventListener('blur', () => {\n    renameInput.style.display = 'none';\n    renameBtn.style.display = 'inline-block';\n  });\n}\n\n// 显示确认对话框\nfunction showConfirmDialog(message, onConfirm, onCancel) {\n  const confirmDialog = $('#confirm-dialog');\n  confirmDialog.innerHTML = `<p>${message}</p>`;\n\n  confirmDialog.classList.add('show');\n\n  confirmDialog.querySelector('button.confirm-btn').addEventListener('click', onConfirm);\n  confirmDialog.querySelector('button.cancel-btn').addEventListener('click', onCancel);\n}\n\n// 初始化\ninit();"
+}

@@ -1,0 +1,325 @@
+=== Prompt ===
+你是一名资深前端架构师。
+
+【任务】
+根据以下应用需求生成完整 HTML 文件：
+
+需求说明：
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "desc": "创建、修改、删除笔记，支持自动记录保存时间、修改时间，可重命名标题",
+      "inputs": [
+        "笔记内容",
+        "标题",
+        "保存路径"
+      ],
+      "outputs": [
+        "保存的笔记文件",
+        "错误提示信息",
+        "导出文件"
+      ]
+    },
+    {
+      "name": "导出模块",
+      "desc": "支持将笔记导出为 .txt、.md、.pdf 等常见文件格式",
+      "inputs": [
+        "笔记内容",
+        "导出格式",
+        "目标路径"
+      ],
+      "outputs": [
+        "导出文件",
+        "错误提示信息"
+      ]
+    },
+    {
+      "name": "时间戳记录",
+      "desc": "自动记录笔记的保存时间与修改时间",
+      "inputs": [
+        "笔记内容"
+      ],
+      "outputs": [
+        "时间戳信息"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "Electron / Qt / PyQt / Tkinter",
+    "pages": [
+      "笔记列表页",
+      "笔记编辑页",
+      "导出设置页"
+    ],
+    "components": [
+      "笔记列表",
+      "编辑器",
+      "时间戳显示",
+      "导出格式选择器",
+      "路径选择器"
+    ]
+  },
+  "backend": {
+    "framework": "业务逻辑层",
+    "apis": [
+      "创建笔记API",
+      "修改笔记API",
+      "删除笔记API",
+      "导出笔记API",
+      "加载笔记API"
+    ],
+    "has_auth": false
+  },
+  "database": {
+    "required": false,
+    "type": "本地文件系统（JSON 或 SQLite）",
+    "tables": []
+  },
+  "constraints": {
+    "frontend": [
+      "采用 Electron / Qt / PyQt / Tkinter 前端框架"
+    ],
+    "backend": [
+      "业务逻辑层处理笔记管理、时间戳记录、导出模块"
+    ],
+    "database": [
+      "使用本地文件系统存储，可选 JSON 或 SQLite"
+    ]
+  },
+  "dependencies": [
+    "需求文档",
+    "config.json"
+  ]
+}
+
+架构规划：
+{
+  "app_name": "Note-App",
+  "architecture_type": "frontend_only",
+  "reasons": "应用的前端部分使用 Electron / Qt / PyQt / Tkinter 等框架，后端描述为业务逻辑层，但没有明确的后端框架或数据库依赖。根据配置，没有 BackendAgent 和 DatabaseAgent，因此判断为前端为主的架构。",
+  "agents_to_run": [
+    "FrontendAgent",
+    "ValidatorAgent"
+  ],
+  "tech_stack": {
+    "frontend": "Electron / Qt / PyQt / Tk",
+    "backend": "None",
+    "database": "None"
+  },
+  "notes": "根据抽取结果，应用没有明确使用传统后端框架（如 Flask/FastAPI），而是将业务逻辑层作为后端处理，但配置中未指定 BackendAgent 和 DatabaseAgent。因此，判断为前端为主的架构。"
+}
+
+【要求】
+1️⃣ 完整 HTML5 结构（<html> <head> <body> 等）；
+2️⃣ 页面至少包含：侧栏、主编辑区、工具栏；
+3️⃣ 每个按钮、输入框、容器都带 id 或 class；
+4️⃣ 语义化标签 <header> <main> <aside>；
+5️⃣ 在 <head> 中引入 style.css 和 app.js；
+6️⃣ 保留 <div id="printArea"> 用于导出；
+7️⃣ 暗色风格布局，VSCode 风格；
+8️⃣ 输出纯 HTML 代码，无解释说明。
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个完整的HTML文件，满足他们的Note-App需求。首先，我得仔细阅读用户提供的需求说明和架构规划，确保理解每个部分的要求。
+
+用户的需求包括笔记管理、导出模块和时间戳记录三个模块。前端使用Electron/Qt/PyQt/Tkinter，但用户要求生成的是HTML，所以可能他们希望一个前端为主的结构，但根据架构规划，这里可能是一个前端应用，可能使用Electron，但用户要求的是HTML，所以可能需要结合前端技术，比如使用HTML、CSS和JavaScript，可能用Electron作为框架，但HTML部分需要符合要求。
+
+用户要求完整的HTML结构，包括< html >, < head >, < body >等标签。页面需要侧栏、主编辑区和工具栏，每个元素要有id或class。还要使用语义化标签如<header>、<main>、<aside>。在<head>中引入style.css和app.js，保留<div id="printArea">用于导出。暗色风格，类似VSCode。
+
+首先，我需要构建HTML结构。侧栏应该放在<aside>里，主内容在<main>，工具栏可能在<header>或者作为主内容的一部分。需要确保每个部分都有正确的id或class。
+
+接下来是样式。暗色主题，背景色为#1e1e1e，文字颜色为#d4d4d4。使用flex布局来组织侧栏和主内容。工具栏可能需要固定在顶部，或者作为主内容的一部分。需要确保所有元素有适当的样式，比如按钮、输入框等。
+
+然后是脚本部分，需要引入app.js，可能处理交互逻辑，比如保存笔记、导出功能等。但用户要求的是纯HTML，所以可能需要将JavaScript代码放在app.js中，但这里用户可能希望直接在HTML中包含脚本，或者只是引用。不过根据用户的要求，需要在<head>中引入style.css和app.js，所以可能需要假设这些文件存在，或者内联。
+
+关于导出部分，用户提到保留<div id="printArea">，这可能用于打印或导出为PDF。需要确保这个div在结构中，并且有适当的样式。
+
+时间戳记录模块可能需要在保存时自动记录时间，这可能在JavaScript中处理，比如在保存笔记时更新时间戳显示。
+
+现在，我需要将这些元素组合成一个HTML文件。结构大致如下：
+
+- <html>
+  - <head>
+    - <title>Note-App</title>
+    - <link rel="stylesheet" href="style.css">
+    - <script src="app.js"></script>
+  - <body>
+    - <header>工具栏</header>
+    - <main>
+      - <aside>侧栏，包含笔记列表</aside>
+      - <div>主编辑区，包含编辑器、时间戳显示</div>
+    - <div id="printArea">用于导出的内容</div>
+  - </body>
+- </html>
+
+需要确保每个部分都有id或class，比如侧栏的id为sidebar，主编辑区的id为editorArea，工具栏的id为toolbar，时间戳显示的id为timestamp，导出格式选择器的id为exportFormat，路径选择器的id为savePath等。
+
+样式方面，使用flex布局，侧栏固定宽度，主内容区域占据剩余空间。按钮和输入框的样式要符合暗色风格，比如背景为#2d2d2d，边框为#444，hover效果等。
+
+可能还需要考虑响应式设计，但用户没有特别提到，所以可能不需要。确保所有元素的布局正确，工具栏在顶部，侧栏在左侧，主内容在右侧。
+
+最后，检查是否满足所有要求：完整的HTML结构，语义化标签，样式和脚本引用，暗色主题，以及保留printArea。确保没有遗漏任何部分，并且每个元素都有正确的id或class。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            background-color: #2d2d2d;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #3a3a3a;
+        }
+        main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        aside {
+            width: 240px;
+            background-color: #2d2d2d;
+            padding: 15px;
+            border-right: 1px solid #3a3a3a;
+        }
+        aside h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        aside ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        aside ul li {
+            margin: 8px 0;
+        }
+        aside ul li button {
+            width: 100%;
+            padding: 8px;
+            background-color: #3a3a3a;
+            border: 1px solid #444;
+            color: #d4d4d4;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        aside ul li button:hover {
+            background-color: #4a4a4a;
+        }
+        #editorArea {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        #toolbar {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background-color: #2d2d2d;
+            border-bottom: 1px solid #3a3a3a;
+        }
+        #toolbar button {
+            padding: 8px 12px;
+            background-color: #3a3a3a;
+            border: 1px solid #444;
+            color: #d4d4d4;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        #toolbar button:hover {
+            background-color: #4a4a4a;
+        }
+        #editor {
+            flex: 1;
+            padding: 15px;
+            background-color: #1e1e1e;
+            border: 1px solid #3a3a3a;
+            font-size: 14px;
+            outline: none;
+        }
+        #timestamp {
+            margin-top: 10px;
+            padding: 8px;
+            background-color: #2d2d2d;
+            border: 1px solid #444;
+            font-size: 12px;
+        }
+        #printArea {
+            display: none;
+            padding: 15px;
+            background-color: #1e1e1e;
+            border: 1px solid #3a3a3a;
+        }
+        #exportSettings {
+            margin-top: 10px;
+        }
+        #exportSettings div {
+            margin-bottom: 10px;
+        }
+        #exportSettings label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        #exportSettings select, #exportSettings input[type="text"] {
+            padding: 6px;
+            background-color: #2d2d2d;
+            border: 1px solid #444;
+            color: #d4d4d4;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <div>
+            <button id="newNoteBtn">新建笔记</button>
+            <button id="saveBtn">保存</button>
+            <button id="exportBtn">导出</button>
+        </div>
+    </header>
+    <main>
+        <aside>
+            <h2>笔记列表</h2>
+            <ul id="noteList">
+                <li><button data-title="笔记1">笔记1</button></li>
+                <li><button data-title="笔记2">笔记2</button></li>
+            </ul>
+        </aside>
+        <div id="editorArea">
+            <div id="toolbar">
+                <button id="boldBtn">加粗</button>
+                <button id="italicBtn">斜体</button>
+                <button id="underlineBtn">下划线</button>
+                <button id="exportFormatBtn">导出格式</button>
+                <button id="savePathBtn">保存路径</button>
+            </div>
+            <div id="editor"></div>
+            <div id="timestamp">保存时间: <span id="saveTime"></span> | 修改时间: <span id="editTime"></span></div>
+        </div>
+    </main>
+    <div id="printArea">
+        <h2 id="printTitle">笔记内容</h2>
+        <div id="printContent"></div>
+    </div>
+</body>
+</html>
+```

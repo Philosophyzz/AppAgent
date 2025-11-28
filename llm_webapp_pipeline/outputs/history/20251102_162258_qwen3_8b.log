@@ -1,0 +1,194 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，能够自动记录保存时间、修改时间，可重命名笔记标题，支持导出笔记为常见文件格式（.txt, .md, .pdf）
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页"
+]
+
+【页面组件建议】
+[
+  "笔记列表组件",
+  "编辑输入框",
+  "导出按钮",
+  "时间戳显示"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要处理用户的请求，生成一个符合要求的语义化HTML结构。首先，用户是一名前端架构工程师，负责根据模块化需求生成HTML。应用名称是Note-App，功能模块包括笔记管理，支持创建、修改、删除笔记，自动记录时间，重命名标题，导出为多种格式。页面结构建议是笔记列表页和笔记编辑页，组件建议包括笔记列表组件、编辑输入框、导出按钮、时间戳显示。
+
+首先，我需要确保生成的HTML符合语义化的要求。用户要求顶部有<header>显示应用标题和常用操作按钮，左侧<aside>用于导航或列表，主体<main>包含主要功能区块，每个模块对应<section>。每个section需要根据模块的输入输出结构添加输入框、按钮、占位div。所有交互元素要有唯一id，并添加data-role属性。如果有多个页面，要在<main>中为每页创建<div class="page" data-page="xxx">结构。禁止内联事件和JS逻辑，引用外部资源。
+
+接下来，我需要分析用户的需求。用户可能希望有一个结构清晰、模块化的前端页面，方便后续开发和维护。他们可能希望每个功能模块都有明确的区域划分，便于样式和脚本的管理。同时，用户强调语义化，所以需要正确使用HTML5标签，如<header>、<aside>、<main>、<section>等。
+
+首先处理顶部的<header>，应用标题和常用操作按钮。常用操作可能包括创建新笔记，所以需要一个按钮，data-role="create"。另外，可能还有搜索或设置按钮，但用户没有特别提到，所以暂时只添加创建按钮。
+
+左侧<aside>用于导航或列表。可能需要切换页面，比如笔记列表页和编辑页，所以这里应该有一个导航栏，包含链接或按钮，指向不同的页面。每个导航项应该有对应的id，比如#note-list和#note-editor，并且添加data-role="navigation"。
+
+主体<main>中需要包含两个页面：笔记列表页和笔记编辑页。每个页面用<div class="page" data-page="note-list">和data-page="note-editor"包裹。在笔记列表页中，需要包含笔记列表组件，可能是一个<ul>或<div>，每个笔记项有删除和导出按钮，data-role分别是delete和export。同时，时间戳显示可能需要在每个笔记项中，或者在页面顶部，但用户提到的是模块的输入输出结构，所以可能在每个笔记项中显示创建和修改时间。
+
+在笔记编辑页，需要编辑输入框，可能是一个<textarea>，id为edit-content，data-role="edit"。导出按钮在这里也需要存在，data-role="export"。时间戳显示可能在编辑页的顶部，显示保存时间，或者在输入框附近，但用户可能希望在编辑页显示最后修改时间，所以可能需要一个<span>元素，id为timestamp，data-role="timestamp"。
+
+需要确保每个交互元素都有唯一的id，比如笔记列表中的每个删除按钮有唯一的id，如delete-note-1，delete-note-2等。但用户可能希望更通用的id，或者使用data属性来区分。不过用户要求唯一id，所以可能需要为每个元素生成唯一的id，比如使用动态生成的方式，但静态HTML中可能需要示例性的id，比如delete-note-1。
+
+另外，用户提到导出按钮在笔记管理功能中，所以可能在笔记列表页的每个笔记项有导出按钮，而在编辑页也有导出按钮，用于导出当前编辑的内容。因此，导出按钮可能在两个页面都有，需要分别处理。
+
+时间戳显示可能在每个笔记项中显示创建和修改时间，或者在页面顶部。根据用户的要求，可能需要在每个笔记项中显示，或者在页面顶部。但用户提到的是模块的输入输出结构，可能在编辑页的输入框附近显示最后修改时间，或者在笔记列表页的每个项中显示创建和修改时间。
+
+现在，我需要构建HTML结构。首先，基本结构：
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <button id="create-note" data-role="create">新建笔记</button>
+    </header>
+    <aside>
+        <nav>
+            <button id="nav-list" data-role="navigation">笔记列表</button>
+            <button id="nav-editor" data-role="navigation">编辑笔记</button>
+        </nav>
+    </aside>
+    <main>
+        <div class="page" data-page="note-list">
+            <section>
+                <h2>笔记列表</h2>
+                <div id="note-list" class="note-list-component">
+                    <!-- 笔记项 -->
+                    <div class="note-item" id="note-1">
+                        <h3 id="note-title-1">笔记标题1</h3>
+                        <div class="note-content" id="note-content-1">笔记内容...</div>
+                        <div class="note-meta">
+                            <span id="created-time-1" data-role="timestamp">创建时间</span>
+                            <span id="modified-time-1" data-role="timestamp">修改时间</span>
+                            <button id="export-note-1" data-role="export">导出</button>
+                            <button id="delete-note-1" data, data-role="delete">删除</button>
+                        </div>
+                    </div>
+                    <!-- 更多笔记项 -->
+                </div>
+            </section>
+        </div>
+        <div class="page" data-page="note-editor">
+            <section>
+                <h2>编辑笔记</h2>
+                <textarea id="edit-content" data-role="edit" placeholder="在此输入笔记内容..."></textarea>
+                <div class="note-meta">
+                    <span id="timestamp" data-role="timestamp">最后修改时间</span>
+                    <button id="export-note" data-role="export">导出</button>
+                    <button id="save-note" data-role="save">保存</button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
+
+不过，这里可能存在一些问题。例如，笔记列表页中的每个笔记项需要有唯一的id，但用户可能希望更动态的结构，但静态HTML中可能需要示例性的id。另外，导出按钮可能在笔记列表页和编辑页都有，所以需要分别处理。同时，时间戳显示可能需要在每个笔记项中，或者在编辑页的顶部。
+
+另外，用户提到的“时间戳显示”组件可能需要在每个笔记项中显示创建和修改时间，或者在页面顶部。根据用户的要求，可能在每个笔记项中显示，所以每个note-item中有两个span，分别对应创建和修改时间。
+
+此外，用户要求所有交互元素有唯一id，所以每个按钮和元素的id需要唯一。例如，笔记列表中的导出按钮id为export-note-1，删除按钮为delete-note-1，而编辑页的导出按钮可能为export-note-editor，但需要确保唯一性。
+
+另外，用户提到的“导出按钮”可能在笔记列表页的每个笔记项中，以及在编辑页的底部，所以需要两个不同的导出按钮，分别对应不同的场景。
+
+同时，用户可能希望在笔记编辑页中，有保存按钮，data-role="save"，或者可能在其他地方，比如在编辑输入框旁边。
+
+现在，我需要确保所有元素都有唯一的id，并且data-role正确。例如，在笔记列表页的每个note-item中，导出按钮的id是export-note-1，删除按钮是delete-note-1，时间戳的span的id是created-time-1和modified-time-1。在编辑页的导出按钮的id是export-note-editor，保存按钮是save-note，时间戳是timestamp。
+
+此外，用户可能希望在笔记列表页中，有“重命名笔记标题”的功能，所以可能需要一个编辑输入框，但用户提到的组件建议中有“编辑输入框”，可能在编辑页中使用，而笔记列表页可能有重命名按钮，但用户没有明确说明，所以可能需要在note-item中添加一个重命名按钮，data-role="rename"，但用户没有提到，所以可能不需要，或者根据组件建议中的“编辑输入框”可能在编辑页中使用。
+
+综上，最终的HTML结构需要符合所有要求，包括语义化标签、唯一id、data-role属性，以及正确的页面结构。需要检查每个部分是否符合用户的要求，比如左侧aside用于导航，主体main包含两个页面，每个页面有对应的section，每个交互元素有唯一id和正确的data-role。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <button id="create-note" data-role="create">新建笔记</button>
+    </header>
+    <aside>
+        <nav>
+            <button id="nav-list" data-role="navigation">笔记列表</button>
+            <button id="nav-editor" data-role="navigation">编辑笔记</button>
+        </nav>
+    </aside>
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section" class="note-list-component">
+                <h2>我的笔记</h2>
+                <div id="note-list-container">
+                    <!-- 笔记项模板 -->
+                    <div class="note-item" id="note-1">
+                        <div class="note-header">
+                            <input type="text" id="note-title-1" data-role="edit" placeholder="笔记标题">
+                            <div class="note-meta">
+                                <span id="created-time-1" data-role="timestamp">2023-09-01 10:00</span>
+                                <span id="modified-time-1" data-role="timestamp">2023-09-01 10:30</span>
+                                <button id="export-note-1" data-role="export">导出</button>
+                                <button id="delete-note-1" data-role="delete">删除</button>
+                            </div>
+                        </div>
+                        <div class="note-content" id="note-content-1">笔记内容示例...</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="page" data-page="note-editor">
+            <section id="note-editor-section">
+                <h2>编辑笔记</h2>
+                <textarea id="edit-content" data-role="edit" placeholder="在此输入笔记内容..."></textarea>
+                <div class="note-meta">
+                    <span id="timestamp" data-role="timestamp">最后修改时间</span>
+                    <button id="export-note" data-role="export">导出为PDF</button>
+                    <button id="save-note" data-role="save">保存笔记</button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
+```

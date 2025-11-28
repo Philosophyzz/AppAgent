@@ -1,0 +1,262 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="new-note-btn" data-role="create">新建笔记</button>
+            <button id="export-btn" data-role="export">导出笔记</button>
+            <button id="settings-btn" data-role="settings">设置</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav aria-label="页面导航">
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">编辑笔记</button>
+            <button id="export-page-btn" data-Page="export-settings">导出设置</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list" id="note-list-page">
+            <section id="note-list" data-role="list">
+                <div class="search-bar">
+                    <input type="search" id="search-input" data-role="search" placeholder="搜索笔记...">
+                </div>
+                <div id="note-container">
+                    <!-- 笔记项将动态插入 -->
+                </div>
+                <div id="timestamp-section">
+                    <p>最后保存时间：<span id="last-save-time"></span></p>
+                    <p>最后修改时间：<span id="last-edit-time"></span></p>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit" id="note-edit-page">
+            <section id="editor-section">
+                <div class="note-header">
+                    <input type="text" id="note-title" data-role="rename" placeholder="笔记标题">
+                    <div id="timestamp-display">
+                        <p>创建时间：<span id="create-time"></span></p>
+                        <p>修改时间：<span id="edit-time"></span></p>
+                    </div>
+                </div>
+                <div id="editor" data-role="ed
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，根据他们提供的HTML结构。首先，我要仔细阅读用户的要求，确保每个目标都满足。
+
+首先，用户希望通用风格，不依赖具体应用场景。这意味着我不能针对特定功能做样式，比如按钮或输入框的具体用途，而是保持统一的外观。接下来是柔和色系和简洁布局。我应该选择柔和的背景色和浅色文字，可能用类似浅灰或米白色的背景，搭配淡蓝或淡紫的强调色。然后要支持hover和active状态，以及响应式布局，宽度小于600px时堆叠。这需要媒体查询，当屏幕宽度小于600px时，调整布局，比如让aside和main堆叠。
+
+使用CSS变量来定义主题，变量名是--bg、--accent、--text。我需要在根元素设置这些变量，方便后续覆盖。然后为按钮、输入框、区域容器提供统一风格。比如按钮的背景色、边框、悬停效果，输入框的边框、焦点状态，区域容器的内边距和阴影。
+
+接下来，我需要分析用户提供的HTML结构。头部有h1和导航栏，侧边栏有导航链接，主内容区有不同页面，比如笔记列表和编辑页面。每个页面可能有不同的结构，但需要保持整体样式一致。
+
+首先设置根元素的字体、行高、颜色等基础样式。然后定义变量，比如背景色、强调色和文字颜色。接下来是通用的样式，比如body的背景色，字体，链接样式等。然后处理header部分，让h1和nav有适当的间距和对齐方式。导航栏中的按钮需要统一的样式，包括悬停和激活状态。
+
+侧边栏的导航按钮同样需要统一样式，可能使用相同的按钮样式，但布局可能需要调整。主内容区的各个页面，比如note-list和note-edit，需要不同的布局。搜索栏的输入框要和按钮统一风格，区域容器可能有内边距和阴影。
+
+响应式设计方面，当屏幕宽度小于600px时，侧边栏和主内容区应该堆叠，可能使用flex布局，改变flex方向为column。同时，按钮和输入框的宽度可能需要调整，比如在小屏幕上使用100%宽度。
+
+检查是否有遗漏的部分，比如按钮的active状态，输入框的focus状态，以及各个容器的间距和阴影。确保所有元素都应用了统一的变量，比如按钮的背景色使用--accent，文字颜色使用--text。可能还需要处理按钮的padding和圆角，保持一致性。
+
+最后，测试代码是否符合所有要求，没有使用解释或注释，仅输出CSS。确保媒体查询正确应用，变量定义正确，所有元素样式统一，没有多余的部分。可能还需要调整一些细节，比如按钮之间的间距，输入框的边框颜色等，确保整体看起来简洁现代。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c63ff;
+    --text: #2d3436;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: #2c3e50;
+}
+
+nav button {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-weight: 500;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+nav button:hover, nav button:active {
+    background-color: #e8eaf6;
+    border-radius: 4px;
+}
+
+aside {
+    background-color: #ffffff;
+    padding: 1rem;
+    width: 200px;
+    box-shadow: 2px 0 4px rgba(0,0,0,0.05);
+}
+
+aside nav button {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 0.7rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+aside nav button:hover, aside nav button:active {
+    background-color: #e8eaf6;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+}
+
+.page {
+    display: none;
+    flex: 1;
+    padding: 1rem;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+}
+
+.search-bar {
+    margin-bottom: 1rem;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.search-bar input:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(110, 99, 255, 0.2);
+}
+
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.note-header input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.note-header input:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(110, 99, 255, 0.2);
+}
+
+#editor {
+    flex: 1;
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    min-height: 200px;
+    font-size: 1rem;
+    line-height: 1.5;
+    background-color: #fafbfc;
+    transition: all 0.2s ease;
+}
+
+#editor:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(110, 99, 255, 0.2);
+}
+
+.timestamp-display p {
+    margin: 0.3rem 0;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+    
+    aside {
+        width: 100%;
+        order: -1;
+        margin-bottom: 1rem;
+    }
+    
+    main {
+        margin-top: 1rem;
+    }
+    
+    nav button, .note-header input {
+        width: 100%;
+    }
+}

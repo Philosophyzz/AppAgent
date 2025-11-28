@@ -1,0 +1,114 @@
+=== Prompt ===
+你是一名资深前端开发专家，请为一个通用型 Web 应用生成完整 HTML5 页面，
+其作用是作为 JS 功能逻辑的结构模板。
+
+【生成原则】
+1. 页面应有清晰的区域结构：
+   - header（顶栏）
+   - aside（可选侧栏）
+   - main（主要内容区）
+   - footer（可选底栏）
+2. 为所有潜在交互组件（如按钮、输入框、列表、弹窗）添加唯一 id。
+3. 对功能性元素添加 data-role 属性（例如 data-role="save" / "delete" / "filter"），
+   但不要写明具体业务逻辑。
+4. 若需要 JS 填充数据，请留空容器，如 <div id="listArea"></div>。
+5. 禁止内联事件（如 onclick），不包含任何 <script> 块。
+6. HTML 语义化结构明确，但行为逻辑留白。
+7. 页面引用：
+   - CSS：<link rel="stylesheet" href="style.css" />
+   - JS：<script src="app.js"></script>
+8. 输出纯 HTML，不含 markdown、注释或解释性文字。
+
+请生成完整 HTML。
+
+=== Output ===
+<think>
+好的，用户让我生成一个通用型Web应用的HTML5页面结构，作为JS功能逻辑的模板。首先，我需要仔细分析用户的要求，确保每个生成原则都被满足。
+
+首先，页面结构必须包含header、aside（可选）、main和footer（可选）。我需要确保这些区域的语义化标签正确使用，比如<header>、<aside>、<main>和<footer>。同时，用户提到aside和footer是可选的，所以可能需要根据情况决定是否包含，但根据示例，可能默认包含，或者留出位置。不过用户给的例子中包含了aside和footer，所以可能应该包含它们。
+
+接下来，所有潜在交互组件需要添加唯一id。比如按钮、输入框、列表、弹窗等。我需要为这些元素分配唯一的id，比如按钮可以用id="saveBtn"，输入框用id="searchInput"等。同时，data-role属性要添加，但不要写明具体业务逻辑。例如，保存按钮的data-role设为"save"，删除按钮设为"delete"，过滤按钮设为"filter"。
+
+然后，如果有需要JS填充数据的地方，要留空容器，比如<div id="listArea"></div>。这部分需要确保在HTML中存在，但内容为空，等待JS填充。
+
+禁止内联事件，比如onclick，所以不能在标签里写onclick="..."。同时，不能包含任何<script>块，所以JS引用要通过外部文件引入，即<link>和<script>标签。
+
+HTML的语义化结构要明确，但行为逻辑留白。也就是说，结构正确，但具体的交互逻辑由JS处理。比如表单的提交按钮可能有id="submitForm"，但不处理提交逻辑，由JS接管。
+
+页面引用CSS和JS，需要正确添加<link>和<script>标签，指向外部的style.css和app.js。
+
+现在，我需要考虑用户可能的深层需求。他们可能希望有一个可扩展的模板，方便后续开发人员快速添加功能，而不需要担心结构问题。因此，结构要清晰，元素id和data-role要易于识别和复用。
+
+可能的结构：header包含logo和导航，aside可能有侧边栏菜单，main包含主要内容区，比如搜索框、列表区域，以及操作按钮，footer可能有版权信息。交互元素如搜索按钮、保存按钮、删除按钮、过滤按钮等都要有id和data-role。
+
+需要确保每个元素都有唯一的id，避免重复。例如，列表区域用id="listArea"，弹窗可能用id="modal"，但用户可能需要多个弹窗，所以可能需要动态生成，但模板中只需一个示例。
+
+最后，生成纯HTML，不包含任何markdown或注释，所以直接输出结构，确保符合所有要求。
+</think>
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通用Web应用模板</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="appHeader">
+        <div class="logo" id="siteLogo">应用名称</div>
+        <nav id="mainNav">
+            <button id="navToggle" data-role="toggle">菜单</button>
+            <ul id="navMenu">
+                <li><button id="homeBtn" data-role="navigate">首页</button></li>
+                <li><button id="settingsBtn" data-role="navigate">设置</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside id="appSidebar">
+        <div id="sidebarHeader">侧边栏</div>
+        <div id="sidebarContent">
+            <button id="sidebarSaveBtn" data-role="save">保存设置</button>
+            <button id="sidebarDeleteBtn" data-role="delete">清除数据</button>
+        </div>
+    </aside>
+
+    <main id="appMain">
+        <header id="mainHeader">
+            <h1 id="pageTitle">主内容区域</h1>
+            <div id="searchContainer">
+                <input type="text" id="searchInput" placeholder="搜索..." data-role="filter">
+                <button id="searchBtn" data-role="search">搜索</button>
+            </div>
+        </header>
+
+        <section id="contentArea">
+            <div id="listArea"></div>
+            <div id="formArea">
+                <form id="dataForm">
+                    <input type="text" id="inputField" placeholder="输入内容" data-role="input">
+                    <button type="submit" id="submitBtn" data-role="submit">提交</button>
+                </form>
+            </div>
+        </section>
+
+        <footer id="mainFooter">
+            <div id="footerInfo">页脚信息</div>
+        </footer>
+    </main>
+
+    <div id="modalOverlay" data-role="modal">
+        <div id="modalContent">
+            <div id="modalHeader">提示</div>
+            <div id="modalBody">操作确认</div>
+            <div id="modalActions">
+                <button id="confirmBtn" data-role="confirm">确认</button>
+                <button id="cancelBtn" data,"role="cancel">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

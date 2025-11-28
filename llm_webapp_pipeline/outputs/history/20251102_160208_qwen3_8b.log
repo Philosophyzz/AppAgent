@@ -1,0 +1,292 @@
+=== Prompt ===
+基于 meta.json 与前端代码，输出“代码已实现功能”的结构化 JSON。
+
+【meta.json】
+{}
+
+【index.html（截断）】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="create-note-btn" data-role="create">新建笔记</button>
+            <button id="export-all-btn" data-role="export">导出所有</button>
+        </nav>
+    </header>
+    <aside>
+        <nav>
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">笔记编辑</button>
+        </nav>
+    </aside>
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section">
+                <div class="search-container">
+                    <input type="search" id="search-notes" placeholder="搜索笔记..." data-role="search">
+                </div>
+                <div id="note-list" data-role="list">
+                    <!-- 笔记项将在此动态生成 -->
+                </div>
+                <button id="add-note-btn" data-role="create">添加新笔记</button>
+            </section>
+        </div>
+        <div class="page" data-page="note-edit">
+            <section id="note-edit-section">
+                <div class="editor-header">
+                    <input type="text" id="note-title" placeholder="标题" data-role="title">
+                    <div class="time-display" data-role="time">
+                        <span>创建时间: <span id="create-time"></span></span>
+                        <span>修改时间: <span id="update-time"></span></span>
+                    </div>
+                </div>
+                <div class="editor-content">
+                    <textarea id="note-content" data-role="content"></textarea>
+                </div>
+                <div class="actions">
+                    <button id="save-note-btn" data-role="save">保存</button>
+                    <button id="export-btn" data-role="export">导出笔记</button>
+                    <button id="delete-note-btn" data-role="delete">删除笔记</button>
+                </div>
+                <div id="export-options" data-role="export-options" class="hidden">
+                    <select id="export-format" data-role="export-format">
+                        <option value="txt">文本文件 (.txt)</option>
+                        <option value="md">Markdown 文件 (.md)</option>
+                        <option value="pdf">PDF 文件 (.pdf)</option>
+                    </select>
+                    <button id="confirm-export-btn" data-role="export-confirm">确认导出</button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <div id="confirm-modal" class="modal" data-role="confirm">
+        <div class="modal-content">
+            <p>确定要删除此笔记吗？</p>
+            <button id="confirm-delete-btn" data-role="delete-confirm">确认删除</button>
+            <button id="cancel-delete-btn" data-role="delete-cancel">取消</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
+
+【app.js（截断）】
+document.addEventListener('DOMContentLoaded', () => {
+    // 数据模型
+    const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+    let currentNote = null;
+    let editingNoteId = null;
+    
+    // 页面状态管理
+    const pageElements = {
+        list: document.querySelector('[data-page="note-list"]'),
+        edit: document.querySelector('[data-page="note-edit"]')
+    };
+    
+    // 初始化页面
+    function init() {
+        // 页面切换逻辑
+        document.querySelectorAll('[data-page]').forEach(page => {
+            page.addEventListener('click', () => {
+                Object.values(pageElements).forEach(p => {
+                    p.classList.remove('active');
+                });
+                page.classList.add('active');
+            });
+        });
+        
+        // 搜索功能
+        document.getElementById('search-notes').addEventListener('input', () => {
+            renderNoteList();
+        });
+        
+        // 导出所有笔记
+        document.getElementById('export-all-btn').addEventListener('click', () => {
+            exportAllNotes();
+        });
+        
+        // 添加新笔记
+        document.getElementById('add-note-btn').addEventListener('click', () => {
+            showEditPage();
+        });
+        
+        // 切换页面按钮
+        document.getElementById('list-page-btn').addEventListener('click', () => {
+            pageElements.list.classList.add('active');
+            pageElements.edit.classList.remove('active');
+            renderNoteList();
+        });
+        
+        document.getElementById('edit-page-btn').addEventListener('click', () => {
+            pageElements.edit.classList.add('active');
+            pageElements.list.classList.remove('active');
+            showEditPage();
+        });
+        
+        // 保存笔记
+        document.getElementById('save-note-btn').addEventListener('click', () => {
+            saveNote();
+        });
+        
+        // 导出笔记
+        document.getElementById('export-btn').addEventListener('click', () => {
+            showExportOptions();
+        });
+        
+        // 删除笔记
+        document.getElementById('delete-note-btn').addEventListener('click', () => {
+            if (confirm('确定要删除此笔记吗？')) {
+                deleteNote();
+            }
+        });
+        
+        // 导出格式选择
+        document.getElementById('confirm-export-btn').addEventListener('click', () => {
+            exportNote();
+        });
+        
+        // 输入处理
+        document.getElementById('note-title').addEventListener('input', () => {
+            if (editingNoteId) {
+                const note = notes.find(n => n.id === editingNoteId);
+                if (note) note.title = document.getElementById('note-title').value;
+            }
+        });
+        
+        document.getElementById('note-content').addEventListener('input', () => {
+            if (editingNoteId) {
+                const note = notes.find(n => n.id === editingNoteId);
+                if (note) note.content = document.getElementById('note-content').value;
+            }
+        });
+        
+        // 时间显示
+        updateTimes();
+        
+        // 初始渲染
+        renderNoteList();
+    }
+    
+    // 渲染笔记列表
+    function renderNoteList() {
+        const search = document.getElementById('search-notes').value.toLowerCase();
+        const filteredNotes = notes.filter(note => 
+            note.title.toLowerCase().includes(search) || 
+            note.content.toLowerCase().includes(search)
+        );
+        
+        const list = document.getElementById('note-list');
+        list.innerHTML = '';
+        
+        filteredNotes.forEach(note => {
+            const div = document.createElement('div');
+            div.className = 'note-item';
+            div.innerHTML = `
+                <div class="note-title">${note.title}</div>
+                <div class="note-content">${note.content.substring(0, 100)}...</div>
+                <button class="edit-btn">编辑</button>
+                <button class="delete-btn">删除</button>
+            `;
+            
+            // 编辑按钮
+            div.
+
+输出：
+{
+  "app_name": "WebApp",
+  "modules": [
+    {
+      "name": "<string>",
+      "actions": [
+        { "name": "<string>", "trigger": "<#id 或 [data-role=xxx] >", "effect": "<简述>" }
+      ]
+    }
+  ],
+  "ui": {
+    "pages": ["<string>"],
+    "components": ["<string>"]
+  }
+}
+仅输出 JSON。
+
+=== Output ===
+<think>
+好的，我需要根据用户提供的meta.json、index.html和app.js的内容，生成一个结构化的JSON，描述“代码已实现功能”。首先，我要仔细分析这些文件中的信息。
+
+首先看meta.json，它是一个空对象，可能没有提供额外的信息，所以主要依赖HTML和JS代码。
+
+接下来是index.html，里面包含了页面结构和各种按钮、输入框等元素。这些元素有data-role属性，比如“create”、“export”、“search”等，还有按钮的id，比如“create-note-btn”、“export-all-btn”等。此外，页面分为note-list和note-edit两个主要部分，还有导出选项和确认模态框。
+
+然后是app.js，里面处理了各种事件监听器。比如，当点击“新建笔记”按钮时，会触发showEditPage函数；保存笔记时调用saveNote；导出笔记时显示导出选项；删除笔记时弹出确认模态框。还有数据模型的处理，比如从localStorage获取notes数组，管理当前编辑的笔记等。
+
+现在需要将这些功能模块化，按照用户提供的JSON结构来组织。用户要求的结构包括app_name、modules、ui等部分。其中modules需要列出各个模块的名称和对应的动作，每个动作包括名称、触发器和效果。ui部分需要列出页面和组件。
+
+首先确定app_name，根据HTML中的标题“Note-App”，所以app_name应该是“Note-App”。
+
+接下来分析modules。根据app.js中的事件处理，可以分为以下几个模块：
+
+1. 页面切换：处理不同页面（列表和编辑）之间的切换，涉及按钮点击事件，如list-page-btn和edit-page-btn。
+2. 搜索功能：当输入搜索框时过滤笔记列表。
+3. 导出所有笔记：点击导出所有按钮，导出所有笔记。
+4. 添加新笔记：点击添加按钮，显示编辑页面。
+5. 笔记编辑：保存、导出、删除笔记，以及时间显示。
+6. 导出选项：选择导出格式并确认导出。
+7. 删除确认：弹出确认模态框，处理删除操作。
+
+每个模块中的动作需要对应到HTML中的元素和触发的事件，以及效果描述。例如，页面切换模块中的动作是切换页面，触发器是按钮的点击事件，效果是显示对应的页面。
+
+在ui部分，pages包括note-list和note-edit，components包括搜索框、笔记列表、编辑器、时间显示、导出选项、确认模态框等。
+
+需要注意的是，每个动作的trigger应该使用id或者data-role属性，例如“#create-note-btn”或者“[data-role='create]”。效果要简明描述功能，如“切换到笔记编辑页面”。
+
+现在需要将这些信息整理成符合用户要求的JSON结构，确保没有遗漏关键功能，并且每个模块和动作都正确对应。同时检查是否有重复或冗余的模块，确保结构清晰。
+</think>
+
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "页面导航",
+      "actions": [
+        { "name": "切换笔记列表页", "trigger": "#list-page-btn", "effect": "显示笔记列表页面" },
+        { "name": "切换笔记编辑页", "trigger": "#edit-page-btn", "effect": "显示笔记编辑页面" },
+        { "name": "切换页面", "trigger": "[data-page]", "effect": "切换页面并激活对应内容" }
+      ]
+    },
+    {
+      "name": "笔记管理",
+      "actions": [
+        { "name": "创建新笔记", "trigger": "#create-note-btn", "effect": "打开笔记编辑页面" },
+        { "name": "保存笔记", "trigger": "#save-note-btn", "effect": "保存当前编辑的笔记" },
+        { "name": "删除笔记", "trigger": "#delete-note-btn", "effect": "弹出删除确认模态框" },
+        { "name": "导出笔记", "trigger": "#export-btn", "effect": "显示导出格式选择选项" }
+      ]
+    },
+    {
+      "name": "数据操作",
+      "actions": [
+        { "name": "导出所有笔记", "trigger": "#export-all-btn", "effect": "导出全部笔记为文件" },
+        { "name": "搜索笔记", "trigger": "#search-notes", "effect": "过滤并渲染搜索结果" },
+        { "name": "导出笔记文件", "trigger": "#confirm-export-btn", "effect": "根据选择格式导出笔记" }
+      ]
+    },
+    {
+      "name": "输入处理",
+      "actions": [
+        { "name": "更新笔记标题", "trigger": "#note-title", "effect": "实时更新编辑中的笔记标题" },
+        { "name": "更新笔记内容", "trigger": "#note-content", "effect": "实时更新编辑中的笔记内容" }
+      ]
+    }
+  ],
+  "ui": {
+    "pages": ["note-list", "note-edit"],
+    "components": ["搜索框", "笔记列表", "编辑器", "时间显示", "导出选项", "确认模态框"]
+  }
+}

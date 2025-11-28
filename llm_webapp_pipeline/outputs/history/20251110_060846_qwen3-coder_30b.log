@@ -1,0 +1,114 @@
+=== Prompt ===
+你是一名经验丰富的前端架构工程师，请根据以下系统 meta 信息，
+生成完整的语义化 HTML5 骨架文件，用于多页面或单页应用的结构留白设计。
+
+【系统名称】
+Note-App
+
+【系统描述】
+Note-App 是一款单用户本地笔记管理应用，支持创建、编辑、删除、重命名笔记，并自动记录保存和修改时间。支持将笔记导出为 .txt、.md、.pdf 等常见格式。系统采用纯前端架构，所有数据存储于本地，确保用户隐私和数据掌控。适用于日常知识记录与整理场景。
+
+【模块信息】
+- 笔记管理模块: 负责笔记的创建、编辑、删除、重命名、加载和保存功能。支持自动记录创建与修改时间戳。
+- 导出模块: 将笔记内容导出为 .txt、.md、.pdf 等格式文件，支持用户选择导出路径。
+- 异常处理模块: 处理文件读取失败、删除确认、导出路径权限不足等异常情况。
+
+【前端组件】
+[
+  "笔记列表组件",
+  "笔记编辑组件",
+  "导出设置组件",
+  "确认对话框组件",
+  "时间戳显示组件"
+]
+
+【约束条件】
+[
+  "基于浏览器的纯前端应用，不依赖后端服务",
+  "支持离线使用",
+  "界面简洁直观，适合快速记录"
+]
+
+【设计目标】
+1. 输出纯 HTML5 文档（<!DOCTYPE html> 开头，含 <head> 与 <body>）。
+2. 每个页面或模块应对应一个 <section> 或 <div class="page"> 块。
+3. 每个模块需具备语义化区域（如 header、main、footer、aside）。
+4. 每个交互元素（按钮、输入框、表格等）必须有唯一 id 和 data-role 属性。
+5. 引用外部资源：
+   <link rel="stylesheet" href="style.css" />
+   <script src="app.js"></script>
+6. 不得包含任何 JS 逻辑、解释性文字、Markdown 或注释。
+7. 若 meta 中有 database 或 backend 信息，请保留数据展示/录入留白（如表格或表单）。
+
+=== Output ===
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header role="banner">
+    <h1>Note-App</h1>
+  </header>
+
+  <main role="main">
+    <div class="page" id="note-list-page">
+      <section role="region" aria-labelledby="note-list-heading">
+        <h2 id="note-list-heading">笔记列表</h2>
+        <aside role="complementary">
+          <button id="new-note-btn" data-role="button">新建笔记</button>
+        </aside>
+        <ul id="note-list" data-role="list"></ul>
+      </section>
+    </div>
+
+    <div class="page" id="note-edit-page" style="display:none;">
+      <section role="region" aria-labelledby="note-edit-heading">
+        <h2 id="note-edit-heading">编辑笔记</h2>
+        <form id="note-edit-form" data-role="form">
+          <input type="text" id="note-title-input" data-role="input" placeholder="笔记标题" />
+          <textarea id="note-content-textarea" data-role="textarea" placeholder="请输入笔记内容"></textarea>
+          <div id="timestamp-display" data-role="timestamp"></div>
+          <button type="submit" id="save-note-btn" data-role="button">保存</button>
+          <button type="button" id="cancel-edit-btn" data-role="button">取消</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="page" id="export-settings-page" style="display:none;">
+      <section role="region" aria-labelledby="export-heading">
+        <h2 id="export-heading">导出笔记</h2>
+        <form id="export-form" data-role="form">
+          <label for="export-format-select">导出格式:</label>
+          <select id="export-format-select" data-role="select">
+            <option value="txt">文本 (.txt)</option>
+            <option value="md">Markdown (.md)</option>
+            <option value="pdf">PDF (.pdf)</option>
+          </select>
+          <button type="button" id="export-btn" data-role="button">导出</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="page" id="confirmation-dialog-page" style="display:none;">
+      <section role="region" aria-labelledby="confirm-heading">
+        <h2 id="confirm-heading">确认操作</h2>
+        <p id="confirm-message" data-role="message"></p>
+        <button type="button" id="confirm-yes-btn" data-role="button">确定</button>
+        <button type="button" id="confirm-no-btn" data-role="button">取消</button>
+      </section>
+    </div>
+  </main>
+
+  <footer role="contentinfo">
+    <p>© 2025 Note-App - 本地笔记管理工具</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+```

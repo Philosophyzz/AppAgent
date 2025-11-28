@@ -1,0 +1,336 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <button id="create-note-btn" data-role="create">创建笔记</button>
+    </header>
+    <aside>
+        <nav>
+            <button id="note-list-tab" data-page="note-list">笔记列表</button>
+            <button id="note-edit-tab" data-page="note-edit">编辑笔记</button>
+        </nav>
+    </aside>
+    <main>
+        <div class="page" data-page="note-list">
+            <section>
+                <div id="note-list" data-role="list"></div>
+                <button id="export-all-btn" data-role="export">导出所有笔记</button>
+            </section>
+        </div>
+        <div class="page" data-page="note-edit">
+            <section>
+                <textarea id="note-editor" data-role="edit" placeholder="在此输入笔记内容..."></textarea>
+                <button id="save-note-btn" data-role="save">保存笔记</button>
+                <button id="export-note-btn" data
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，基于他们提供的HTML结构。首先，我得仔细理解用户的需求。目标有六个，我得逐一满足。
+
+首先，用户希望通用风格，不依赖具体应用场景。所以不能针对特定功能做样式，要保持通用性。然后是柔和色系和简洁布局，这可能意味着使用浅色背景，柔和的 accent 颜色，以及简洁的边距和padding。
+
+接下来是响应式布局，当宽度小于600px时堆叠。这意味着在小屏幕上，侧边栏和主要内容应该堆叠起来，可能需要flex布局，根据屏幕宽度调整方向。需要设置媒体查询，当宽度小于600px时，改变布局方式。
+
+使用CSS变量，定义--bg、--accent、--text。我需要在:root中定义这些变量，然后在各个部分使用它们。比如背景颜色用--bg，按钮和输入框的accent颜色用--accent，文字颜色用--text。
+
+按钮、输入框、区域容器要统一风格。按钮可能需要圆角、内边距、悬停效果，输入框要有边框、内边距，区域容器可能需要边框和内边距，保持一致的样式。
+
+现在看HTML结构，有header、aside、main，里面包含多个页面，每个页面有section和按钮等元素。需要为这些元素设置样式。
+
+首先，设置全局样式，比如字体、行高、颜色。使用变量，比如--bg作为背景色，--text作为文字颜色，--accent作为强调色。然后设置body的背景色、字体颜色，以及行高。
+
+然后处理header，里面h1和按钮。h1可能需要居中，按钮要有padding，圆角，悬停效果。按钮的样式要统一，使用变量，hover和active状态改变背景色和颜色。
+
+aside里的nav，按钮需要垂直排列，可能用flex布局，按钮之间有间距。同样，按钮的样式要和之前的一致。
+
+main部分，每个.page是不同的页面，可能需要隐藏其他页面，只显示当前的。使用display: none;，然后通过类名显示。每个.page里的section，可能需要内边距，背景色，边框等。
+
+在section里的div和button，比如#note-list，需要有边框、内边距，背景色。按钮的样式要统一，悬停效果。
+
+输入框textarea，需要边框、内边距，背景色，焦点时的边框变化。按钮的样式同样应用统一的变量。
+
+响应式布局方面，当屏幕宽度小于600px时，aside应该堆叠在main旁边或者上方。可能需要将aside的display设置为none，或者调整flex方向。或者使用媒体查询改变布局，比如将aside和main放在同一行，但小屏幕时改为堆叠。或者使用flex布局，设置flex-direction: column;，在小屏幕上调整。
+
+可能需要为body设置flex布局，将header、aside、main作为flex项，但需要考虑响应式调整。或者，将main和aside的布局在小屏幕时改变。例如，在媒体查询中，将aside的flex-direction改为column，或者隐藏aside，让main占据全部宽度。
+
+不过用户提到宽度小于600px时堆叠，可能是指侧边栏和主内容区域堆叠，比如侧边栏在上方或下方。可能需要使用媒体查询，当屏幕宽度小于600px时，将aside的display设置为none，或者调整其位置。
+
+不过用户可能希望侧边栏和主内容在小屏幕上堆叠，比如侧边栏在左侧，主内容在右侧，但小屏幕时变成上下排列。或者，可能希望侧边栏在小屏幕上隐藏，主内容占据全部宽度。需要根据HTML结构来判断。
+
+在提供的HTML结构中，aside和main是并列的，可能在默认情况下是左右布局。当屏幕宽度小于600px时，需要将它们堆叠，比如aside在上，main在下，或者反之。或者，可能让aside在小屏幕时隐藏，让main占据全部宽度。
+
+不过用户可能希望保持侧边栏可见，但堆叠。例如，在小屏幕时，侧边栏和主内容垂直排列。这可能需要使用flex布局，并在媒体查询中调整flex-direction。
+
+现在，考虑CSS变量的定义，需要在:root中设置--bg、--accent、--text。例如：
+
+:root {
+  --bg: #f5f5f5;
+  --accent: #4a90e2;
+  --text: #333;
+}
+
+然后，body的背景色使用--bg，文字颜色使用--text。
+
+接下来，按钮的样式，统一使用变量，padding，圆角，悬停效果。例如：
+
+button {
+  padding: 10px 15px;
+  border-radius: 5px;
+  background-color: var(--accent);
+  color: var(--bg);
+  border: none;
+  cursor: pointer;
+}
+
+然后hover和active状态：
+
+button:hover {
+  background-color: #357abd;
+}
+
+button:active {
+  background-color: #2d66b1;
+}
+
+输入框和textarea的样式，统一边框、内边距、背景色：
+
+textarea, input, select {
+  padding: 10px;
+  border: 1px solid var(--text);
+  border-radius: 5px;
+  background-color: var(--bg);
+  color: var,--text;
+  width: 100%;
+}
+
+焦点状态：
+
+textarea:focus, input:focus, select:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+区域容器，比如section，可能有边框、内边距，背景色：
+
+section {
+  padding: 20px;
+  background-color: var(--bg);
+  border: 1px solid var(--text);
+  margin: 10px 0;
+}
+
+响应式布局方面，使用媒体查询，当宽度小于600px时，调整布局。例如，将aside和main的flex-direction改为column，或者调整它们的位置。
+
+可能需要为body设置flex布局，让header、aside、main排列。例如：
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  flex-shrink: 0;
+}
+
+main {
+  flex: 1;
+  display: flex;
+}
+
+aside {
+  width: 200px;
+}
+
+main {
+  flex: 1;
+}
+
+但是在小屏幕时，可能需要将aside和main堆叠。例如，在媒体查询中：
+
+@media (max-width: 600px) {
+  body {
+    flex-direction: column;
+  }
+  aside, main {
+    width: 100%;
+  }
+}
+
+不过可能需要更详细的调整，比如让aside在小屏幕时显示在main上方或下方。
+
+另外，可能需要调整按钮的排列，比如在nav中的按钮，使用flex布局，垂直排列。
+
+对于按钮的nav，设置display: flex，flex-direction: column，gap: 10px。
+
+现在，综合以上考虑，编写CSS代码，确保所有元素符合要求，使用CSS变量，响应式布局，统一风格，hover和active状态。
+
+可能还需要处理页面切换时的显示隐藏，比如.page的display: none;，然后通过类名显示。
+
+最后，检查是否所有元素都有统一的样式，颜色、边距、内边距，响应式调整，以及变量的应用。
+</think>
+
+:root {
+  --bg: #f5f5f5;
+  --accent: #4a90e2;
+  --text: #333;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  padding: 1rem;
+  background-color: #fff;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  border-radius: 5px;
+  background-color: var(--accent);
+  color: var(--bg);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button:hover {
+  background-color: #357abd;
+}
+
+button:active {
+  background-color: #2d66b1;
+}
+
+aside {
+  width: 200px;
+  background-color: #fff;
+  border-right: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+aside nav button {
+  padding: 0.5rem;
+  border-radius: 4px;
+  background-color: #eaeaea;
+  color: var(--text);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+aside nav button:hover {
+  background-color: #dcdcdc;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+.page {
+  display: none;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.page.active {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+section {
+  background-color: #fff;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background-color: #fff;
+  color: var(--text);
+  resize: vertical;
+  min-height: 200px;
+  font-size: 1rem;
+}
+
+textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+button[data-role="export"] {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 5px;
+  background-color: var(--accent);
+  color: var(--bg);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+button[data-role="export"]:hover {
+  background-color: #357abd;
+}
+
+@media (max-width: 600px) {
+  body {
+    flex-direction: column;
+  }
+  
+  aside {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+  
+  main {
+    margin-top: 1rem;
+  }
+}

@@ -1,0 +1,138 @@
+=== Prompt ===
+你是一名资深软件架构调度员。下面是 meta.json 的结构化需求，请分析后决定本次流水线需要执行哪些 Agent，以及顺序。
+仅能从以下可用 Agent 列表中选择，并给出充分理由（notes）：
+["FrontendAgent", "ValidatorAgent"]
+
+【meta.json】
+{
+  "app_name": "Note-App",
+  "description": "Note-App 是一款面向单用户本地使用的轻量级笔记管理应用，专注于提供简洁、易用、离线可访问的笔记创建、编辑、保存和管理功能。该应用不依赖云同步，保障用户隐私安全与数据掌控。支持笔记标题重命名、自动时间戳记录、多种格式导出（.txt, .md, .pdf）等功能，具备基础异常处理机制。",
+  "modules": [
+    {
+      "name": "笔记管理模块",
+      "desc": "负责笔记的创建、编辑、删除、加载、保存等核心操作，包括自动记录时间戳和标题更新。",
+      "inputs": [
+        "新建笔记内容",
+        "修改笔记内容",
+        "删除笔记确认",
+        "加载已有笔记",
+        "重命名笔记标题"
+      ],
+      "outputs": [
+        "成功保存的笔记记录",
+        "错误提示（如无法读取文件）",
+        "时间戳更新提示",
+        "笔记列表更新"
+      ],
+      "extended_logic": "在保存时自动更新修改时间戳；删除前需用户确认；支持加载已有笔记并展示内容；标题变更后应立即保存更新。"
+    },
+    {
+      "name": "导出模块",
+      "desc": "将笔记内容导出为指定格式（.txt, .md, .pdf）文件，并处理导出路径权限问题。",
+      "inputs": [
+        "选择导出格式",
+        "指定导出路径",
+        "确认导出操作"
+      ],
+      "outputs": [
+        "导出成功提示",
+        "导出失败提示（路径无写入权限）",
+        "重新选择路径选项"
+      ],
+      "extended_logic": "导出时检查目标路径是否有写入权限，若无则提示用户重新选择路径。"
+    },
+    {
+      "name": "异常处理模块",
+      "desc": "处理文件读取失败、权限不足、空内容等边界条件及异常情况。",
+      "inputs": [
+        "文件读取失败",
+        "导出路径权限不足",
+        "空标题/空内容笔记"
+      ],
+      "outputs": [
+        "错误提示信息",
+        "允许用户重试或调整操作"
+      ],
+      "extended_logic": "对所有关键操作进行异常捕获并提示用户；空内容笔记应允许保存但给出警告。"
+    }
+  ],
+  "frontend": {
+    "framework": "React",
+    "pages": [
+      "笔记列表页",
+      "笔记编辑页",
+      "导出设置页"
+    ],
+    "components": [
+      "笔记列表组件",
+      "笔记编辑器组件",
+      "标题输入组件",
+      "时间戳显示组件",
+      "导出按钮组件",
+      "确认对话框组件"
+    ],
+    "interactions": [
+      "点击新建笔记进入编辑页",
+      "编辑内容并保存",
+      "点击删除确认操作",
+      "点击导出按钮选择格式和路径",
+      "加载已有笔记内容"
+    ]
+  },
+  "backend": {
+    "required": false,
+    "framework": "无",
+    "apis": [],
+    "has_auth": false
+  },
+  "database": {
+    "required": true,
+    "type": "本地存储（IndexedDB 或 localStorage）",
+    "tables": [
+      {
+        "name": "notes",
+        "fields": [
+          "id",
+          "title",
+          "content",
+          "created_at",
+          "updated_at",
+          "export_format"
+        ],
+        "relations": "一对一"
+      }
+    ]
+  },
+  "constraints": {
+    "frontend": [
+      "纯前端界面架构",
+      "不依赖后端服务",
+      "本地数据持久化",
+      "兼容主流浏览器"
+    ],
+    "backend": [
+      "无后端服务要求"
+    ],
+    "database": [
+      "本地存储数据一致性要求",
+      "索引字段：id, created_at, updated_at"
+    ]
+  },
+  "dependencies": [
+    "需求文档",
+    "模型推理结果"
+  ],
+  "inferred_notes": "根据文档描述‘本地存储 + 纯前端界面架构’推断：系统无需后端支持，前端使用 React 框架构建，数据存储采用 IndexedDB 或 localStorage；模块划分基于功能需求；导出功能需考虑文件权限和路径问题；异常处理逻辑需覆盖空内容、路径权限等常见边界情况。"
+}
+
+输出严格 JSON（不要解释文本），格式：
+{
+  "agents_to_run": ["FrontendAgent","ValidatorAgent","TestAgent"],
+  "notes": "为什么选择/排除某些 Agent"
+}
+
+=== Output ===
+{
+  "agents_to_run": ["FrontendAgent", "ValidatorAgent"],
+  "notes": "根据 meta.json 中的描述，系统为纯前端应用，使用 React 构建，数据本地存储，无后端服务要求。因此，FrontendAgent 负责前端界面构建与交互逻辑是必须的。ValidatorAgent 用于验证输入输出逻辑、异常处理及模块间数据一致性，适用于本项目中涉及的笔记管理、导出功能及异常处理模块。TestAgent 未在可用 Agent 列表中，故排除。"
+}

@@ -1,0 +1,321 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Note-App</h1>
+    <button id="create-note-btn" data-role="create">新建笔记</button>
+  </header>
+  <aside>
+    <nav>
+      <button data-page="note-list" data-role="nav">笔记列表</button>
+      <button data-page="note-editor" data-role="nav">编辑笔记</button>
+    </nav>
+  </aside>
+  <main>
+    <div class="page" data-page="note-list">
+      <section>
+        <h2>笔记列表</h2>
+        <div id="note-list" class="note-list">
+          <!-- 笔记项 -->
+        </div>
+        <button id="export-all-btn" data-role="export">导出所有笔记</button>
+        <button id="search-btn" data-role="search">搜索笔记</button>
+      </section>
+    </div>
+    <div class="page" data-page="note-editor">
+      <section>
+        <h2>编辑笔记</h2>
+        <div id="editor" class="editor">
+          <textarea id="note-content" placeholder="开始编写笔记..."></textarea>
+        </div>
+        <div id="export-options" class="export-options">
+          <label>导出格式：</label>
+          <select id="export-format" data-role="export">
+            <option value="txt">.txt</option>
+            <option value="md">.md</option>
+            <option value="pdf">.pdf</option>
+          </select>
+          <button id="export-note-btn" data-role="export">导出笔记</button>
+        </div>
+        <button id="save-note-btn" data-role="save">保存笔记</button>
+        <button id="delete-note-btn" data-role="delete">删除笔记</button>
+      </section>
+    </div>
+  </main>
+  <div id="modal" class="modal" data-role="modal">
+    <div class="modal-content">
+      <span class="close" data-role="close">&times;</span>
+      <p>操作确认</p>
+      <div class="modal-actions">
+        <button data-role="confirm">确认</button>
+        <button data-role="cancel">取消</button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+
+=== Output ===
+<think>
+嗯，用户让我生成一个现代化、通用的CSS样式，基于提供的HTML结构。首先，我需要仔细分析他们的需求。目标有六个要点，我得一一对应。
+
+首先，通用风格，不依赖具体场景。这意味着我不能假设任何特定的页面内容，比如笔记列表或编辑器的具体元素，而是要创建可复用的样式。接下来是柔和色系和简洁布局。柔和的颜色可能需要使用低饱和度的色调，比如浅灰、淡蓝或者柔和的粉色。简洁布局意味着避免过多的装饰，保持干净的结构。
+
+响应式布局方面，当宽度小于600px时，元素需要堆叠。这可能涉及到flex布局，设置flex-direction为column，或者使用媒体查询调整布局。同时，hover和active状态需要处理，比如按钮和链接的悬停效果，以及点击时的反馈。
+
+CSS变量是必须的，用户指定了--bg、--accent、--text。我需要确保这些变量在根元素定义，并且在各个组件中使用。比如，背景色用--bg，按钮的accent色用--accent，文字颜色用--text。
+
+按钮、输入框、区域容器的统一风格。按钮可能需要圆角、内阴影、悬停时的颜色变化。输入框要保持一致的边框、内边距，可能有focus状态的高亮。区域容器可能是指section或者div，需要有适当的内边距和背景色。
+
+现在看HTML结构。header、aside、main、modal这些部分都需要样式。header里的h1和按钮，aside里的nav和按钮，main里的page、section、按钮等，还有modal的结构。
+
+我需要确保各个部分的样式不冲突，并且保持整体一致。比如，按钮在不同地方应该有相同的样式，使用CSS变量来控制颜色。输入框在editor里的textarea和可能的其他输入元素需要统一。
+
+响应式方面，当屏幕宽度小于600px时，aside可能需要堆叠在header旁边，或者变成垂直排列。可能需要使用媒体查询，调整flex布局的方向。
+
+接下来是CSS变量的定义，应该放在:root里，比如--bg: #f5f7fa; --accent: #6c6ce5; --text: #333; 这样的柔和色系。
+
+按钮的样式，可能需要padding、border-radius、box-shadow，hover时改变背景色或边框颜色。active状态可能需要更深的颜色或阴影变化。
+
+输入框的样式，border、padding、focus时的outline，可能用outline-none，然后用box-shadow来突出焦点状态。
+
+区域容器可能是指section，需要内边距、背景色，可能用--bg作为背景，文字颜色用--text。
+
+modal的样式需要绝对定位，背景半透明，内容居中，关闭按钮的样式。
+
+还要注意各个元素的间距，使用margin和padding保持一致。可能使用rem或em单位，或者百分比，但用户没有特别指定，所以用px或百分比。
+
+可能需要为不同的元素设置不同的类，比如.note-list、.editor、.export-options等，确保它们的样式统一。
+
+检查是否有遗漏的部分，比如按钮的data-role属性，可能需要统一的样式，不管它们是导航按钮还是操作按钮。同样，输入框和textarea都要有相同的边框和内边距。
+
+最后，确保所有样式都使用CSS变量，没有硬编码的颜色值。同时，响应式布局在媒体查询中调整flex-direction为column，并调整元素的位置，比如aside在小屏幕上可能显示在header下方。
+
+现在把这些思考转化为具体的CSS代码，确保符合所有要求，没有注释或解释，直接输出CSS。
+</think>
+
+:root {
+  --bg: #f5f7fa;
+  --accent: #6c6ce5;
+  --text: #333;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  background-color: #fff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  font-size: 1.5rem;
+  margin-right: 1rem;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 0.375rem;
+  background-color: var(--accent);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: #5a5fcf;
+  box-shadow: 0 4px 6px rgba(90, 95, 207, 0.3);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+aside {
+  background-color: #fff;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex-shrink: 0;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+aside nav button {
+  padding: 0.5rem 1rem;
+  background-color: transparent;
+  border: 1px solid #ddd;
+  color: #555;
+  transition: all 0.2s ease;
+}
+
+aside nav button:hover {
+  background-color: #f0f0f0;
+  border-color: #ccc;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.page {
+  background-color: #fff;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.page section {
+  padding: 1rem;
+}
+
+.page section h2 {
+  margin-bottom: 1rem;
+  color: #222;
+}
+
+.note-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.editor textarea {
+  width: 100%;
+  padding: 1rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.375rem;
+  resize: vertical;
+  min-height: 200px;
+  transition: all 0.2s ease;
+}
+
+.editor textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(108, 108, 237, 0.3);
+}
+
+.export-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.export-options label {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.export-options select {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 0.375rem;
+  font-size: 0.9rem;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  position: relative;
+}
+
+.modal .close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #888;
+}
+
+.modal-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+@media (max-width: 600px) {
+  body {
+    flex-direction: column;
+  }
+  
+  aside {
+    order: 1;
+    width: 100%;
+    margin-top: 1rem;
+  }
+  
+  main {
+    order: 2;
+  }
+  
+  button {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+}

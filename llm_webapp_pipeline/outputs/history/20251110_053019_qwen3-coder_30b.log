@@ -1,0 +1,273 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" data-role="app-container">
+    <header id="app-header" data-role="app-header">
+      <h1>Note-App</h1>
+    </header>
+
+    <section id="note-management" data-role="note-management-module">
+      <div id="note-list-container" data-role="note-list-component">
+        <h2>笔记列表</h2>
+        <ul id="note-list" data-role="note-list">
+          <!-- 笔记项将通过 JS 动态生成 -->
+        </ul>
+      </div>
+
+      <div id="note-editor-container" data-role="note-editor-component">
+        <h2>编辑笔记</h2>
+        <input 
+          type="text" 
+          id="note-title-input" 
+          data-role="title-input-component" 
+          placeholder="输入笔记标题"
+        >
+        <textarea 
+          id="note-content-editor" 
+          data-role="note-editor" 
+          placeholder="在此输入笔记内容"
+        ></textarea>
+        <div id="note-timestamp" data-role="timestamp-display-component">
+          时间戳: <span id="timestamp-display">-</span>
+        </div>
+        <button id="save-note-btn" data-role="save-note-button">保存笔记</button>
+      </div>
+    </section>
+
+    <section id="export-module" data-role="export-module">
+      <h2>导出笔记</h2>
+      <div id="export-buttons" data-role="export-buttons-component">
+        <button id="export-txt-btn" data-role="export-txt-button">导出为 TXT</button>
+        <button id="export-md-btn" data-role="export-md-button">导出为 MD</button>
+        <button id="export-pdf-btn" data-role="export-pdf-button">导出为 PDF</button>
+      </div>
+    </section>
+
+    <section id="exception-handler" data-role="exception-handler-module">
+      <h2>异常处理</h2>
+      <div id="error-message" data-role="error-message-display" style="display:none;">
+        <p id="error-text">错误信息将显示在这里</p>
+      </div>
+    </section>
+
+    <dialog id="confirm-dialog" data-role="con
+
+=== Output ===
+```css
+:root {
+  --bg: #f9f9f9;
+  --accent: #e0e0e0;
+  --text: #333;
+  --text-light: #666;
+  --border: #ddd;
+  --primary: #4a6fa5;
+  --primary-hover: #3a5a80;
+  --success: #4caf50;
+  --warning: #ff9800;
+  --error: #f44336;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  --radius: 8px;
+  --transition: all 0.3s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+main {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+section {
+  background-color: #fff;
+  border-radius: var(--radius);
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+ul {
+  list-style: none;
+}
+
+li {
+  padding: 12px;
+  border-bottom: 1px solid var(--accent);
+  transition: var(--transition);
+}
+
+li:hover {
+  background-color: var(--accent);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: var(--transition);
+  background-color: #fff;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(74, 111, 165, 0.2);
+}
+
+button {
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+  margin-right: 10px;
+  margin-bottom: 10px;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+#note-timestamp {
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+  color: var(--text-light);
+}
+
+#timestamp-display {
+  font-weight: 600;
+}
+
+#export-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#export-buttons button {
+  flex: 1;
+  min-width: 120px;
+}
+
+#exception-handler {
+  background-color: #fff;
+  border-left: 4px solid var(--error);
+  padding: 15px;
+}
+
+#error-message {
+  color: var(--error);
+  font-weight: 500;
+}
+
+#confirm-dialog {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background-color: #fff;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  section {
+    padding: 15px;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  #export-buttons {
+    flex-direction: column;
+  }
+
+  #export-buttons button {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  input,
+  textarea {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  button {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+}
+```

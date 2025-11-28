@@ -1,0 +1,15 @@
+{
+  "app_name": "Note-App",
+  "meta_path": "outputs/meta.json",
+  "config_path": "outputs/config.json",
+  "agents_to_run": [
+    "FrontendAgent",
+    "ValidatorAgent"
+  ],
+  "explain": "根据 meta.json 分析，Note-App 是一个纯前端应用，使用 React 构建，所有逻辑运行在前端，无后端服务或 API 依赖。因此不需要执行后端相关的 Agent。FrontendAgent 负责处理前端页面、组件和交互逻辑，如笔记列表页、编辑页、导出设置页等，符合应用的前端架构。ValidatorAgent 用于校验输入数据的合法性，例如对空笔记内容、权限不足等异常情况进行验证，符合异常处理模块的需求。因此选择 FrontendAgent 和 ValidatorAgent，排除其他不适用的 Agent。",
+  "artifacts": {
+    "frontend_dir": "outputs/frontend",
+    "tests_dir": "outputs/tests",
+    "logs_dir": "outputs/logs"
+  }
+}

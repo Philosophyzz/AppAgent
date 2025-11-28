@@ -1,0 +1,215 @@
+{
+  "test_scope": "对Note-App进行完整测试，覆盖所有核心功能模块（创建、编辑、删除、导出、加载）及用户交互逻辑。测试包括单元测试、功能测试和边界/异常场景测试，确保系统在单用户本地使用场景下的稳定性和可用性。",
+  "test_items": [
+    {
+      "name": "笔记创建模块 - 标题为空时提示错误",
+      "target": "createNote",
+      "type": "unit",
+      "steps": [
+        "调用 createNote 函数",
+        "传入空标题和内容"
+      ],
+      "expected": "显示提示信息 '标题不能为空'"
+    },
+    {
+      "name": "笔记创建模块 - 成功创建笔记",
+      "target": "createNote",
+      "type": "unit",
+      "steps": [
+        "调用 createNote 函数",
+        "传入有效标题和内容"
+      ],
+      "expected": "成功生成笔记对象并保存至 localStorage，返回包含 ID、标题、内容、时间戳的对象"
+    },
+    {
+      "name": "笔记编辑模块 - 更新笔记标题和内容",
+      "target": "updateNote",
+      "type": "unit",
+      "steps": [
+        "调用 updateNote 函数",
+        "传入笔记ID、新标题和新内容"
+      ],
+      "expected": "笔记内容被更新，updated_at 时间戳更新为当前时间，返回更新后的笔记对象"
+    },
+    {
+      "name": "笔记删除模块 - 删除前弹出确认对话框",
+      "target": "deleteNote",
+      "type": "unit",
+      "steps": [
+        "调用 deleteNote 函数",
+        "传入笔记ID"
+      ],
+      "expected": "弹出确认对话框，用户确认后从 localStorage 删除该笔记，并刷新页面显示"
+    },
+    {
+      "name": "笔记导出模块 - 导出为 .txt 格式",
+      "target": "exportNote",
+      "type": "unit",
+      "steps": [
+        "调用 exportNote 函数",
+        "传入笔记ID 和导出格式为 .txt"
+      ],
+      "expected": "生成 .txt 文件并触发下载，文件内容包含标题、内容和时间戳"
+    },
+    {
+      "name": "笔记导出模块 - 导出为 .md 格式",
+      "target": "exportNote",
+      "type": "unit",
+      "steps": [
+        "调用 exportNote 函数",
+        "传入笔记ID 和导出格式为 .md"
+      ],
+      "expected": "生成 .md 文件并触发下载，文件内容格式为 Markdown 格式"
+    },
+    {
+      "name": "笔记导出模块 - 导出为 .pdf 格式",
+      "target": "exportNote",
+      "type": "unit",
+      "steps": [
+        "调用 exportNote 函数",
+        "传入笔记ID 和导出格式为 .pdf"
+      ],
+      "expected": "生成 .pdf 文件并触发下载，文件内容包含标题、内容和时间戳"
+    },
+    {
+      "name": "笔记加载模块 - 加载本地存储中的笔记",
+      "target": "loadNotes",
+      "type": "unit",
+      "steps": [
+        "调用 loadNotes 函数",
+        "从 localStorage 中读取笔记数据"
+      ],
+      "expected": "正确渲染笔记列表页面，展示所有笔记的标题、内容摘要、创建和更新时间"
+    },
+    {
+      "name": "笔记加载模块 - 加载失败时提示错误",
+      "target": "loadNotes",
+      "type": "unit",
+      "steps": [
+        "调用 loadNotes 函数",
+        "localStorage 中的数据损坏或格式错误"
+      ],
+      "expected": "显示错误提示信息，并允许用户修复或删除该笔记"
+    },
+    {
+      "name": "笔记创建页面 - 新建笔记按钮点击跳转编辑页",
+      "target": "switchPage",
+      "type": "ui",
+      "steps": [
+        "点击 '新建笔记' 按钮",
+        "页面切换到编辑页"
+      ],
+      "expected": "显示笔记编辑页面，标题输入框和内容输入框为空"
+    },
+    {
+      "name": "笔记编辑页面 - 编辑笔记并保存",
+      "target": "saveNote",
+      "type": "ui",
+      "steps": [
+        "输入标题和内容",
+        "点击 '保存' 按钮"
+      ],
+      "expected": "笔记保存成功，返回笔记列表页，显示新笔记"
+    },
+    {
+      "name": "笔记编辑页面 - 删除笔记并确认",
+      "target": "deleteNote",
+      "type": "ui",
+      "steps": [
+        "点击 '删除' 按钮",
+        "在弹出确认对话框中点击 '确认'"
+      ],
+      "expected": "笔记从本地存储中删除，页面刷新后不再显示该笔记"
+    },
+    {
+      "name": "笔记导出页面 - 点击导出按钮选择格式",
+      "target": "exportNote",
+      "type": "ui",
+      "steps": [
+        "点击 '导出' 按钮",
+        "选择导出格式（.txt/.md/.pdf）"
+      ],
+      "expected": "触发对应格式的导出操作，文件成功下载"
+    },
+    {
+      "name": "笔记列表页 - 点击笔记项进入编辑页",
+      "target": "switchPage",
+      "type": "ui",
+      "steps": [
+        "点击笔记列表中的某条笔记项",
+        "页面跳转至编辑页"
+      ],
+      "expected": "显示该笔记的标题和内容，允许用户进行编辑"
+    },
+    {
+      "name": "笔记列表页 - 空内容笔记创建",
+      "target": "createNote",
+      "type": "unit",
+      "steps": [
+        "调用 createNote 函数",
+        "传入标题和空内容"
+      ],
+      "expected": "成功创建笔记，内容字段为空字符串"
+    },
+    {
+      "name": "笔记编辑页 - 空标题提示",
+      "target": "saveNote",
+      "type": "ui",
+      "steps": [
+        "在编辑页输入空标题",
+        "点击保存按钮"
+      ],
+      "expected": "弹出提示 '标题不能为空'，不保存笔记"
+    },
+    {
+      "name": "笔记导出页 - 导出失败时提示错误",
+      "target": "exportNote",
+      "type": "unit",
+      "steps": [
+        "调用 exportNote 函数",
+        "目标路径无写入权限"
+      ],
+      "expected": "提示用户重新选择路径或检查权限"
+    },
+    {
+      "name": "笔记加载页 - 多次刷新页面数据保持一致",
+      "target": "loadNotes",
+      "type": "unit",
+      "steps": [
+        "多次调用 loadNotes 函数",
+        "读取 localStorage 数据"
+      ],
+      "expected": "每次加载的数据一致，无数据丢失或重复"
+    },
+    {
+      "name": "笔记列表页 - 无笔记时显示提示信息",
+      "target": "renderNotes",
+      "type": "ui",
+      "steps": [
+        "localStorage 中无笔记数据",
+        "调用 renderNotes 函数"
+      ],
+      "expected": "页面显示提示 '暂无笔记，请新建笔记'"
+    },
+    {
+      "name": "笔记列表页 - 笔记内容过长时截断显示",
+      "target": "renderNotes",
+      "type": "ui",
+      "steps": [
+        "调用 renderNotes 函数",
+        "笔记内容超过100字符"
+      ],
+      "expected": "内容显示前100字符并加 '...'"
+    },
+    {
+      "name": "笔记列表页 - 时间戳格式正确显示",
+      "target": "renderNotes",
+      "type": "ui",
+      "steps": [
+        "调用 renderNotes 函数",
+        "渲染包含时间戳的笔记项"
+      ],
+      "expected": "时间戳以本地化格式显示，如 '2025/4/5 10:30:45'"
+    }
+  ]
+}

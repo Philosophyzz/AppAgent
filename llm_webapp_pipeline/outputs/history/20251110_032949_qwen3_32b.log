@@ -1,0 +1,83 @@
+=== Prompt ===
+你是一名资深软件架构调度员。下面是 meta.json 的结构化需求，请分析后决定本次流水线需要执行哪些 Agent，以及顺序。
+仅能从以下可用 Agent 列表中选择，并给出充分理由（notes）：
+["FrontendAgent", "ValidatorAgent"]
+
+【meta.json】
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "desc": "创建、修改、删除笔记，自动记录保存时间和修改时间，可重命名笔记标题",
+      "inputs": [
+        "用户输入的笔记内容",
+        "笔记标题",
+        "操作指令（创建/修改/删除）"
+      ],
+      "outputs": [
+        "保存的笔记文件",
+        "更新的笔记列表",
+        "错误提示信息"
+      ]
+    },
+    {
+      "name": "导出功能",
+      "desc": "支持导出笔记为.txt、.md、.pdf格式",
+      "inputs": [
+        "选择的导出格式",
+        "目标路径"
+      ],
+      "outputs": [
+        "导出的文件",
+        "错误提示信息"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "纯前端界面",
+    "pages": [
+      "主页（笔记列表）",
+      "笔记编辑页面",
+      "导出设置页面"
+    ],
+    "components": [
+      "笔记列表组件",
+      "编辑器组件",
+      "导出选项组件",
+      "错误提示弹窗"
+    ]
+  },
+  "backend": {
+    "required": false,
+    "framework": "",
+    "apis": [],
+    "has_auth": false
+  },
+  "database": {
+    "required": false,
+    "type": "本地存储",
+    "tables": []
+  },
+  "constraints": {
+    "frontend": [
+      "纯前端界面应用架构"
+    ],
+    "backend": [],
+    "database": [
+      "本地存储"
+    ]
+  },
+  "dependencies": [
+    "需求文档"
+  ]
+}
+
+输出严格 JSON（不要解释文本），格式：
+{
+  "agents_to_run": ["FrontendAgent","ValidatorAgent","TestAgent"],
+  "notes": "为什么选择/排除某些 Agent"
+}
+
+=== Output ===
+{"agents_to_run": ["FrontendAgent", "ValidatorAgent"], "notes": "选择 FrontendAgent 因为需求中明确指定了纯前端界面架构，包含多个页面和组件，需要前端开发支持。选择 ValidatorAgent 用于验证 meta.json 的完整性和符合约束条件。排除 TestAgent 因为需求中未提及测试相关要求，且没有后端或数据库组件需要测试。"}

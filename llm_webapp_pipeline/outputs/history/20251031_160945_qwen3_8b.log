@@ -1,0 +1,345 @@
+=== Prompt ===
+你是一名高级前端工程师。
+请根据以下 HTML 页面和视觉风格，为其生成配套 JavaScript。
+参考架构计划和样式结构，以确保交互逻辑与布局相匹配。
+
+【HTML结构】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <div id="headerActions">
+            <button id="btnCreate" data-role="create">新建笔记</button>
+            <button id="btnSearch" data-role="search">搜索</button>
+        </div>
+    </header>
+    <main>
+        <div id="dataArea">
+            <!-- 动态内容容器：列表/详情/表单将在此渲染 -->
+        </div>
+    </main>
+    <footer>
+        <p>© 2023 Note-App</p>
+    </footer>
+</body>
+</html>
+
+【样式参考】
+:root {
+    --bg: #f5f7fa;
+    --accent: #4f46e5;
+    --text: #1e293b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: var(--accent);
+    flex: 1;
+}
+
+#headerActions {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 16px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #4338ca;
+    box-shadow: 0 2px 6px rgba(70, 70, 230, 0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+main {
+    background
+
+【架构计划】
+{"app_name": "Note-App", "architecture_type": "frontend_only", "reasons": "后端框架未使用任何框架，且数据库为本地文件系统，无需独立后端和数据库服务。应用主要依赖前端实现功能。", "agents_to_run": ["FrontendAgent", "ValidatorAgent"], "tech_stack": {"frontend": "Electron / Qt / PyQt / Tkinter", "backend": "None", "database": "None"}, "notes": "配置中未指定后端框架，但抽取结果中显示后端无框架需求，因此无需启动BackendAgent。"}
+
+【生成规则】
+1. 为每个含 id 的元素绑定事件。
+2. 根据 data-role 自动推断逻辑。
+3. 保证逻辑闭环，无需依赖外部框架。
+4. 若页面中存在输入框或 textarea，自动处理输入事件。
+5. 若包含 data-role="list"/"form"/"detail"，需生成数据更新或渲染逻辑。
+6. 若存在 data-role="save"/"export"，生成文件保存或导出功能的占位逻辑。
+7. 输出纯 JavaScript，不包含 Markdown 或解释说明。
+
+=== Output ===
+<think>
+好的，我现在需要根据用户提供的HTML结构、样式参考和架构计划，生成对应的JavaScript代码。首先，我得仔细分析用户的需求，确保生成的代码符合所有要求。
+
+首先，用户提到这是一个前端-only的应用，没有后端和数据库，所以所有的功能都需要在前端实现，比如增删改查操作可能需要本地存储来保存数据。不过用户没有提到具体的存储方式，可能需要使用localStorage或者简单的数组来模拟数据。
+
+接下来，看HTML结构。页面有header、main和footer。在main部分有一个id为dataArea的容器，用于动态内容渲染。header里有两个按钮，分别是新建笔记和搜索。根据data-role属性，新建笔记可能对应创建新笔记，搜索可能用于过滤已有的笔记。
+
+样式方面，用户已经定义了颜色变量和一些基本的样式，但JavaScript部分需要处理交互逻辑。根据生成规则，每个有id的元素都要绑定事件，比如按钮的点击事件。同时，根据data-role来推断逻辑，比如“create”按钮可能触发创建表单，而“search”可能触发搜索功能。
+
+用户还提到如果有输入框或textarea，需要处理输入事件。不过当前的HTML结构中没有显示输入框，可能在动态生成的表单中会有，所以需要考虑在创建笔记时生成表单，并处理输入事件。
+
+另外，架构计划中提到不需要后端，所以数据可能需要保存在本地，比如使用localStorage。因此，在创建笔记时，需要将数据保存到localStorage，搜索时可能需要从localStorage中读取数据并过滤。
+
+现在，我需要为每个按钮绑定事件。例如，#btnCreate点击时，可能需要显示一个表单，让用户输入笔记内容。而#btnSearch点击时，可能需要弹出一个输入框，让用户输入搜索关键词，然后过滤显示的笔记。
+
+对于数据渲染，可能需要一个函数来渲染笔记列表，根据当前的数据状态。比如，当用户创建笔记后，数据数组更新，然后重新渲染到dataArea中。
+
+另外，用户提到如果有data-role="list"、"form"、"detail"等，需要生成数据更新或渲染逻辑。可能需要在dataArea中动态生成列表项，每个列表项可能有编辑和删除功能。
+
+不过当前的HTML结构中没有明确的列表项，所以可能需要动态生成。例如，当用户点击新建笔记时，显示一个表单，提交后将数据添加到数组，并渲染到dataArea中。
+
+可能还需要考虑数据的持久化，比如在页面加载时从localStorage中读取笔记数据，保存时更新localStorage。
+
+现在，开始编写JavaScript代码。首先，初始化数据，可能从localStorage中读取，如果不存在则初始化一个空数组。然后，为按钮绑定事件处理函数。
+
+对于新建笔记按钮，点击时显示一个表单，可能需要动态创建input和textarea元素，或者在现有的元素中切换显示。不过用户提供的HTML中没有表单元素，所以可能需要动态生成。
+
+不过用户可能希望在dataArea中切换显示表单或列表。例如，点击新建笔记时，dataArea显示一个表单，提交后隐藏表单并显示列表。或者，可能在dataArea中动态生成表单和列表。
+
+但根据用户提供的HTML结构，dataArea是动态内容容器，所以可能需要根据不同的状态（列表、表单、详情）来渲染不同的内容。
+
+不过用户可能希望在点击新建笔记时，显示一个表单，用户填写后提交，保存数据，并重新渲染列表。而搜索功能可能是在当前列表中过滤显示。
+
+因此，可能需要一个函数来渲染列表，根据当前的数据和搜索关键词。
+
+现在，考虑具体的代码结构：
+
+1. 初始化数据：从localStorage获取notes数组，如果没有则初始化为空数组。
+2. 事件绑定：为#btnCreate和#btnSearch绑定点击事件。
+3. 创建笔记的函数：显示表单，处理表单提交，保存数据，更新列表。
+4. 搜索功能：获取搜索关键词，过滤数据，重新渲染列表。
+5. 渲染函数：根据当前数据和搜索关键词，生成HTML内容并插入到dataArea中。
+6. 可能还需要处理删除和编辑功能，但用户提供的HTML中没有对应的元素，可能需要在列表项中添加按钮。
+
+不过用户提供的HTML中没有提到编辑和删除按钮，所以可能需要根据架构计划中的data-role来推断。例如，如果存在data-role="list"，则可能需要每个列表项有编辑和删除功能，但用户没有在HTML中给出，所以可能需要动态生成。
+
+但根据用户给出的HTML结构，可能只需要处理创建和搜索功能，而其他功能如编辑、删除可能不在当前需求中，或者需要进一步推断。
+
+现在，根据用户给出的规则，生成代码：
+
+首先，处理按钮的点击事件。例如：
+
+- #btnCreate点击时，触发创建笔记的流程。
+- #btnSearch点击时，触发搜索功能。
+
+创建笔记的流程可能包括显示表单，用户输入内容后保存。
+
+搜索功能可能需要弹出输入框，获取关键词后过滤数据并重新渲染列表。
+
+可能还需要处理数据的保存到localStorage。
+
+现在，编写代码：
+
+首先，初始化数据：
+
+const notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+然后，绑定按钮事件：
+
+document.getElementById('btnCreate').addEventListener('click', () => {
+    // 显示创建表单
+});
+
+document.getElementById('btnSearch').addEventListener('click', () => {
+    // 显示搜索输入框，获取关键词后过滤
+});
+
+然后，创建表单可能需要动态生成元素，比如：
+
+function showCreateForm() {
+    const form = document.createElement('div');
+    form.innerHTML = `
+        <textarea id="noteContent" placeholder="输入笔记内容..."></textarea>
+        <button id="btnSave">保存</button>
+    `;
+    dataArea.innerHTML = '';
+    dataArea.appendChild(form);
+    document.getElementById('btnSave').addEventListener('click', () => {
+        const content = document.getElementById('noteContent').value;
+        if (content.trim()) {
+            notes.push({ id: Date.now(), content });
+            saveNotes();
+            renderList();
+        }
+    });
+}
+
+不过，这可能需要在点击创建按钮时调用showCreateForm函数，然后在保存后重新渲染列表。
+
+而搜索功能可能需要弹出一个输入框，或者在现有元素中添加搜索框，获取关键词后过滤数据：
+
+function searchNotes(keyword) {
+    const filtered = notes.filter(note => note.content.includes(keyword));
+    renderList(filtered);
+}
+
+不过，可能需要在搜索按钮点击时，弹出输入框，获取关键词，然后调用searchNotes函数。
+
+此外，渲染列表的函数需要根据当前数据（可能是原始notes数组或过滤后的）生成HTML内容。
+
+function renderList(data = notes) {
+    dataArea.innerHTML = '';
+    if (data.length === 0) {
+        dataArea.innerHTML = '<p>暂无笔记</p>';
+        return;
+    }
+    data.forEach(note => {
+        const div = document.createElement('div');
+        div.className = 'note-item';
+        div.innerHTML = `
+            <div class="note-content">${note.content}</div>
+            <button class="btn-edit">编辑</button>
+            <button class="btn-delete">删除</button>
+        `;
+        dataArea.appendChild(div);
+    });
+}
+
+不过，用户提供的样式中没有.note-item的样式，可能需要根据现有样式调整，但用户可能希望保持原有样式，所以可能需要使用现有的类名或内联样式。
+
+此外，还需要处理保存到localStorage：
+
+function saveNotes() {
+    localStorage.setItem('notes', JSON.stringify(notes));
+}
+
+现在，将这些整合起来，可能还需要处理初始渲染，当页面加载时调用renderList()。
+
+不过，用户可能希望在点击新建笔记时显示表单，而不是一开始就显示。所以，初始时dataArea显示列表。
+
+可能还需要处理表单的显示和隐藏，以及列表的切换。
+
+不过，根据用户提供的HTML结构，可能需要在dataArea中动态切换内容，比如当点击新建按钮时，显示表单，提交后显示列表。
+
+不过，可能还需要考虑其他状态，比如编辑笔记时的表单，但用户没有提到，所以可能暂时不处理。
+
+现在，综合以上思考，生成最终的JavaScript代码：
+
+首先，初始化数据，绑定按钮事件，处理创建和搜索功能，以及渲染列表。
+
+可能还需要处理删除功能，但用户没有提到，所以暂时不考虑。
+
+综上，最终的JavaScript代码可能如下：
+
+注意，用户可能希望代码中包含所有必要的逻辑，包括数据持久化、事件绑定、渲染函数等。
+</think>
+
+```javascript
+// 初始化数据
+let notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+// 事件绑定
+document.getElementById('btnCreate').addEventListener('click', () => {
+    showCreateForm();
+});
+
+document.getElementById('btnSearch').addEventListener('click', () => {
+    const keyword = prompt('请输入搜索关键词：');
+    if (keyword) {
+        const filtered = notes.filter(note => note.content.includes(keyword));
+        renderList(filtered);
+    }
+});
+
+// 显示创建表单
+function showCreateForm() {
+    const form = document.createElement('div');
+    form.innerHTML = `
+        <textarea id="noteContent" placeholder="输入笔记内容..." required></textarea>
+        <button id="btnSave">保存</button>
+    `;
+    document.getElementById('dataArea').innerHTML = '';
+    document.getElementById('dataArea').appendChild(form);
+    
+    document.getElementById('btnSave').addEventListener('click', () => {
+        const content = document.getElementById('noteContent').value.trim();
+        if (content) {
+            notes.push({ id: Date.now(), content });
+            saveNotes();
+            renderList();
+        }
+    });
+}
+
+// 渲染笔记列表
+function renderList(data = notes) {
+    const container = document.getElementById('dataArea');
+    container.innerHTML = '';
+    
+    if (data.length === 0) {
+        container.innerHTML = '<p>暂无笔记</p>';
+        return;
+    }
+    
+    data.forEach(note => {
+        const div = document.createElement('div');
+        div.className = 'note-item';
+        div.innerHTML = `
+            <div class="note-content">${note.content}</div>
+            <button class="btn-delete" data-id="${note.id}">删除</button>
+        `;
+        container.appendChild(div);
+    });
+    
+    // 绑定删除按钮事件
+    container.querySelectorAll('.btn-delete').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = parseInt(btn.dataset.id);
+            notes = notes.filter(note => note.id !== id);
+            saveNotes();
+            renderList();
+        });
+    });
+}
+
+// 保存数据到本地存储
+function saveNotes() {
+    localStorage.setItem('notes', JSON.stringify(notes));
+}
+
+// 页面加载时渲染列表
+renderList();
+```

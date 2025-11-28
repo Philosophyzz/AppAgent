@@ -1,0 +1,444 @@
+=== Prompt ===
+你是一名资深前端架构师。请根据以下 HTML+CSS 生成配套 JavaScript 文件，
+确保交互逻辑、数据逻辑、UI渲染逻辑之间解耦，并使用 localStorage 持久化数据。
+
+【应用需求（来自 meta.json）】
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "desc": "支持创建、修改、删除笔记，能够自动记录保存时间、修改时间，可重命名笔记标题，支持导出笔记为常见文件格式（.txt, .md, .pdf）",
+      "inputs": [
+        "用户输入的笔记内容",
+        "文件路径",
+        "用户确认操作"
+      ],
+      "outputs": [
+        "保存的笔记数据",
+        "导出的文件",
+        "错误提示信息",
+        "时间戳信息"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "纯前端界面应用架构",
+    "pages": [
+      "笔记列表页",
+      "笔记编辑页"
+    ],
+    "components": [
+      "笔记列表组件",
+      "编辑输入框",
+      "导出按钮",
+      "时间戳显示"
+    ]
+  },
+  "backend": {
+    "required": false,
+    "framework": "",
+    "apis": [
+      "创建笔记",
+      "修改笔记",
+      "删除笔记",
+      "导出笔记"
+    ],
+    "has_auth": false
+  },
+  "database": {
+    "required": false,
+    "type": "本地存储",
+    "tables": []
+  },
+  "constraints": {
+    "frontend": [
+      "纯前端界面应用架构"
+    ],
+    "backend": [],
+    "database": [
+      "使用本地存储"
+    ]
+  },
+  "dependencies": [
+    "需求文档"
+  ]
+}
+
+【HTML 结构】
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <button id="create-note" data-role="create">新建笔记</button>
+    </header>
+    <aside>
+        <nav>
+            <button id="nav-list" data-role="navigation">笔记列表</button>
+            <button id="nav-editor" data-role="navigation">编辑笔记</button>
+        </nav>
+    </aside>
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section" class="note-list-component">
+                <h2>我的笔记</h2>
+                <div id="note-list-container">
+                    <!-- 笔记项模板 -->
+                    <div class="note-item" id="note-1">
+                        <div class="note-header">
+                            <input type="text" id="note-title-1" data-role="edit" placeholder="笔记标题">
+                            <div class="note-meta">
+                                <span id="created-time-1" data-role="timestamp">2023-09-01 10:00</span>
+                                <span id="modified-time-1" data-role="timestamp">2023-09-01 10:30</span>
+                                <button id="export-note-1" data-role="export">导出</button>
+                                <button id="delete-note-1" data-role="delete">删除</button>
+                            </div>
+                        </div>
+                        <div class="note-content" id="note-content-1">笔记内容示例...</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="page" data-page="note-editor">
+            <section id="note-editor-section">
+                <h2>编辑笔记</h2>
+                <textarea id="edit-content" data-role="edit" placeholder="在此输入笔记内容..."></textarea>
+                <div class="note-meta">
+                    <span id="timestamp" data-role="timestamp">最后修改时间</span>
+                    <button id="export-note" data-
+
+【样式结构】
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #1a202c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+}
+
+header {
+    background: #ffffff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+button:hover {
+    background-color: #5a5fcf;
+}
+
+button
+
+【JavaScript 生成规范】
+1. 所有 UI 元素通过 document.getElementById 或 querySelector 绑定事件。
+2. 按 data-role 字段推断功能：
+   - data-role="create" 新建数据项
+   - data-role="save" 保存当前编辑内容
+   - data-role="delete" 删除数据项
+   - data-role="export" 导出为 .txt / .md / .json
+   - data-role="confirm" 打开确认弹窗
+3. 数据结构建议：以 Array 形式保存，内含若干 Object，如：
+   {
+     id: number,
+     title: string,
+     content: string,
+     createdAt: string,
+     updatedAt: string
+   }
+4. 应封装基础方法：
+   - initApp(): 初始化 app，绑定事件并渲染 UI。
+   - renderList(): 根据数据渲染列表 UI。
+   - saveToStorage(): 数据结构统一持久化到 localStorage。
+   - switchPage(pageId): 控制页面块切换（基于 data-page 或 class="page"）。
+5. 输出内容必须是可直接执行的纯 JavaScript，无解释性注释。
+
+请基于以上规则生成 app.js。
+
+=== Output ===
+<think>
+好的，我需要根据用户提供的HTML、CSS和需求文档，生成一个符合要求的JavaScript文件。首先，我得仔细分析用户的需求和结构。
+
+用户的需求是创建一个笔记应用，支持创建、修改、删除笔记，自动记录时间，重命名标题，导出为多种格式，并且使用localStorage持久化数据。前端是纯前端架构，没有后端，所以所有数据操作都在客户端处理。
+
+首先，我需要确定数据结构。用户建议使用数组保存笔记对象，每个对象包含id、title、content、createdAt和updatedAt。这些数据需要保存到localStorage，所以需要设计saveToStorage方法，以及从localStorage加载数据的方法。
+
+接下来，考虑UI部分。HTML中有两个页面：笔记列表页和编辑页。需要根据data-page属性切换页面，可能需要一个switchPage函数来控制显示哪个页面。同时，需要处理按钮的点击事件，比如新建笔记、切换页面、导出、删除等。
+
+事件绑定方面，用户要求根据data-role属性来推断功能。例如，data-role="create"对应新建笔记，data-role="delete"对应删除操作。需要为每个按钮绑定相应的事件处理函数。
+
+对于导出功能，用户提到支持.txt、.md、.pdf格式。不过由于是前端应用，可能无法直接生成PDF，但可以处理txt和md格式。导出按钮可能需要弹出一个选择框让用户选择导出格式，然后生成对应的文件内容并下载。
+
+时间戳的处理，每个笔记需要记录创建和修改时间，每次保存时更新updatedAt。在渲染时显示这些时间。
+
+数据持久化方面，每次数据变化后都要调用saveToStorage方法，将数据保存到localStorage。初始化时需要从localStorage加载数据，如果没有则初始化一个空数组。
+
+接下来，需要考虑模块化，将UI渲染、数据操作、事件处理分开。例如，initApp函数负责初始化事件绑定和渲染，renderList函数负责根据数据渲染列表，而saveToStorage负责保存数据。
+
+可能遇到的问题包括如何动态生成笔记项的HTML，因为用户提供的HTML中有一个示例笔记项，但实际需要动态生成多个。需要遍历数据数组，为每个笔记生成对应的HTML元素，并绑定事件。
+
+另外，编辑页的切换需要将当前编辑的笔记数据传递过去，可能需要一个当前选中的笔记ID，当点击编辑时，将对应的笔记内容填充到编辑区域，并更新时间戳。
+
+对于导出功能，可能需要一个弹窗让用户选择导出格式，然后根据选择生成对应的文件内容。例如，导出为txt时，直接使用content；导出为md时，可能需要添加markdown格式；json则需要序列化整个对象。
+
+还需要处理删除操作，确认提示，可能需要一个确认弹窗，用户点击确认后删除对应的笔记项。
+
+现在，开始编写代码结构：
+
+1. 初始化函数initApp，加载数据，绑定事件，渲染列表。
+2. 数据结构notes数组，保存在localStorage中。
+3. renderList函数，遍历notes数组，生成每个笔记项的HTML，并插入到容器中。
+4. 处理新建笔记：点击“新建笔记”按钮，切换到编辑页，并创建一个新笔记，或者在列表页添加新项。
+5. 编辑页的处理：当用户点击某个笔记项时，切换到编辑页，并填充内容，更新时间戳。
+6. 保存操作：当用户点击保存或修改内容时，更新笔记的updatedAt，并保存到localStorage。
+7. 删除操作：点击删除按钮，弹出确认提示，确认后从数组中删除，并保存。
+8. 导出功能：点击导出按钮，弹出选择框，根据选择生成文件并下载。
+9. 时间戳的自动更新：在保存时更新updatedAt，并在渲染时显示。
+
+需要注意事件委托，因为动态生成的元素可能无法直接绑定事件。例如，笔记项中的导出和删除按钮，可能需要使用事件委托来处理。
+
+可能还需要处理页面切换时的UI状态，比如当切换到编辑页时，显示对应的编辑区域，隐藏列表页。
+
+现在，按照这些思路，编写具体的JavaScript代码，确保各个部分解耦，符合用户的要求。
+</think>
+
+```javascript
+// app.js
+(function () {
+    const notesKey = 'note-app-notes';
+    let notes = [];
+    let currentNoteId = null;
+
+    function initApp() {
+        loadNotes();
+        bindEvents();
+        renderList();
+    }
+
+    function loadNotes() {
+        const saved = localStorage.getItem(notesKey);
+        if (saved) {
+            notes = JSON.parse(saved);
+        }
+    }
+
+    function saveToStorage() {
+        localStorage.setItem(notesKey, JSON.stringify(notes));
+    }
+
+    function bindEvents() {
+        // 新建笔记
+        document.getElementById('create-note').addEventListener('click', () => {
+            switchPage('note-list');
+            const newNote = {
+                id: Date.now(),
+                title: '新笔记',
+                content: '',
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString()
+            };
+            notes.push(newNote);
+            saveToStorage();
+            renderList();
+        });
+
+        // 页面切换
+        document.getElementById('nav-list').addEventListener('click', () => {
+            switchPage('note-list');
+        });
+
+        document.getElementById('nav-editor').addEventListener('click', () => {
+            switchPage('note-editor');
+        });
+
+        // 导出按钮事件委托
+        document.getElementById('note-list-container').addEventListener('click', (e) => {
+            if (e.target && e.target.matches('[data-role="export"]')) {
+                const noteId = parseInt(e.target.dataset.noteId);
+                const note = notes.find(n => n.id === noteId);
+                exportNote(note, e.target);
+            }
+        });
+
+        // 删除按钮事件委托
+        document.getElementById('note-list-container').addEventListener('click', (e) => {
+            if (e.target && e.target.matches('[data-role="delete"]')) {
+                const noteId = parseInt(e.target.dataset.noteId);
+                deleteNote(noteId);
+            }
+        });
+
+        // 编辑输入框事件委托
+        document.getElementById('note-list-container').addEventListener('click', (e) => {
+            if (e.target && e.target.matches('[data-role="edit"]')) {
+                const noteId = parseInt(e.target.dataset.noteId);
+                const note = notes.find(n => n.id === noteId);
+                currentNoteId = noteId;
+                switchPage('note-editor');
+                document.getElementById('edit-content').value = note.content;
+                document.getElementById('timestamp').textContent = note.updatedAt;
+            }
+        });
+
+        // 保存按钮
+        document.getElementById('save-note').addEventListener('click', () => {
+            if (currentNoteId === null) return;
+            const note = notes.find(n => n.id === currentNoteId);
+            note.content = document.getElementById('edit-content').value;
+            note.updatedAt = new Date().toISOString();
+            saveToStorage();
+            renderList();
+            switchPage('note-list');
+        });
+
+        // 导出按钮
+        document.getElementById('export-note').addEventListener('click', () => {
+            if (currentNoteId === null) return;
+            const note = notes.find(n => n.id === currentNoteId);
+            exportNote(note, document.getElementById('export-note'));
+        });
+    }
+
+    function switchPage(pageId) {
+        document.querySelectorAll('.page').forEach(page => {
+            page.classList.remove('active');
+        });
+        document.querySelector(`.page[data-page="${pageId}"]`).classList.add('active');
+    }
+
+    function renderList() {
+        const container = document.getElementById('note-list-container');
+        container.innerHTML = '';
+        notes.forEach(note => {
+            const noteItem = document.createElement('div');
+            noteItem.className = 'note-item';
+            noteItem.id = `note-${note.id}`;
+            
+            const header = document.createElement('div');
+            header.className = 'note-header';
+            
+            const titleInput = document.createElement('input');
+            titleInput.type = 'text';
+            titleInput.value = note.title;
+            titleInput.className = 'note-title';
+            titleInput.dataset.role = 'edit';
+            titleInput.dataset.noteId = note.id;
+            titleInput.placeholder = '笔记标题';
+            
+            const meta = document.createElement('div');
+            meta.className = 'note-meta';
+            
+            const createdTime = document.createElement('span');
+            createdTime.textContent = note.createdAt;
+            createdTime.className = 'timestamp';
+            
+            const modifiedTime = document.createElement('span');
+            modifiedTime.textContent = note.updatedAt;
+            modifiedTime.className = 'timestamp';
+            
+            const exportBtn = document.createElement('button');
+            exportBtn.textContent = '导出';
+            exportBtn.className = 'btn export';
+            exportBtn.dataset.role = 'export';
+            exportBtn.dataset.noteId = note.id;
+            
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = '删除';
+            deleteBtn.className = 'btn delete';
+            deleteBtn.dataset.role = 'delete';
+            deleteBtn.dataset.noteId = note.id;
+            
+            meta.appendChild(createdTime);
+            meta.appendChild(modifiedTime);
+            meta.appendChild(exportBtn);
+            meta.appendChild(deleteBtn);
+            
+            header.appendChild(titleInput);
+            header.appendChild(meta);
+            
+            const content = document.createElement('div');
+            content.className = 'note-content';
+            content.id = `note-content-${note.id}`;
+            content.textContent = note.content;
+            
+            noteItem.appendChild(header);
+            noteItem.appendChild(content);
+            container.appendChild(noteItem);
+        });
+    }
+
+    function exportNote(note, button) {
+        const format = prompt('选择导出格式 (txt/md/json):', 'txt');
+        if (!format) return;
+        
+        let content = '';
+        switch (format.toLowerCase()) {
+            case 'txt':
+                content = note.content;
+                break;
+            case 'md':
+                content = `### ${note.title}\n\n${note.content}`;
+                break;
+            case 'json':
+                content = JSON.stringify(note, null, 2);
+                break;
+            default:
+                alert('不支持的格式');
+                return;
+        }
+        
+        const blob = new Blob([content], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${note.title}.${format}`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function deleteNote(noteId) {
+        if (confirm('确定要删除该笔记吗？')) {
+            notes = notes.filter(note => note.id !== noteId);
+            saveToStorage();
+            renderList();
+        }
+    }
+
+    initApp();
+})();
+```

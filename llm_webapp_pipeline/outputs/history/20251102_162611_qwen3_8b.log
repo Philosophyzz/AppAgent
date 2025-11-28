@@ -1,0 +1,225 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="create-note" data-role="create">创建笔记</button>
+        </nav>
+    </header>
+    <aside>
+        <nav>
+            <button id="nav-list" data-page="list">笔记列表</button>
+            <button id="nav-edit" data-page="edit">编辑笔记</button>
+        </nav>
+    </aside>
+    <main>
+        <div class="page" data-page="list">
+            <section id="note-list-section">
+                <h2>笔记列表</h2>
+                <div id="note-list">
+                    <!-- 笔记项 -->
+                </div>
+            </section>
+        </div>
+        <div class="page" data-page="edit">
+            <section id="note-edit-section">
+                <h2>编辑笔记</h2>
+                <textarea id="note-editor" data-role="edit" placeholder="在此输入笔记内容..."></textarea>
+                <button id="save-note" data-role="save">保存</button>
+                <button id="export-button" data-role="export">导出为PDF</button>
+                <div id="confirm-dialog">
+                    <p>确定要删除此笔记吗？</p>
+                    <button id="confirm-yes" data-role="confirm">确认</button>
+                    <button id="confirm-no" data-role="cancel">取消</button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
+
+=== Output ===
+<think>
+嗯，用户让我生成一个现代化、通用的CSS样式，基于提供的HTML结构。首先，我需要理解他们的需求。目标有六个点，我得一一对应。
+
+首先，通用风格不依赖具体场景。所以不能针对某个应用定制，得保持通用性。柔和色系和简洁布局，可能需要用低饱和度的颜色，比如浅灰、淡蓝之类的。响应式布局方面，宽度小于600px时堆叠，所以需要媒体查询，让元素在小屏幕时垂直排列。
+
+CSS变量是必须的，定义--bg、--accent、--text。这样方便主题切换，也符合现代CSS的做法。按钮、输入框、区域容器要统一风格，可能需要设置相同的边框、内边距、字体等。
+
+接下来分析HTML结构。Header有标题和导航按钮，aside有侧边栏的按钮，main里有两个page，分别是列表和编辑页面。还有textarea、按钮、确认对话框等元素。
+
+我需要为这些元素设置样式。首先设置全局的字体、行高、颜色变量。然后body的背景色用--bg，文字颜色用--text。可能需要设置一些通用的样式，比如box-sizing为border-box，方便布局。
+
+对于header，可能需要固定定位或者居中，但用户没有特别说明，所以保持默认。标题h1的样式，可能需要加粗，颜色用--text。导航按钮应该统一风格，圆角、内边距，悬停变色，active状态的样式。
+
+aside的导航按钮同样处理，可能用flex布局，按钮之间有间距。main里的page，可能需要隐藏非当前页，用display: none或者通过JavaScript切换。但CSS里可以设置默认隐藏，然后通过类控制显示。
+
+列表部分的note-list，每个笔记项可能需要卡片式设计，用flex布局，间距，悬停效果。编辑页面的textarea和按钮需要统一风格，按钮可能有hover和active状态。确认对话框需要居中显示，背景半透明，可能用position: fixed，z-index高。
+
+响应式布局方面，当宽度小于600px时，侧边栏和主内容可能需要堆叠，比如用flex-direction: column。或者让aside和main在小屏幕时上下排列。可能需要媒体查询调整布局。
+
+按钮的统一风格：padding、border-radius、背景色、文字颜色。输入框和textarea也要有相同的边框，focus时变色。区域容器可能指section，设置内边距、背景色等。
+
+需要确保所有元素都使用CSS变量，比如按钮的背景色用--accent，文字颜色用--text。可能还要设置过渡效果，让hover和active更平滑。
+
+检查是否有遗漏的元素，比如确认对话框的按钮，需要和普通按钮一样样式。可能还需要处理按钮的间距、对齐方式。
+
+最后，确保没有注释和Markdown，只输出CSS。可能需要测试不同屏幕尺寸下的布局，确保响应式正确。同时，颜色要柔和，避免太刺眼，比如使用#f5f7fa作为背景，#6c63ff作为accent，#333作为text。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c63ff;
+    --text: #333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+nav button:hover {
+    background-color: #5a51d9;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+}
+
+.page {
+    display: none;
+    flex: 1;
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+section {
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    resize: vertical;
+    margin-bottom: 1rem;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button:hover {
+    background-color: #5a51d9;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.confirm-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 1000;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.confirm-dialog button {
+    padding: 0.5rem 1rem;
+    width: fit-content;
+}
+
+@media (max-width: 600px) {
+    header, main {
+        flex-direction: column;
+    }
+    
+    aside {
+        width: 100%;
+        order: 1;
+    }
+    
+    main {
+        order: 2;
+    }
+}

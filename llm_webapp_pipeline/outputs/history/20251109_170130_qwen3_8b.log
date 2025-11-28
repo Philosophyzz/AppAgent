@@ -1,0 +1,278 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <section id="note-list" data-role="note-list">
+      <h2>我的笔记</h2>
+      <ul>
+        <li id="note-1" data-role="note-item">
+          <div class="note-header">
+            <span data-role="note-title">笔记标题1</span>
+            <button data-action="edit">编辑</button>
+            <button data-action="delete">删除</button>
+          </div>
+          <div class="note-content" data-role="note-content">
+            这是笔记内容...
+          </div>
+          <div class="note-meta">
+            <span data-role="saved-at">2023-10-01 10:00</span>
+            <span data-role="last-edited">2023-10-01 11:30</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <div id="editor" data-role="editor">
+      <div class="editor-header">
+        <input type="text" id="note-title-input" data-role="note-title-input" placeholder="输入新标题" />
+        <button data-action="save">保存</button>
+        <button data-action="export">导出</button>
+      </div>
+      <textarea id="note-content-input" data-role="note-content-input" placeholder="在此输入笔记内容..."></textarea>
+    </div>
+
+    <div id="export-selector" data-role="export-selector">
+      <button data-action="export">导出为</button>
+      <select id="export-format" data-role="export-format">
+        <option value="txt">TXT</option>
+        <option value="md">MD</option>
+        <option value="pdf">PDF</option>
+      </select>
+    </div>
+
+    <div id="confirm-dialog" data-role="dialog" class="dialog-hidden">
+      <div class="dialog-content">
+        <p data-role="dialog-message">确定要删除此笔记吗？</p>
+        <button data-action="confirm">确认</button>
+        <button data-action="cancel">取消</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+=== Output ===
+<think>
+嗯，用户让我生成一个现代化、通用的CSS样式，基于他们提供的HTML结构。首先，我需要仔细分析他们的需求。目标有六个点，我需要逐一满足。
+
+首先，通用风格，不依赖具体应用场景。这意味着样式应该适用于各种页面，不能太特定于某个功能。然后是柔和色系和简洁布局，所以颜色应该选择低饱和度的，比如浅灰、淡蓝之类的，布局要干净，避免过多装饰。
+
+支持hover/active状态和响应式布局，宽度小于600px时堆叠。这需要媒体查询来处理不同屏幕尺寸，确保在小屏幕上元素堆叠，比如按钮和输入框可能需要调整位置或者变成垂直排列。
+
+使用CSS变量定义主题，变量名是--bg、--accent、--text。这需要在根元素定义这些变量，然后在各个部分引用。比如背景色用--bg，强调色用--accent，文字颜色用--text。
+
+按钮、输入框、区域容器要统一风格。这意味着按钮、输入框、textarea等元素的边框、内边距、字体等要一致，可能使用相同的圆角、边框颜色、内边距等。
+
+接下来，我需要考虑HTML结构中的各个部分。比如note-list里的li元素，每个note-item应该有header、content、meta部分。编辑器部分有header和textarea，导出选择器有按钮和select，还有确认对话框。
+
+首先设置根元素的字体和变量。比如，设置--bg为浅灰色，--accent为蓝色，--text为深灰色。然后全局样式，比如body的背景色、字体，以及盒模型设置。
+
+对于note-item，可能需要flex布局，让标题、编辑和删除按钮水平排列。在小屏幕上，可能需要堆叠，所以用媒体查询调整flex方向为column。
+
+按钮的样式要统一，使用变量，hover和active状态改变背景色和颜色。输入框和textarea也要有相同的边框、内边距、字体，可能用outline-none，focus时有边框变化。
+
+确认对话框需要隐藏，当显示时出现，可能用transform或者opacity来控制，但用户可能希望用类名来切换，比如dialog-hidden。所以需要设置默认隐藏，当需要显示时移除该类。
+
+响应式布局方面，当屏幕宽度小于600px时，note-item的按钮堆叠，或者编辑器部分的按钮和输入框排列方式调整。可能需要媒体查询，调整flex方向或者元素的位置。
+
+还要注意各个部分的间距，使用padding和margin保持整洁。比如note-header和note-content之间的间距，以及meta部分的位置。
+
+检查是否有遗漏的部分，比如export-selector的按钮和select，是否需要统一样式。还有确认对话框的按钮，是否和普通按钮风格一致。
+
+最后，确保所有元素都使用CSS变量，避免硬编码颜色值，方便主题切换。测试各个状态下的样式是否符合要求，比如hover按钮颜色变化，active状态的反馈。
+
+可能还需要处理一些细节，比如textarea的最小高度，确保输入区域足够大。按钮的padding一致，字体大小合适。确保整体布局在不同屏幕尺寸下都美观且易用。
+</think>
+
+:root {
+  --bg: #f5f7fa;
+  --accent: #6c6ce5;
+  --text: #1e293b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 20px;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+section, div, textarea {
+  background-color: var(--bg);
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 20px;
+  transition: all 0.2s ease;
+}
+
+section:hover, div:hover, textarea:hover {
+  border-color: var(--accent);
+  box-shadow: 0 2px 8px rgba(108, 108, 229, 0.15);
+}
+
+.note-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.note-title {
+  flex: 1;
+  margin-right: 16px;
+  font-weight: 500;
+}
+
+button {
+  background: none;
+  border: none;
+  color: var(--accent);
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: rgba(108, 108, 229, 0.1);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.note-content {
+  min-height: 80px;
+  padding: 12px;
+  border-radius: 6px;
+  background-color: #e9edf5;
+  margin-bottom: 12px;
+}
+
+.note-meta {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.editor-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.editor-header input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  font-size: 14px;
+  margin-right: 12px;
+}
+
+.editor-header input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(108, 108, 229, 0.2);
+}
+
+textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  font-size: 14px;
+  resize: vertical;
+  min-height: 200px;
+}
+
+.export-selector {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.export-selector button {
+  flex: 1;
+  padding: 8px 12px;
+}
+
+.export-selector select {
+  padding: 8px 12px;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.dialog-hidden {
+  display: none;
+}
+
+.dialog-content {
+  background-color: var(--bg);
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.dialog-content button {
+  margin: 8px 4px;
+  padding: 8px 16px;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  .note-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .note-header button {
+    margin-top: 8px;
+    width: 100%;
+    text-align: left;
+  }
+  
+  .editor-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .editor-header input, .export-selector button, .export-selector select {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+}

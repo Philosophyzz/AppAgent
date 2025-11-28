@@ -1,0 +1,14 @@
+{
+
+
+  "app_name": "Note-App",
+  "architecture_type": "frontend_only",
+  "reasons": "应用的前端和后端逻辑都包含在同一个进程中，没有独立的后端服务或数据库。前端使用Electron/Qt/PyQt/Tkinter等框架，后端逻辑直接在前端处理，且使用本地文件系统存储数据。",
+  "agents_to_run": ["FrontendAgent", "ValidatorAgent"],
+  "tech_stack": {
+    "frontend": "Electron/Qt/PyQt/Tkinter",
+    "backend": "None",
+    "database": "None"
+  },
+  "notes": "应用没有独立的后端服务或数据库，因此不需要启动BackendAgent和DatabaseAgent。"
+}

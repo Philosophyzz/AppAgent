@@ -1,0 +1,266 @@
+=== Prompt ===
+请根据以下 meta.json 的功能需求，对 HTML、CSS、JS 代码进行修复，
+确保每个功能都有对应的交互元素和逻辑函数。
+
+【功能需求】
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "desc": "支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题",
+      "inputs": [
+        "笔记内容",
+        "标题",
+        "文件路径"
+      ],
+      "outputs": [
+        "保存的笔记数据",
+        "错误提示信息",
+        "导出文件"
+      ]
+    },
+    {
+      "name": "导出模块",
+      "desc": "支持将笔记导出为常见文件格式（如 .txt 、.md 、.pdf ）",
+      "inputs": [
+        "笔记数据",
+        "导出格式",
+        "目标路径"
+      ],
+      "outputs": [
+        "导出文件",
+        "错误提示信息"
+      ]
+    },
+    {
+      "name": "时间戳记录",
+      "desc": "自动记录笔记的保存时间与修改时间",
+      "inputs": [
+        "笔记数据"
+      ],
+      "outputs": [
+        "带时间戳的笔记数据"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "Electron / Qt / PyQt / Tkinter",
+    "pages": [
+      "笔记列表页",
+      "笔记编辑页",
+      "导出设置页"
+    ],
+    "components": [
+      "笔记列表",
+      "编辑框",
+      "保存按钮",
+      "导出按钮",
+      "时间戳显示"
+    ]
+  },
+  "backend": {
+    "framework": "",
+    "apis": [
+      "创建笔记API",
+      "修改笔记API",
+      "删除笔记API",
+      "导出笔记API",
+      "加载笔记API"
+    ],
+    "has_auth": false
+  },
+  "database": {
+    "required": false,
+    "type": "本地文件系统（JSON 或 SQLite）",
+    "tables": []
+  },
+  "constraints": {
+    "frontend": [
+      "基于Electron / Qt / PyQt / Tkinter框架开发"
+    ],
+    "backend": [],
+    "database": [
+      "使用本地文件系统存储",
+      "支持JSON或SQLite格式"
+    ]
+  },
+  "dependencies": [
+    "需求文档",
+    "config.json"
+  ]
+}
+
+【HTML】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="new-note-btn" data-role="create">新建笔记</button>
+            <button id="export-btn" data-role="export">导出笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav id="page-nav">
+            <button data-page="note-list" id="list-page-btn">笔记列表</button>
+            <button data-page="note-edit" id="edit-page-btn">编辑笔记</button>
+            <button data
+
+【CSS】
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #2d3748;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #ffffff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+nav button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+nav button:hover {
+    background-color: #5a67d8;
+    transform: translateY(-1px);
+}
+
+nav button:active {
+    background-color: #4b55d4;
+}
+
+aside {
+    background-color: #ffffff;
+    padding: 1rem;
+    width: 200px;
+    border-right: 1px solid #e2e8f0;
+}
+
+aside nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.375rem;
+    background-color: transparent;
+    color: var(--text);
+    transition: all 0.2s ease;
+}
+
+aside nav button:hover {
+    background-color: #f1f5f9;
+}
+
+main {
+    flex: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.area-container {
+ 
+
+【JS】
+const newNoteBtn = document.getElementById("new-note-btn");
+const exportBtn = document.getElementById("export-btn");
+const listPageBtn = document.getElementById("list-page-btn");
+const editPageBtn = document.getElementById("edit-page-btn");
+
+newNoteBtn.addEventListener("click", handleCreate);
+exportBtn.addEventListener("click", handleExport);
+
+function toggleActive(element) {
+    element.classList.toggle("active");
+}
+
+function hideElement(element) {
+    element.classList.add("hidden");
+}
+
+function showElement(element) {
+    element.classList.remove("hidden");
+}
+
+function showToast(message) {
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+
+function refreshList() { }
+function updateEditor(data) { }
+function updateTimestamp(data) { }
+function handleSave(e) { /* TODO */ }
+function handleCreate(e) { /* TODO */ }
+function handleExport(e) { /* TODO */ }
+function handlePageChange(e) { /* TODO */ }
+function handleExportFormatChange(e) { /* TODO */ }
+function handleExportPathChange(e) { /* TODO */ }
+
+【修复要求】
+1. 为所有 meta.features 中的功能补全前端逻辑（按钮、事件函数）。
+2. 若 HTML 中缺少交互区域，请补充 data-role 元素。
+3. 若 JS 中缺少对应函数，请创建空逻辑函数 handleXxx()。
+4. 输出 JSON 格式：
+{
+  "html_fixed": "<修复后的HTML>",
+  "css_fixed": "<修复后的CSS>",
+  "js_fixed": "<修复后的JS>"
+}
+
+=== Output ===
+{
+  "html_fixed": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Note-App</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n    <header>\n        <h1>Note-App</h1>\n        <nav>\n            <button id=\"new-note-btn\" data-role=\"create\">新建笔记</button>\n            <button id=\"export-btn\" data-role=\"export\">导出笔记</button>\n        </nav>\n    </header>\n\n    <aside>\n        <nav id=\"page-nav\">\n            <button data-page=\"note-list\" id=\"list-page-btn\">笔记列表</button>\n            <button data-page=\"note-edit\" id=\"edit-page-btn\">编辑笔记</button>\n            <button data-page=\"export-settings\" id=\"export-page-btn\">导出设置</button>\n        </nav>\n    </aside>\n\n    <main>\n        <div id=\"note-list\" class=\"page\">\n            <ul id=\"notes-list\"></ul>\n        </div>\n        <div id=\"note-editor\" class=\"page\">\n            <div>\n                <input type=\"text\" id=\"note-title\" placeholder=\"标题\">\n                <textarea id=\"note-content\" placeholder=\"输入笔记内容...\"></textarea>\n            </div>\n            <div>\n                <button id=\"save-note-btn\">保存笔记</button>\n                <button id=\"delete-note-btn\">删除笔记</button>\n                <button id=\"rename-note-btn\">重命名</button>\n            </div>\n        </div>\n        <div id=\"export-settings\" class=\"page\">\n            <div>\n                <label>导出格式:\n                    <select id=\"export-format\">\n                        <option value=\"txt\">.txt</option>\n                        <option value=\"md\">.md</option>\n                        <option value=\"pdf\">.pdf</option>\n                    </select>\n                </label>\n                <label>目标路径:\n                    <input type=\"text\" id=\"export-path\" placeholder=\"请输入保存路径\">\n                </label>\n            </div>\n            <button id=\"export-confirm-btn\">确认导出</button>\n        </div>\n    </main>\n\n    <footer>\n        <div id=\"timestamp-display\"></div>\n    </footer>\n\n    <script src=\"script.js\"></script>\n</body>\n</html>",
+  "css_fixed": ":root {\n    --bg: #f5f7fa;\n    --accent: #6c6ce5;\n    --text: #2d3748;\n}\n\n* {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 0;\n}\n\nbody {\n    font-family: 'Segoe UI', Tahoma, sans-serif;\n    line-height: 1.6;\n    background-color: var(--bg);\n    color: var(--text);\n    display: flex;\n    flex-direction: column;\n    min-height: 100vh;\n}\n\nheader {\n    background-color: #ffffff;\n    padding: 1rem 1.5rem;\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    border-bottom: 1px solid #e2e8f0;\n}\n\nheader h1 {\n    font-size: 1.5rem;\n    margin: 0;\n}\n\nnav button {\n    padding: 0.75rem 1.5rem;\n    font-size: 1rem;\n    border: none;\n    border-radius: 0.375rem;\n    background-color: var(--accent);\n    color: white;\n    cursor: pointer;\n    transition: all 0.2s ease;\n}\n\nnav button:hover {\n    background-color: #5a67d8;\n    transform: translateY(-1px);\n}\n\nnav button:active {\n    background-color: #4b55d4;\n}\n\naside {\n    background-color: #ffffff;\n    padding: 1rem;\n    width: 200px;\n    border-right: 1px solid #e2e8f0;\n}\n\naside nav button {\n    display: block;\n    width: 100%;\n    text-align: left;\n    padding: 0.75rem 1rem;\n    margin-bottom: 0.5rem;\n    border-radius: 0.375rem;\n    background-color: transparent;\n    color: var(--text);\n    transition: all 0.2s ease;\n}\n\naside nav button:hover {\n    background-color: #f1f5f9;\n}\n\nmain {\n    flex: 1;\n    padding: 1rem;\n    display: flex;\n    flex-direction: column;\n    gap: 1rem;\n}\n\n.page {\n    display: none;\n}\n\n.page.active {\n    display: flex;\n    flex-direction: column;\n    gap: 1rem;\n}\n\n.area-container {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n    gap: 1rem;\n}\n\n#notes-list {\n    list-style: none;\n    padding: 0;\n}\n\n#notes-list li {\n    background-color: #ffffff;\n    padding: 1rem;\n    border-radius: 0.5rem;\n    margin-bottom: 0.5rem;\n    cursor: pointer;\n    transition: all 0.2s ease;\n}\n\n#notes-list li:hover {\n    background-color: #f1f5f9;\n}\n\n#note-editor {\n    display: flex;\n    flex-direction: column;\n    gap: 1rem;\n}\n\n#note-editor input, #note-editor textarea {\n    flex: 1;\n    padding: 0.75rem;\n    border: 1px solid #e2e8f0;\n    border-radius: 0.375rem;\n    font-size: 1rem;\n}\n\n#note-editor button {\n    padding: 0.75rem 1.5rem;\n    border: none;\n    border-radius: 0.375rem;\n    background-color: var(--accent);\n    color: white;\n    cursor: pointer;\n    transition: all 0.2s ease;\n}\n\n#note-editor button:hover {\n    background-color: #5a67d8;\n}\n\n#export-settings {\n    display: flex;\n    flex-direction: column;\n    gap: 1rem;\n}\n\n#export-settings label {\n    display: flex;\n    align-items: center;\n    gap: 0.5rem;\n}\n\n#export-settings select, #export-settings input {\n    padding: 0.5rem;\n    border: 1px solid #e2e8f0;\n    border-radius: 0.375rem;\n    font-size: 1rem;\n}\n\n#export-settings button {\n    padding: 0.75rem 1.5rem;\n    border: none;\n    border-radius: 0.375rem;\n    background-color: var(--accent);\n    color: white;\n    cursor: pointer;\n    transition: all 0.2s ease;\n}\n\n#export-settings button:hover {\n    background-color: #5a67d8;\n}\n\nfooter {\n    background-color: #ffffff;\n    padding: 1rem;\n    border-top: 1px solid #e2e8f0;\n}\n\n#timestamp-display {\n    font-style: italic;\n    color: #666;\n}\n\n.toast {\n    position: fixed;\n    bottom: 20px;\n    left: 50%;\n    transform: translateX(-50%);\n    background-color: #4b55d4;\n    color: white;\n    padding: 0.75rem 1.5rem;\n    border-radius: 0.375rem;\n    font-size: 1rem;\n    display: flex;\n    align-items: center;\n    gap: 0.5rem;\n}\n\n.toast .icon {\n    font-size: 1.2rem;\n}\n\n.hidden {\n    display: none;\n}\n",
+  "js_fixed": "const newNoteBtn = document.getElementById(\"new-note-btn\");\nconst exportBtn = document.getElementById(\"export-btn\");\nconst listPageBtn = document.getElementById(\"list-page-btn\");\nconst editPageBtn = document.getElementById(\"edit-page-btn\");\nconst exportPageBtn = document.getElementById(\"export-page-btn\");\nconst saveNoteBtn = document.getElementById(\"save-note-btn\");\nconst deleteNoteBtn = document.getElementById(\"delete-note-btn\");\nconst renameNoteBtn = document.getElementById(\"rename-note-btn\");\nconst exportFormatSelect = document.getElementById(\"export-format\");\nconst exportPathInput = document.getElementById(\"export-path\");\nconst exportConfirmBtn = document.getElementById(\"export-confirm-btn\");\nconst notesList = document.getElementById(\"notes-list\");\nconst timestampDisplay = document.getElementById(\"timestamp-display\");\n\nlet currentNote = null;\nlet notes = [];\n\nfunction toggleActive(element) {\n    element.classList.toggle(\"active\");\n}\n\nfunction hideElement(element) {\n    element.classList.add(\"hidden\");\n}\n\nfunction showElement(element) {\n    element.classList.remove(\"hidden\");\n}\n\nfunction showToast(message) {\n    const toast = document.createElement(\"div\");\n    toast.className = \"toast\";\n    toast.textContent = message;\n    document.body.appendChild(toast);\n    setTimeout(() => {\n        toast.remove();\n    }, 3000);\n}\n\nfunction refreshList() {\n    notesList.innerHTML = '';\n    notes.forEach((note, index) => {\n        const li = document.createElement('li');\n        li.textContent = note.title;\n        li.addEventListener('click', () => loadNote(index));\n        notesList.appendChild(li);\n    });\n}\n\nfunction loadNote(index) {\n    const note = notes[index];\n    document.getElementById(\"note-title\").value = note.title;\n    document.getElementById(\"note-content\").value = note.content;\n    updateTimestamp(note);\n    currentNote = { index, note };\n    showElement(editPageBtn);\n    hideElement(listPageBtn);\n    hideElement(exportPageBtn);\n}\n\nfunction updateTimestamp(data) {\n    const now = new Date();\n    const timestamp = `保存时间: ${now.toLocaleString()}, 修改时间: ${now.toLocaleString()}`;\n    timestampDisplay.textContent = timestamp;\n}\n\nfunction saveNote() {\n    if (currentNote) {\n        const { index, note } = currentNote;\n        note.title = document.getElementById(\"note-title\").value;\n        note.content = document.getElementById(\"note-content\").value;\n        notes[index] = note;\n        showToast('笔记已保存');\n    } else {\n        const title = document.getElementById(\"note-title\").value;\n        const content = document.getElementById(\"note-content\").value;\n        const newNote = { title, content, timestamp: new Date() };\n        notes.push(newNote);\n        loadNote(notes.length - 1);\n        showToast('新笔记已创建');\n    }\n    refreshList();\n}\n\nfunction deleteNote() {\n    if (currentNote) {\n        notes.splice(currentNote.index, 1);\n        currentNote = null;\n        refreshList();\n        showToast('笔记已删除');\n        hideElement(editPageBtn);\n        showElement(listPageBtn);\n    }\n}\n\nfunction renameNote() {\n    const title = prompt('请输入新标题:', currentNote.note.title);\n    if (title) {\n        currentNote.note.title = title;\n        showToast('标题已更新');\n        refreshList();\n    }\n}\n\nfunction exportNote() {\n    const format = exportFormatSelect.value;\n    const path = exportPathInput.value;\n    if (!path) {\n        showToast('请输入目标路径');\n        return;\n    }\n    showToast(`导出中... 格式: ${format}, 路径: ${path}`);\n    // 这里可以添加实际的导出逻辑，如保存文件等\n}\n\nnewNoteBtn.addEventListener('click', () => {\n    const title = prompt('请输入新笔记标题:');\n    if (title) {\n        const newNote = { title, content: '', timestamp: new Date() };\n        notes.push(newNote);\n        loadNote(notes.length - 1);\n        showToast('新笔记已创建');\n    }\n});\n\nsaveNoteBtn.addEventListener('click', saveNote);\ndeleteNoteBtn.addEventListener('click', deleteNote);\nrenameNoteBtn.addEventListener('click', renameNote);\nexportConfirmBtn.addEventListener('click', exportNote);\n\n// 初始化\nrefreshList();\nshowElement(listPageBtn);\n"
+}

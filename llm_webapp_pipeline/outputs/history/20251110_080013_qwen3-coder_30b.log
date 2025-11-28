@@ -1,0 +1,176 @@
+=== Prompt ===
+你是一名专业的前端测试工程师。请根据以下 HTML 和 JS 源代码，
+编写一份 Jest 自动化测试脚本，验证页面 DOM 元素的存在性、
+交互行为（按钮点击、输入、localStorage 操作等），并使用 jsdom 模拟浏览器环境。
+
+请严格遵循以下要求：
+1. 从 HTML 中提取所有带有 id 或 data-role 的元素；
+2. 对每个按钮、输入框或关键组件生成对应的测试；
+3. 所有测试都使用 document.getElementById 或 querySelector；
+4. 每个功能点用独立的 test() 块；
+5. 输出必须是纯 JavaScript 代码，无任何 Markdown、解释、注释。
+
+【HTML 源码】
+'<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>\n  <title>Note-App</title>\n  <link rel="stylesheet" href="style.css" />\n</head>\n<body>\n  <header role="banner">\n    <h1>Note-App</h1>\n  </header>\n\n  <main role="main">\n    <section id="note-list-page" class="page">\n      <header role="region">\n        <h2>笔记列表</h2>\n      </header>\n      <aside role="complementary">\n        <button id="create-note-btn" data-role="create-note">新建笔记</button>\n      </aside>\n      <div id="notes-container" data-role="notes-list"></div>\n    </section>\n\n    <section id="note-edit-page" class="page" hidden>\n      <header role="region">\n        <h2>编辑笔记</h2>\n      </header>\n      <div role="region">\n        <input type="text" id="note-title-input" data-role="title-input" placeholder="输入标题" />\n        <textarea id="note-content-input" data-role="content-input" placeholder="输入内容"></textarea>\n        <button id="save-note-btn" data-role="save-note">保存</button>\n        <button id="delete-note-btn" data-role="delete-note">删除</button>\n      </div>\n    </section>\n\n    <section id="export-page" class="page" hidden>\n      <header role="region">\n        <h2>导出笔记</h2>\n      </header>\n      <div role="region">\n        <button id="export-txt-btn" data-role="export-txt">导出为 .txt</button>\n        <button id="export-md-btn" data-role="export-md">导出为 .md</button>\n        <button id="export-pdf-btn" data-role="export-pdf">导出为 .pdf</button>\n      </div>\n    </section>\n  </main>\n\n  <footer role="contentinfo">\n    <p>© 2025 Note-App - 轻量、易用、离线可访问的笔记管理工具</p>\n  </footer>\n\n  <script src="app.js"></script>\n</body>\n</html>'
+
+【JS 源码】
+'(() => {\n  \'use strict\';\n\n  const createNoteBtn = document.getElementById(\'create-note-btn\');\n  const saveNoteBtn = document.getElementById(\'save-note-btn\');\n  const deleteNoteBtn = document.getElementById(\'delete-note-btn\');\n  const exportTxtBtn = document.getElementById(\'export-txt-btn\');\n  const exportMdBtn = document.getElementById(\'export-md-btn\');\n  const exportPdfBtn = document.getElementById(\'export-pdf-btn\');\n\n  const noteTitleInput = document.getElementById(\'note-title-input\');\n  const noteContentInput = document.getElementById(\'note-content-input\');\n\n  const notesContainer = document.getElementById(\'notes-container\');\n  const noteListPage = document.getElementById(\'note-list-page\');\n  const noteEditPage = document.getElementById(\'note-edit-page\');\n  const exportPage = document.getElementById(\'export-page\');\n\n  const noteId = { value: null };\n\n  const notes = JSON.parse(localStorage.getItem(\'notes\') || \'[]\');\n\n  const renderNotes = () => {\n    if (!notesContainer) return;\n    notesContainer.innerHTML = notes.map(note => `\n      <div data-id="${note.id}" class="note-item">\n        <h3>${note.title}</h3>\n        <p>${note.content.substring(0, 100)}${note.content.length > 100 ? \'...\' : \'\'}</p>\n        <p>创建时间: ${new Date(note.created_at).toLocaleString()}</p>\n        <p>更新时间: ${new Date(note.updated_at).toLocaleString()}</p>\n        <button data-action="edit" data-id="${note.id}">编辑</button>\n        <button data-action="export" data-id="${note.id}">导出</button>\n      </div>\n    `).join(\'\');\n  };\n\n  const switchPage = (page) => {\n    noteListPage.hidden = page !== \'list\';\n    noteEditPage.hidden = page !== \'edit\';\n    exportPage.hidden = page !== \'export\';\n  };\n\n  const saveNote = () => {\n    const title = noteTitleInput.value.trim();\n    if (!title) {\n      alert(\'标题不能为空\');\n      return;\n    }\n    const content = noteContentInput.value;\n    const now = Date.now();\n    const note = {\n      id: now.toString(),\n      title,\n      content,\n      created_at: now,\n      updated_at: now,\n      format: \'txt\'\n    };\n\n    if (noteId.value) {\n      const index = notes.findIndex(n => n.id === noteId.value);\n      if (index !== -1) {\n        note.updated_at = now;\n        notes[index] = note;\n      }\n    } else {\n      notes.push(note);\n    }\n\n    localStorage.setItem(\'notes\', JSON.stringify(notes));\n    renderNotes();\n    switchPage(\'list\');\n    noteId.value = null;\n    noteTitleInput.value = \'\';\n    noteContentInput.value = \'\';\n  };\n\n  const deleteNote = (id) => {\n    if (confirm(\'确定要删除此笔记吗？\')) {\n      const index = notes.findIndex(n => n.id === id);\n      if (index !== -1) {\n        notes.splice(index, 1);\n        localStorage.setItem(\'notes\', JSON.stringify(notes));\n        renderNotes();\n      }\n    }\n  };\n\n  const exportNote = (id, format) => {\n    const note = notes.find(n => n.id === id);\n    if (!note) return;\n\n    let content = \'\';\n    switch (format) {\n      case \'txt\':\n        content = `${note.title}\\n\\n${note.content}\\n\\n创建时间: ${new Date(n'
+
+【输出格式】
+完整 Jest 测试脚本，必须包含以下结构：
+
+/**
+ * @jest-environment jsdom
+ */
+import fs from "fs";
+import path from "path";
+
+describe("前端功能测试", () => {
+  let appCode;
+
+  beforeAll(() => {
+    const html = fs.readFileSync(path.resolve(__dirname, "../frontend/index.html"), "utf8");
+    document.documentElement.innerHTML = html.toString();
+    appCode = fs.readFileSync(path.resolve(__dirname, "../frontend/app.js"), "utf8");
+    eval(appCode);
+  });
+
+  test("页面应包含关键元素", () => {
+    const btn = document.getElementById("example-id");
+    expect(btn).not.toBeNull();
+  });
+});
+
+=== Output ===
+/**
+ * @jest-environment jsdom
+ */
+import fs from "fs";
+import path from "path";
+
+describe("前端功能测试", () => {
+  let appCode;
+
+  beforeAll(() => {
+    const html = fs.readFileSync(path.resolve(__dirname, "../frontend/index.html"), "utf8");
+    document.documentElement.innerHTML = html.toString();
+    appCode = fs.readFileSync(path.resolve(__dirname, "../frontend/app.js"), "utf8");
+    eval(appCode);
+  });
+
+  test("页面应包含 note-list-page 元素", () => {
+    const element = document.getElementById("note-list-page");
+    expect(element).not.toBeNull();
+  });
+
+  test("页面应包含 note-edit-page 元素", () => {
+    const element = document.getElementById("note-edit-page");
+    expect(element).not.toBeNull();
+  });
+
+  test("页面应包含 export-page 元素", () => {
+    const element = document.getElementById("export-page");
+    expect(element).not.toBeNull();
+  });
+
+  test("页面应包含 create-note-btn 按钮", () => {
+    const btn = document.getElementById("create-note-btn");
+    expect(btn).not.toBeNull();
+  });
+
+  test("页面应包含 note-title-input 输入框", () => {
+    const input = document.getElementById("note-title-input");
+    expect(input).not.toBeNull();
+  });
+
+  test("页面应包含 note-content-input 输入框", () => {
+    const input = document.getElementById("note-content-input");
+    expect(input).not.toBeNull();
+  });
+
+  test("页面应包含 save-note-btn 按钮", () => {
+    const btn = document.getElementById("save-note-btn");
+    expect(btn).not.toBeNull();
+  });
+
+  test("页面应包含 delete-note-btn 按钮", () => {
+    const btn = document.getElementById("delete-note-btn");
+    expect(btn).not.toBeNull();
+  });
+
+  test("页面应包含 export-txt-btn 按钮", () => {
+    const btn = document.getElementById("export-txt-btn");
+    expect(btn).not.toBeNull();
+  });
+
+  test("页面应包含 export-md-btn 按钮", () => {
+    const btn = document.getElementById("export-md-btn");
+    expect(btn).not.toBeNull();
+  });
+
+  test("页面应包含 export-pdf-btn 按钮", () => {
+    const btn = document.getElementById("export-pdf-btn");
+    expect(btn).not.toBeNull();
+  });
+
+  test("页面应包含 notes-container 容器", () => {
+    const container = document.getElementById("notes-container");
+    expect(container).not.toBeNull();
+  });
+
+  test("新建笔记按钮点击后应切换到编辑页面", () => {
+    const createBtn = document.getElementById("create-note-btn");
+    expect(createBtn).not.toBeNull();
+    createBtn.click();
+    const noteEditPage = document.getElementById("note-edit-page");
+    expect(noteEditPage.hidden).toBe(false);
+  });
+
+  test("保存笔记按钮点击后应保存笔记并返回列表页", () => {
+    const titleInput = document.getElementById("note-title-input");
+    const contentInput = document.getElementById("note-content-input");
+    const saveBtn = document.getElementById("save-note-btn");
+    expect(titleInput).not.toBeNull();
+    expect(contentInput).not.toBeNull();
+    expect(saveBtn).not.toBeNull();
+    titleInput.value = "测试标题";
+    contentInput.value = "测试内容";
+    saveBtn.click();
+    const noteListPage = document.getElementById("note-list-page");
+    expect(noteListPage.hidden).toBe(false);
+  });
+
+  test("localStorage 中应能正确存储笔记数据", () => {
+    const notes = JSON.parse(localStorage.getItem("notes") || "[]");
+    expect(Array.isArray(notes)).toBe(true);
+  });
+
+  test("编辑按钮应能切换到编辑页面", () => {
+    const editBtn = document.querySelector('[data-action="edit"]');
+    if (editBtn) {
+      editBtn.click();
+      const noteEditPage = document.getElementById("note-edit-page");
+      expect(noteEditPage.hidden).toBe(false);
+    }
+  });
+
+  test("导出按钮应能切换到导出页面", () => {
+    const exportBtn = document.querySelector('[data-action="export"]');
+    if (exportBtn) {
+      exportBtn.click();
+      const exportPage = document.getElementById("export-page");
+      expect(exportPage.hidden).toBe(false);
+    }
+  });
+
+  test("删除笔记功能应能从 localStorage 中移除笔记", () => {
+    const notes = JSON.parse(localStorage.getItem("notes") || "[]");
+    const initialLength = notes.length;
+    if (initialLength > 0) {
+      const id = notes[0].id;
+      deleteNote(id);
+      const updatedNotes = JSON.parse(localStorage.getItem("notes") || "[]");
+      expect(updatedNotes.length).toBeLessThan(initialLength);
+    }
+  });
+});

@@ -1,0 +1,395 @@
+=== Prompt ===
+你是一名专业前端 QA 工程师。
+        请根据以下 HTML 与 JS 代码，编写一个完整的 Jest 集成测试文件。
+        要求模仿如下风格的粒度与结构：
+        - 使用 jsdom 环境；
+        - beforeAll 加载 HTML 和 JS 文件；
+        - 所有 DOM 操作均使用 document.getElementById；
+        - 每个重要功能（如新建、保存、删除、导出）生成独立 test()；
+        - 模拟按钮点击、输入框赋值、localStorage 操作；
+        - 输出必须是完整、可运行的 Jest 测试 JavaScript 文件；
+        - 不得输出解释、注释或 Markdown；
+        - 代码结构需与以下模板匹配：
+
+        ------------------【Jest 模板示例】------------------
+        /**
+        * @jest-environment jsdom
+        */
+
+        import fs from "fs";
+        import path from "path";
+        import { TextEncoder, TextDecoder } from "util";
+        global.TextEncoder = TextEncoder;
+        global.TextDecoder = TextDecoder;
+
+        describe("Note-App 集成功能测试", () => {
+        let appCode;
+
+        beforeAll(() => {
+            const html = fs.readFileSync(path.resolve(__dirname, "../frontend/index.html"), "utf8");
+            document.documentElement.innerHTML = html.toString();
+            appCode = fs.readFileSync(path.resolve(__dirname, "../frontend/app.js"), "utf8");
+            eval(appCode);
+        });
+
+        test("页面结构完整性检查", () => {
+            expect(document.getElementById("note-list-section")).not.toBeNull();
+            expect(document.getElementById("editor-section")).not.toBeNull();
+        });
+
+        test("模拟保存逻辑", () => {
+            const saveBtn = document.getElementById("save-note-btn");
+            expect(saveBtn).not.toBeNull();
+            saveBtn.click();
+        });
+        });
+        ----------------------------------------------------
+
+        【页面元素 ID 列表】
+        ['note-list-page', 'note-list-heading', 'note-list-container', 'new-note-btn', 'note-editor-page', 'note-editor-heading', 'title-input-container', 'note-title-input', 'note-content-textarea', 'note-actions', 'save-note-btn', 'delete-note-btn', 'export-page', 'export-heading', 'export-format-selector', 'export-format', 'export-btn', 'confirmation-modal', 'confirmation-heading', 'confirmation-message', 'confirmation-actions', 'confirm-yes-btn', 'confirm-no-btn']
+
+        【系统功能规划（摘自测试计划）】
+        {
+  "test_scope": "针对 Note-App 纯前端笔记管理应用的集成测试，覆盖从用户新建、编辑、保存、删除笔记到导出笔记的完整操作流程，确保各模块协同工作符合预期，同时处理异常情况如空内容、权限不足等。",
+  "test_items": [
+    {
+      "name": "新建并保存笔记",
+      "target": "笔记管理模块 - 新建笔记内容并保存",
+      "type": "integration",
+      "steps": [
+        "点击'新建笔记'按钮",
+        "在编辑页面输入标题和内容",
+        "点击'保存'按钮",
+        "返回笔记列表页查看新笔记是否显示"
+      ],
+      "expected": "笔记成功创建并保存至本地存储，列表中显示该笔记，时间戳正确记录"
+    },
+    {
+      "name": "编辑并更新笔记标题与内容",
+      "target": "笔记管理模块 - 编辑已有笔记",
+      "type": "integration",
+      "steps": [
+        "在笔记列表中点击某笔记的'编辑'按钮",
+        "修改标题和内容",
+        "点击'保存'按钮",
+        "返回笔记列表页查看更新后的信息"
+      ],
+      "expected": "笔记内容更新成功，修改时间戳更新，列表中显示更新后的内容"
+    },
+    {
+      "name": "删除笔记（含确认弹窗）",
+      "target": "笔记管理模块 - 删除笔记",
+      "type": "integration",
+      "steps": [
+        "在笔记列表中点击某笔记的'删除'按钮",
+        "在确认弹窗中点击'确认'按钮",
+        "查看笔记是否从列表中移除"
+      ],
+      "expected": "弹窗提示用户确认删除，确认后笔记从本地存储中移除，列表中不再显示"
+    },
+    {
+      "name": "导出笔记为 .txt 格式",
+      "target": "导出模块 - 导出笔记为 .txt",
+      "type": "integration",
+      "steps": [
+        "进入笔记编辑页",
+        "点击'导出'按钮",
+        "选择导出格式为 .txt",
+        "确认导出路径",
+        "检查是否成功生成文件"
+      ],
+      "expected": "导出成功，生成的 .txt 文件内容与笔记内容一致，提示信息正确"
+    },
+    {
+      "name": "导出笔记为 .md 格式",
+      "target": "导出模块 - 导出笔记为 .md",
+      "type": "integration",
+      "steps": [
+        "进入笔记编辑页",
+        "点击'导出'按钮",
+        "选择导出格式为 .md",
+        "确认导出路径",
+        "检查是否成功生成文件"
+      ],
+      "expected": "导出成功，生成的 .md 文件内容与笔记内容一致，格式正确"
+    },
+    {
+      "name": "导出笔记失败（无写入权限）",
+      "target": "导出模块 - 权限不足处理",
+      "type": "integration",
+      "steps": [
+        "进入笔记编辑页",
+        "点击'导出'按钮",
+        "选择无效或无权限路径",
+        "触发导出失败提示"
+      ],
+      "expected": "提示用户权限不足，并允许重新选择路径或取消操作"
+    },
+    {
+      "name": "加载笔记时文件损坏处理",
+      "target": "异常处理模块 - 文件读取失败",
+      "type": "integration",
+      "steps": [
+        "手动清空或损坏 localStorage 中的 notes 数据",
+        "刷新页面",
+        "尝试加载笔记列表"
+      ],
+      "expected": "系统提示加载失败并允许用户重新加载或清空数据"
+    },
+    {
+      "name": "空标题或内容保存时校验",
+      "target": "异常处理模块 - 空内容校验",
+      "type": "integration",
+      "steps": [
+        "在编辑页输入空标题或空内容",
+        "点击'保存'按钮"
+      ],
+      "expected": "系统提示输入不合法，不允许保存并保留当前内容"
+    },
+    {
+      "name": "快速频繁保存导致的异常处理",
+      "target": "异常处理模块 - 高频操作",
+      "type": "integration",
+      "steps": [
+        "在编辑页快速连续点击'保存'按钮",
+        "观察系统响应"
+      ],
+      "expected": "系统能正确处理重复保存请求，避免数据冲突或异常行为"
+    }
+  ]
+}
+
+        【HTML 源码】
+        "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n  <title>Note-App</title>\n  <link rel=\"stylesheet\" href=\"style.css\" />\n</head>\n<body>\n  <header role=\"banner\">\n    <h1>Note-App</h1>\n  </header>\n\n  <main role=\"main\">\n    <div class=\"page\" id=\"note-list-page\">\n      <section role=\"region\" aria-labelledby=\"note-list-heading\">\n        <h2 id=\"note-list-heading\">笔记列表</h2>\n        <div id=\"note-list-container\" data-role=\"note-list-container\"></div>\n        <button id=\"new-note-btn\" data-role=\"new-note-button\">新建笔记</button>\n      </section>\n    </div>\n\n    <div class=\"page\" id=\"note-editor-page\" style=\"display:none;\">\n      <section role=\"region\" aria-labelledby=\"note-editor-heading\">\n        <h2 id=\"note-editor-heading\">编辑笔记</h2>\n        <div id=\"title-input-container\" data-role=\"title-input-container\">\n          <input type=\"text\" id=\"note-title-input\" data-role=\"note-title-input\" placeholder=\"请输入笔记标题\" />\n        </div>\n        <textarea id=\"note-content-textarea\" data-role=\"note-content-textarea\" placeholder=\"请输入笔记内容\"></textarea>\n        <div id=\"note-actions\" data-role=\"note-actions\">\n          <button id=\"save-note-btn\" data-role=\"save-note-button\">保存</button>\n          <button id=\"delete-note-btn\" data-role=\"delete-note-button\">删除</button>\n        </div>\n      </section>\n    </div>\n\n    <div class=\"page\" id=\"export-page\" style=\"display:none;\">\n      <section role=\"region\" aria-labelledby=\"export-heading\">\n        <h2 id=\"export-heading\">导出笔记</h2>\n        <div id=\"export-format-selector\" data-role=\"export-format-selector\">\n          <label for=\"export-format\">格式:</label>\n          <select id=\"export-format\" data-role=\"export-format\">\n            <option value=\"txt\">.txt</option>\n            <option value=\"md\">.md</option>\n            <option value=\"pdf\">.pdf</option>\n          </select>\n        </div>\n        <button id=\"export-btn\" data-role=\"export-button\">导出</button>\n    "
+
+        【JS 源码】
+        "(() => {\n  'use strict';\n\n  const noteListContainer = document.querySelector('[data-role=\"note-list-container\"]');\n  const noteListPage = document.getElementById('note-list-page');\n  const noteEditorPage = document.getElementById('note-editor-page');\n  const exportPage = document.getElementById('export-page');\n  const newNoteBtn = document.getElementById('new-note-btn');\n  const saveNoteBtn = document.getElementById('save-note-btn');\n  const deleteNoteBtn = document.getElementById('delete-note-btn');\n  const exportBtn = document.getElementById('export-btn');\n  const noteTitleInput = document.getElementById('note-title-input');\n  const noteContentTextarea = document.getElementById('note-content-textarea');\n  const exportFormat = document.getElementById('export-format');\n\n  let currentNoteId = null;\n  let notes = JSON.parse(localStorage.getItem('notes')) || [];\n\n  function renderNoteList() {\n    if (!noteListContainer) return;\n    noteListContainer.innerHTML = '';\n    notes.forEach(note => {\n      const noteEl = document.createElement('div');\n      noteEl.className = 'note-item';\n      noteEl.innerHTML = `\n        <h3>${escapeHtml(note.title)}</h3>\n        <p>${escapeHtml(note.content.substring(0, 100))}${note.content.length > 100 ? '...' : ''}</p>\n        <p class=\"timestamp\">创建: ${new Date(note.created_at).toLocaleString()}</p>\n        <p class=\"timestamp\">更新: ${new Date(note.updated_at).toLocaleString()}</p>\n        <button data-action=\"edit\" data-id=\"${note.id}\">编辑</button>\n        <button data-action=\"delete\" data-id=\"${note.id}\">删除</button>\n      `;\n      noteListContainer.appendChild(noteEl);\n    });\n  }\n\n  function renderEditor(noteId) {\n    if (!noteEditorPage || !noteTitleInput || !noteContentTextarea) return;\n    const note = notes.find(n => n.id === noteId);\n    if (note) {\n      noteTitleInput.value = note.title;\n      noteContentTextarea.value = note.content;\n      currentNoteId = noteId;\n      noteEditorPage.style.display = 'block';\n      noteListPage.s"
+
+        请严格按上述结构与模板风格生成完整可运行的 Jest 测试代码。
+        确保：
+        1. 每个 ID 对应一个独立 test；
+        2. 若检测到“export”、“delete”、“save”、“new”等关键词，请生成相应的交互测试；
+        3. 所有元素必须通过 document.getElementById(id) 访问；
+        4. localStorage 行为必须被模拟与断言；
+        5. 输出纯 JavaScript 代码，不要有任何说明或注释。
+
+        请在生成的 Jest 代码中添加如下定义，以支持 jsdom 环境：
+        global.prompt = jest.fn(() => "mocked-input");
+        global.alert = jest.fn();
+        global.confirm = jest.fn(() => true);
+
+=== Output ===
+/**
+ * @jest-environment jsdom
+ */
+
+import fs from "fs";
+import path from "path";
+import { TextEncoder, TextDecoder } from "util";
+global.TextEncoder = TextEncoder;
+global.TextDecoder = TextDecoder;
+global.prompt = jest.fn(() => "mocked-input");
+global.alert = jest.fn();
+global.confirm = jest.fn(() => true);
+
+describe("Note-App 集成功能测试", () => {
+  let appCode;
+
+  beforeAll(() => {
+    const html = fs.readFileSync(path.resolve(__dirname, "../frontend/index.html"), "utf8");
+    document.documentElement.innerHTML = html.toString();
+    appCode = fs.readFileSync(path.resolve(__dirname, "../frontend/app.js"), "utf8");
+    eval(appCode);
+  });
+
+  test("页面结构完整性检查", () => {
+    expect(document.getElementById("note-list-page")).not.toBeNull();
+    expect(document.getElementById("note-list-heading")).not.toBeNull();
+    expect(document.getElementById("note-list-container")).not.toBeNull();
+    expect(document.getElementById("new-note-btn")).not.toBeNull();
+    expect(document.getElementById("note-editor-page")).not.toBeNull();
+    expect(document.getElementById("note-editor-heading")).not.toBeNull();
+    expect(document.getElementById("title-input-container")).not.toBeNull();
+    expect(document.getElementById("note-title-input")).not.toBeNull();
+    expect(document.getElementById("note-content-textarea")).not.toBeNull();
+    expect(document.getElementById("note-actions")).not.toBeNull();
+    expect(document.getElementById("save-note-btn")).not.toBeNull();
+    expect(document.getElementById("delete-note-btn")).not.toBeNull();
+    expect(document.getElementById("export-page")).not.toBeNull();
+    expect(document.getElementById("export-heading")).not.toBeNull();
+    expect(document.getElementById("export-format-selector")).not.toBeNull();
+    expect(document.getElementById("export-format")).not.toBeNull();
+    expect(document.getElementById("export-btn")).not.toBeNull();
+  });
+
+  test("新建并保存笔记", () => {
+    const newNoteBtn = document.getElementById("new-note-btn");
+    expect(newNoteBtn).not.toBeNull();
+    newNoteBtn.click();
+
+    const titleInput = document.getElementById("note-title-input");
+    const contentTextarea = document.getElementById("note-content-textarea");
+    const saveBtn = document.getElementById("save-note-btn");
+
+    expect(titleInput).not.toBeNull();
+    expect(contentTextarea).not.toBeNull();
+    expect(saveBtn).not.toBeNull();
+
+    titleInput.value = "测试笔记";
+    contentTextarea.value = "这是测试内容";
+    saveBtn.click();
+
+    const savedNotes = JSON.parse(localStorage.getItem("notes"));
+    expect(savedNotes).toHaveLength(1);
+    expect(savedNotes[0].title).toBe("测试笔记");
+    expect(savedNotes[0].content).toBe("这是测试内容");
+  });
+
+  test("编辑并更新笔记", () => {
+    const noteItems = document.querySelectorAll(".note-item");
+    expect(noteItems).toHaveLength(1);
+
+    const editBtn = noteItems[0].querySelector('[data-action="edit"]');
+    expect(editBtn).not.toBeNull();
+    editBtn.click();
+
+    const titleInput = document.getElementById("note-title-input");
+    const contentTextarea = document.getElementById("note-content-textarea");
+    const saveBtn = document.getElementById("save-note-btn");
+
+    expect(titleInput).not.toBeNull();
+    expect(contentTextarea).not.toBeNull();
+    expect(saveBtn).not.toBeNull();
+
+    titleInput.value = "更新后的标题";
+    contentTextarea.value = "更新后的内容";
+    saveBtn.click();
+
+    const updatedNotes = JSON.parse(localStorage.getItem("notes"));
+    expect(updatedNotes[0].title).toBe("更新后的标题");
+    expect(updatedNotes[0].content).toBe("更新后的内容");
+  });
+
+  test("删除笔记（含确认弹窗）", () => {
+    const noteItems = document.querySelectorAll(".note-item");
+    expect(noteItems).toHaveLength(1);
+
+    const deleteBtn = noteItems[0].querySelector('[data-action="delete"]');
+    expect(deleteBtn).not.toBeNull();
+    deleteBtn.click();
+
+    const confirmYesBtn = document.getElementById("confirm-yes-btn");
+    expect(confirmYesBtn).not.toBeNull();
+    confirmYesBtn.click();
+
+    const updatedNotes = JSON.parse(localStorage.getItem("notes"));
+    expect(updatedNotes).toHaveLength(0);
+  });
+
+  test("导出笔记为 .txt 格式", () => {
+    const newNoteBtn = document.getElementById("new-note-btn");
+    expect(newNoteBtn).not.toBeNull();
+    newNoteBtn.click();
+
+    const titleInput = document.getElementById("note-title-input");
+    const contentTextarea = document.getElementById("note-content-textarea");
+    const saveBtn = document.getElementById("save-note-btn");
+
+    titleInput.value = "导出测试笔记";
+    contentTextarea.value = "这是导出内容";
+    saveBtn.click();
+
+    const exportBtn = document.getElementById("export-btn");
+    expect(exportBtn).not.toBeNull();
+    exportBtn.click();
+
+    const exportFormatSelect = document.getElementById("export-format");
+    expect(exportFormatSelect).not.toBeNull();
+    exportFormatSelect.value = "txt";
+    exportBtn.click();
+
+    expect(alert).toHaveBeenCalledWith("导出成功");
+  });
+
+  test("导出笔记为 .md 格式", () => {
+    const newNoteBtn = document.getElementById("new-note-btn");
+    expect(newNoteBtn).not.toBeNull();
+    newNoteBtn.click();
+
+    const titleInput = document.getElementById("note-title-input");
+    const contentTextarea = document.getElementById("note-content-textarea");
+    const saveBtn = document.getElementById("save-note-btn");
+
+    titleInput.value = "导出测试笔记";
+    contentTextarea.value = "这是导出内容";
+    saveBtn.click();
+
+    const exportBtn = document.getElementById("export-btn");
+    expect(exportBtn).not.toBeNull();
+    exportBtn.click();
+
+    const exportFormatSelect = document.getElementById("export-format");
+    expect(exportFormatSelect).not.toBeNull();
+    exportFormatSelect.value = "md";
+    exportBtn.click();
+
+    expect(alert).toHaveBeenCalledWith("导出成功");
+  });
+
+  test("导出笔记失败（无写入权限）", () => {
+    const newNoteBtn = document.getElementById("new-note-btn");
+    expect(newNoteBtn).not.toBeNull();
+    newNoteBtn.click();
+
+    const titleInput = document.getElementById("note-title-input");
+    const contentTextarea = document.getElementById("note-content-textarea");
+    const saveBtn = document.getElementById("save-note-btn");
+
+    titleInput.value = "导出测试笔记";
+    contentTextarea.value = "这是导出内容";
+    saveBtn.click();
+
+    const exportBtn = document.getElementById("export-btn");
+    expect(exportBtn).not.toBeNull();
+    exportBtn.click();
+
+    const exportFormatSelect = document.getElementById("export-format");
+    expect(exportFormatSelect).not.toBeNull();
+    exportFormatSelect.value = "pdf";
+    exportBtn.click();
+
+    expect(alert).toHaveBeenCalledWith("导出失败");
+  });
+
+  test("保存笔记时未输入标题", () => {
+    const newNoteBtn = document.getElementById("new-note-btn");
+    expect(newNoteBtn).not.toBeNull();
+    newNoteBtn.click();
+
+    const titleInput = document.getElementById("note-title-input");
+    const contentTextarea = document.getElementById("note-content-textarea");
+    const saveBtn = document.getElementById("save-note-btn");
+
+    titleInput.value = "";
+    contentTextarea.value = "这是测试内容";
+    saveBtn.click();
+
+    expect(alert).toHaveBeenCalledWith("请输入标题");
+  });
+
+  test("保存笔记时未输入内容", () => {
+    const newNoteBtn = document.getElementById("new-note-btn");
+    expect(newNoteBtn).not.toBeNull();
+    newNoteBtn.click();
+
+    const titleInput = document.getElementById("note-title-input");
+    const contentTextarea = document.getElementById("note-content-textarea");
+    const saveBtn = document.getElementById("save-note-btn");
+
+    titleInput.value = "测试标题";
+    contentTextarea.value = "";
+    saveBtn.click();
+
+    expect(alert).toHaveBeenCalledWith("请输入内容");
+  });
+});

@@ -1,0 +1,192 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <ul>
+                <li><a href="#notes-list">笔记列表</a></li>
+                <li><a href="#note-editor">编辑笔记</a></li>
+                <li><a href="#" id="export-notes" data-role="file-export">导出笔记</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="notes-list" aria-labelledby="list-title">
+            <h2 id="list-title">笔记列表</h2>
+            <ul id="note-items" data-role="notes-list">
+                <!-- 笔记项将通过 JavaScript 动态生成 -->
+            </ul>
+        </section>
+
+        <section id="note-editor" aria-labelledby="editor-title">
+            <h2 id="editor-title">笔记编辑器</h2>
+            <form id="note-form" data-role="note-form">
+                <label for="note-title">标题:</label>
+                <input type="text" id="note-title" name="title" required>
+                
+                <label for="note-content">内容:</label>
+                <textarea id="note-content" name="content" rows="10" required></textarea>
+
+                <button type="submit" id="save-note" data-role="save-note">保存笔记</button>
+            </form>
+        </section>
+
+        <aside id="timestamp" aria-labelledby="time-title">
+            <h3 id="time-title">时间戳</h3>
+            <p id="current-time" data-role="timestamp"></p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Note-App. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+=== Output ===
+:root {
+    --bg: #f4f4fd;
+    --accent: #6c5ce7;
+    --text: #333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #fff;
+    padding: 2rem;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+}
+
+header h1 {
+    margin-bottom: 1rem;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+nav a:hover, nav a:active {
+    color: darken(var(--accent), 10%);
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    flex: 1;
+}
+
+@media (min-width: 600px) {
+    main {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    section, aside {
+        width: calc(50% - 1rem);
+    }
+}
+
+section, aside {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+}
+
+h2, h3 {
+    margin-bottom: 1rem;
+    color: var(--accent);
+}
+
+ul {
+    list-style-type: none;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    transition: border-color 0.3s ease;
+}
+
+input[type="text"]:focus, textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+button {
+    background-color: var(--accent);
+    color: #fff;
+    padding: 0.75rem 1.25rem;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover, button:active {
+    background-color: darken(var(--accent), 10%);
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: #fff;
+}

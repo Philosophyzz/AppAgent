@@ -1,0 +1,113 @@
+=== Prompt ===
+你是一名资深软件架构调度员。下面是 meta.json 的结构化需求，请分析后决定本次流水线需要执行哪些 Agent，以及顺序。
+仅能从以下可用 Agent 列表中选择，并给出充分理由（notes）：
+["FrontendAgent", "ValidatorAgent", "TestGenAgent"]
+
+【meta.json】
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "desc": "支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题",
+      "inputs": [
+        "笔记内容",
+        "标题",
+        "保存路径",
+        "导出格式"
+      ],
+      "outputs": [
+        "保存的笔记文件",
+        "导出文件",
+        "错误提示信息",
+        "时间戳信息"
+      ]
+    },
+    {
+      "name": "导出模块",
+      "desc": "支持将笔记导出为常见文件格式（如 .txt 、.md 、.pdf ）",
+      "inputs": [
+        "笔记内容",
+        "导出格式",
+        "目标路径"
+      ],
+      "outputs": [
+        "导出文件",
+        "错误提示信息"
+      ]
+    },
+    {
+      "name": "异常处理模块",
+      "desc": "处理文件读取异常、删除确认、导出路径权限检查等异常情况",
+      "inputs": [
+        "文件路径",
+        "操作类型"
+      ],
+      "outputs": [
+        "错误提示信息",
+        "确认操作结果"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "Electron / Qt / PyQt / Tkinter",
+    "pages": [
+      "笔记列表页",
+      "笔记编辑页",
+      "导出设置页"
+    ],
+    "components": [
+      "笔记列表",
+      "编辑器组件",
+      "文件选择对话框",
+      "时间戳显示",
+      "导出格式选择"
+    ]
+  },
+  "backend": {
+    "framework": "业务逻辑层（笔记管理、时间戳记录、导出模块）",
+    "apis": [
+      "创建笔记",
+      "修改笔记",
+      "删除笔记",
+      "导出笔记",
+      "加载笔记",
+      "获取时间戳信息"
+    ],
+    "has_auth": false
+  },
+  "database": {
+    "required": false,
+    "type": "本地文件系统（JSON 或 SQLite）",
+    "tables": []
+  },
+  "constraints": {
+    "frontend": [
+      "基于 Electron / Qt / PyQt / Tkinter 开发前端界面"
+    ],
+    "backend": [
+      "业务逻辑层实现笔记管理、时间戳记录、导出模块"
+    ],
+    "database": [
+      "使用本地文件系统存储，可选 JSON 或 SQLite"
+    ]
+  },
+  "dependencies": [
+    "需求文档",
+    "config.json"
+  ]
+}
+
+输出严格 JSON（不要解释文本），格式：
+{
+  "agents_to_run": ["FrontendAgent","ValidatorAgent","TestGenAgent"],
+  "notes": "为什么选择/排除某些 Agent"
+}
+
+=== Output ===
+{
+
+
+  "agents_to_run": ["FrontendAgent","ValidatorAgent","TestGenAgent"],
+  "notes": "需要运行 FrontendAgent 来生成前端界面代码，ValidatorAgent 用于验证业务逻辑和输入输出是否符合规范，TestGenAgent 用于生成测试用例确保功能正确性。"
+}

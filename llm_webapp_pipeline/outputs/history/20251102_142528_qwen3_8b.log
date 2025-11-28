@@ -1,0 +1,165 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题
+- 导出模块: 支持将笔记导出为常见文件格式（如 .txt 、.md 、.pdf ）
+- 异常处理模块: 处理文件读取异常、删除确认、导出路径权限检查等异常情况
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页",
+  "导出设置页"
+]
+
+【页面组件建议】
+[
+  "笔记列表",
+  "编辑器组件",
+  "文件选择对话框",
+  "时间戳显示",
+  "导出格式选择"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个符合要求的语义化HTML结构。首先，用户的需求是为Note-App应用创建前端架构，包含三个页面：笔记列表页、笔记编辑页和导出设置页。每个页面需要有特定的组件，比如笔记列表、编辑器组件等。同时，用户还提到了一些结构要求，比如顶部的header、左侧的aside、主体的main区域，以及各个模块的data-role属性。
+
+首先，我得确保每个页面都有正确的结构。根据用户提供的页面结构建议，每个页面应该在main中用div.page来包裹，并且有对应的data-page属性。比如，笔记列表页对应data-page="note-list"，编辑页是note-editor，导出设置页是export-settings。
+
+接下来是各个部分的组件。顶部的header需要应用标题和常用操作按钮，比如创建笔记和导出。左侧的aside用于导航，可能需要链接到不同的页面，所以每个导航项应该有对应的data-page属性，并且可能用a标签或者按钮来切换页面。
+
+主体的main区域需要包含不同的section，每个section对应一个模块。比如，笔记列表页的main里会有笔记列表的section，包含列表项，每个列表项可能有标题、时间戳和操作按钮。同时，每个操作按钮需要添加data-role属性，比如创建、删除等。
+
+对于笔记编辑页，main中的section会有编辑器组件，可能包括标题输入框、内容区域、保存和取消按钮，以及时间戳显示。导出设置页则需要导出格式选择组件，可能有下拉菜单选择格式，以及导出按钮，同时处理异常情况，比如路径权限检查，但用户要求不包含JS逻辑，所以这些可能只是结构上的提示。
+
+需要注意每个交互元素都有唯一的id，比如按钮、输入框等。例如，创建按钮的id可能是create-note-btn，删除按钮的id是delete-note-btn，导出按钮是export-note-btn。同时，每个模块的data-role要正确，比如创建操作是data-role="create"，删除是data-role="delete"，导出是data-role="export"。
+
+还要检查是否有遗漏的组件，比如文件选择对话框可能在导出设置页中，或者在导出时需要，所以可能需要一个file-input元素，但用户提到导出模块支持导出为常见格式，可能在导出设置页中有一个格式选择，以及一个文件选择对话框用于保存路径。
+
+另外，用户要求禁止内联事件，所以所有按钮和交互元素不能有onclick，而是通过data-role来标识，由JavaScript处理。同时，外部资源要正确引用，包括CSS和JS文件。
+
+现在，我需要将这些结构组合起来，确保每个页面的div.page正确嵌套，每个部分有正确的语义标签，比如header、aside、main、section、article、footer等。同时，每个组件的id和data-role都要正确设置，确保符合用户的所有要求。
+
+可能需要考虑页面切换时，通过data-page属性来控制显示哪个页面，但用户没有要求动态切换，所以可能只需要静态结构。不过根据用户建议，每个页面在main中都有对应的div.page，所以需要正确放置。
+
+最后，检查是否所有要求都被满足：语义化结构、正确的页面和模块划分、唯一id、data-role属性、外部资源引用，以及没有内联JS。确保没有使用Markdown，只输出纯HTML。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="create-note-btn" data-role="create">新建笔记</button>
+            <button id="export-btn" data-role="export">导出笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav aria-label="页面导航">
+            <button data-page="note-list" id="nav-note-list">笔记列表</button>
+            <button data-page="note-editor" id="nav-editor">编辑笔记</button>
+            <button data-Page="export-settings" id="nav-export">导出设置</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section>
+                <h2>笔记列表</h2>
+                <div id="note-list-container">
+                    <!-- 笔记项将在此动态渲染 -->
+                </div>
+                <div id="note-list-footer">
+                    <p>最后修改时间：<span id="last-modified">--:--</span></p>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-editor">
+            <section>
+                <h2>笔记编辑</h2>
+                <div id="editor-container">
+                    <div id="note-title">
+                        <input type="text" id="title-input" placeholder="标题" data-role="edit">
+                    </div>
+                    <div id="editor-content">
+                        <textarea id="content-editor" data-role="edit"></textarea>
+                    </div>
+                    <div id="editor-actions">
+                        <button id="save-btn" data-role="save">保存</button>
+                        <button id="cancel-btn" data-role="cancel">取消</button>
+                    </div>
+                    <div id="timestamp">
+                        <p>创建时间：<span id="create-time">--:--</span></p>
+                        <p>修改时间：<span id="update-time">--:--</span></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="export-settings">
+            <section>
+                <h2>导出设置</h2>
+                <div id="export-options">
+                    <div id="format-selector">
+                        <label for="export-format">导出格式：</label>
+                        <select id="export-format" data-role="export">
+                            <option value="txt">文本文件 (.txt)</option>
+                            <option value="md">Markdown (.md)</option>
+                            <option value="pdf">PDF 文件 (.pdf)</option>
+                        </select>
+                    </div>
+                    <div id="file-dialog">
+                        <label for="file-input">选择保存路径：</label>
+                        <input type="file" id="file-input" data-role="export">
+                    </div>
+                    <div id="export-actions">
+                        <button id="export-confirm" data-role="export">确认导出</button>
+                        <button id="export-cancel" data-role="cancel">取消</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2023 Note-App</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+```

@@ -1,0 +1,283 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="btn-new-note" data-role="create">新建笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav aria-label="页面导航">
+            <button id="nav-notes" data-page="notes-list">笔记列表</button>
+            <button id="nav-edit" data-page="note-edit">编辑笔记</button>
+            <button id="nav-export" data-page="export-settings">导出设置</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="notes-list">
+            <section id="section-notes-list">
+                <h2>笔记列表</h2>
+                <div id="note-list" data-role="list">
+                    <!-- 笔记项将在此动态渲染 -->
+                </div>
+                <div id="note-actions">
+                    <button id="btn-delete-note" data-role="delete">删除笔记</button>
+                    <button id="btn-edit-note" data-role="edit">编辑笔记</button>
+                </div>
+                <div id="timestamp-display" data-role="timestamp">
+                    <p>最后修改时间: <span id="last-modified">--:--</span></p>
+                    <p>创建时间: <span id="created-time">--:--</span></p>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit">
+            <section id="section-note-edit">
+                <h2>编辑笔记</h2>
+                <div id="editor-area" data-role="edit">
+                    <textarea id="note-content" data-role="content" placeholder="在此输入笔记内容..."></textarea>
+                </div>
+                <div id="edit-controls">
+                    <button id="btn-save-note" data-role="save">保存笔记</button>
+                    <button id="btn-cancel-edit" data-role="cancel">取消编辑</button>
+                </div>
+                <div id="edit-timestamp" data-role="timestamp">
+                    <p>当前时间: <span id="edit-tim
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，根据他们提供的HTML结构。首先，我要仔细阅读用户的要求，确保每个目标都满足。
+
+用户希望通用风格，不依赖具体应用场景，所以不能针对特定功能做样式，要保持通用性。柔和色系和简洁布局是关键，可能需要使用浅色背景，柔和的 accent 颜色，比如淡蓝或淡紫。然后要支持hover和active状态，以及响应式布局，当宽度小于600px时堆叠。这可能需要媒体查询，调整flex布局的方向。
+
+接下来是使用CSS变量，定义--bg、--accent、--text，这样方便主题切换。需要确保所有样式都通过变量来引用，比如背景色、文本颜色等。按钮、输入框、区域容器要统一风格，可能需要为这些元素设置相同的padding、border、过渡效果等。
+
+现在看HTML结构，有header、aside、main，里面包含不同的页面内容。需要为这些部分设置样式，比如header的固定定位，aside的侧边栏，main的内容区域。按钮、输入框、区域容器要统一，比如按钮有圆角、阴影，输入框有边框和焦点效果。
+
+响应式布局方面，当屏幕宽度小于600px时，aside和main可能需要堆叠，可能用flex-direction: column。需要设置媒体查询，调整布局。
+
+然后检查每个元素的样式，比如按钮的hover效果，输入框的focus状态，区域容器的边框和内边距。确保所有元素使用CSS变量，比如背景色、文本颜色、accent颜色。
+
+可能需要注意一些细节，比如按钮的active状态，输入框的placeholder样式，以及不同页面之间的切换可能需要隐藏或显示，但用户没提到动态效果，所以可能不需要处理。还要确保整体布局的间距和对齐，使用flex或grid布局。
+
+最后，要确保不输出解释或注释，只输出CSS代码。需要检查是否有遗漏的部分，比如所有按钮、输入框是否都应用了统一的样式，以及响应式布局是否正确应用。可能还需要处理一些过渡效果，让交互更流畅。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #2d3748;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--text);
+    padding: 0 1rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    background-color: white;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+nav button:hover {
+    background-color: #5a67d8;
+    transform: translateY(-1px);
+}
+
+nav button:active {
+    background-color: #4b55d4;
+}
+
+aside {
+    width: 200px;
+    background-color: white;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-right: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+aside nav button {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 0;
+    text-align: left;
+    font-size: 0.95rem;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+aside nav button:hover {
+    background-color: #e2e8f0;
+    border-radius: 4px;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.page {
+    display: none;
+    flex: 1;
+    padding: 1rem;
+}
+
+.page:target {
+    display: flex;
+    flex-direction: column;
+}
+
+section {
+    margin-bottom: 1.5rem;
+}
+
+h2 {
+    margin-bottom: 0.5rem;
+    color: #1a202c;
+}
+
+[data-role="list"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+[data-role="list"] > div {
+    padding: 0.75rem;
+    background-color: #e2e8f0;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+[data-role="delete"], [data-role="edit"] {
+    background-color: #f87171;
+    color: white;
+    padding: 0.35rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+[data-role="delete"]:hover {
+    background-color: #ef4444;
+}
+
+[data-role="edit"]:hover {
+    background-color: #d1b6e5;
+}
+
+[data-role="timestamp"] p {
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+    color: #4a5568;
+}
+
+textarea[data-role="content"] {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    resize: vertical;
+    min-height: 200px;
+    transition: all 0.2s ease;
+}
+
+textarea[data-role="content"]:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(108, 108, 237, 0.2);
+}
+
+#edit-controls button {
+    padding: 0.5rem 1rem;
+    margin-right: 0.5rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+#edit-controls button:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+    
+    aside {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    main {
+        margin-left: 0;
+    }
+}

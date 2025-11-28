@@ -1,0 +1,134 @@
+=== Prompt ===
+你是一名资深软件架构调度员。下面是 meta.json 的结构化需求，请分析后决定本次流水线需要执行哪些 Agent，以及顺序。
+仅能从以下可用 Agent 列表中选择，并给出充分理由（notes）：
+["FrontendAgent", "ValidatorAgent"]
+
+【meta.json】
+{
+  "app_name": "Note-App",
+  "description": "Note-App 是一个轻量级、单用户本地笔记管理应用，支持创建、编辑、保存和删除笔记。系统不依赖云同步，所有数据存储在本地，确保用户隐私安全和数据掌控。系统提供直观的用户界面，支持笔记标题重命名、自动时间戳记录、以及将笔记导出为 .txt、.md、.pdf 等常见格式。",
+  "modules": [
+    {
+      "name": "笔记管理模块",
+      "desc": "负责笔记的创建、修改、删除、加载、保存等操作。支持自动记录创建时间和修改时间。",
+      "inputs": [
+        "用户输入笔记内容",
+        "用户选择保存路径",
+        "用户修改笔记标题",
+        "用户删除笔记"
+      ],
+      "outputs": [
+        "保存成功提示",
+        "加载笔记内容",
+        "时间戳更新",
+        "删除确认提示"
+      ],
+      "extended_logic": "支持本地存储的笔记文件加载和保存，确保数据持久化。在笔记修改后自动更新修改时间戳。"
+    },
+    {
+      "name": "导出模块",
+      "desc": "支持将笔记内容导出为 .txt、.md、.pdf 等格式文件，支持用户选择导出路径。",
+      "inputs": [
+        "用户选择导出格式",
+        "用户指定导出路径"
+      ],
+      "outputs": [
+        "导出成功提示",
+        "导出失败提示（如路径无权限）",
+        "文件生成"
+      ],
+      "extended_logic": "若目标路径无写入权限，系统提示用户重新选择路径。"
+    },
+    {
+      "name": "异常处理模块",
+      "desc": "处理系统运行中的异常情况，如文件无法读取、路径权限不足、用户误操作等。",
+      "inputs": [
+        "文件读取失败",
+        "用户取消删除操作",
+        "导出路径无权限"
+      ],
+      "outputs": [
+        "错误提示信息",
+        "用户确认提示",
+        "路径重新选择提示"
+      ],
+      "extended_logic": "对用户操作进行确认提示，如删除操作前弹窗确认。"
+    }
+  ],
+  "frontend": {
+    "framework": "React",
+    "pages": [
+      "笔记列表页",
+      "笔记编辑页",
+      "导出设置页"
+    ],
+    "components": [
+      "笔记列表组件",
+      "笔记编辑器组件",
+      "导出设置弹窗",
+      "时间戳显示组件"
+    ],
+    "interactions": [
+      "用户点击笔记进入编辑",
+      "用户保存笔记自动更新时间戳",
+      "用户点击导出触发导出流程",
+      "用户删除笔记前确认"
+    ]
+  },
+  "backend": {
+    "required": false,
+    "framework": "无",
+    "apis": [],
+    "has_auth": false
+  },
+  "database": {
+    "required": true,
+    "type": "本地存储（IndexedDB 或 localStorage）",
+    "tables": [
+      {
+        "name": "notes",
+        "fields": [
+          "id",
+          "title",
+          "content",
+          "created_at",
+          "updated_at",
+          "format"
+        ],
+        "relations": "无关系"
+      }
+    ]
+  },
+  "constraints": {
+    "frontend": [
+      "采用纯前端架构，不依赖后端服务",
+      "支持离线使用",
+      "界面简洁直观"
+    ],
+    "backend": [
+      "无后端服务，所有逻辑运行在浏览器中",
+      "不支持多用户并发访问"
+    ],
+    "database": [
+      "本地存储，不支持远程同步",
+      "数据一致性由前端逻辑保障"
+    ]
+  },
+  "dependencies": [
+    "需求文档",
+    "模型推理结果"
+  ],
+  "inferred_notes": "由于文档未提供后端信息，且明确说明为本地存储 + 纯前端架构，因此后端模块不适用，API 为空。数据库使用本地存储技术（如 IndexedDB 或 localStorage）来实现数据持久化。前端框架推断为 React，因其为当前主流前端框架之一，适合构建复杂交互界面。笔记导出功能依赖浏览器 API（如 FileSaver.js 或 Blob）实现，异常处理逻辑基于用户操作和文件系统权限进行判断。"
+}
+
+输出严格 JSON（不要解释文本），格式：
+{
+  "agents_to_run": ["FrontendAgent","ValidatorAgent","TestAgent"],
+  "notes": "为什么选择/排除某些 Agent"
+}
+
+=== Output ===
+{
+  "agents_to_run": ["FrontendAgent", "ValidatorAgent"],
+  "notes": "根据 meta.json 分析，系统为纯前端应用，采用 React 框架构建，所有功能运行在浏览器中，无后端服务和远程数据库。因此需要使用 FrontendAgent 来负责前端页面构建、组件交互、UI 逻辑处理以及与本地存储（如 localStorage/IndexedDB）的交互。同时，由于系统涉及用户输入、导出路径权限判断、笔记操作确认等逻辑，需引入 ValidatorAgent 进行输入校验、异常处理和操作合法性判断。TestAgent 未在可用 Agent 列表中，因此不考虑。"
+}

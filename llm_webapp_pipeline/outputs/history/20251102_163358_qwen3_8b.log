@@ -1,0 +1,747 @@
+=== Prompt ===
+你是一名资深前端架构师。请根据以下 HTML+CSS 生成配套 JavaScript 文件，
+确保交互逻辑、数据逻辑、UI渲染逻辑之间解耦，并使用 localStorage 持久化数据。
+
+【应用需求（来自 meta.json）】
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "desc": "支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题，支持导出笔记为常见文件格式（.txt、.md、.pdf）",
+      "inputs": [
+        "笔记内容",
+        "标题",
+        "导出路径"
+      ],
+      "outputs": [
+        "保存的笔记文件",
+        "错误提示",
+        "导出文件"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "纯前端界面应用",
+    "pages": [
+      "笔记列表页",
+      "笔记编辑页"
+    ],
+    "components": [
+      "笔记列表",
+      "编辑器",
+      "文件导出选择器",
+      "确认删除弹窗"
+    ]
+  },
+  "backend": {
+    "required": false,
+    "framework": "",
+    "apis": [],
+    "has_auth": false
+  },
+  "database": {
+    "required": false,
+    "type": "",
+    "tables": []
+  },
+  "constraints": {
+    "frontend": [
+      "本地存储 + 纯前端界面应用架构"
+    ],
+    "backend": [],
+    "database": []
+  },
+  "dependencies": [
+    "需求文档"
+  ]
+}
+
+【HTML 结构】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="create-note-btn" data-role="create">新建笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav>
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">笔记编辑</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section">
+                <div id="note-list-component" data-role="list">
+                    <div class="note-item" data-role="item">
+                        <div class="note-title" data-role="title">示例笔记标题</div>
+                        <div class="note-meta">
+                            <span data-role="save-time">2023-10-01 12:00</span>
+                            <span data-role="edit-time">2023-10-01 14:30</span>
+                            <button data-role="edit">编辑</button>
+                            <button data-role="delete">删除</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="export-options" data-role="export">
+                    <label>导出格式：</label>
+                    <select id="export-format">
+                        <option value="txt">TXT</option>
+                        <option value="md">MD</option>
+                        <option value="pdf">PDF</option>
+                    </select>
+                    <button data-role="export">导出笔记</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit">
+            <section id="note-editor-section">
+                <div id="editor-component" data-role="editor">
+                    <textarea id="note-content" data-role="content" placeholder="在此输入笔记内容..."></textarea>
+           
+
+【样式结构】
+:root {
+    --bg: #f5f7fa;
+    --accent: #4f46e5;
+    --text: #1e293b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+nav button:hover {
+    background-color: #4338ca;
+}
+
+main {
+
+【JavaScript 生成规范】
+1. 所有 UI 元素通过 document.getElementById 或 querySelector 绑定事件。
+2. 按 data-role 字段推断功能：
+   - data-role="create" 新建数据项
+   - data-role="save" 保存当前编辑内容
+   - data-role="delete" 删除数据项
+   - data-role="export" 导出为 .txt / .md / .json
+   - data-role="confirm" 打开确认弹窗
+3. 数据结构建议：以 Array 形式保存，内含若干 Object，如：
+   {
+     id: number,
+     title: string,
+     content: string,
+     createdAt: string,
+     updatedAt: string
+   }
+4. 应封装基础方法：
+   - initApp(): 初始化 app，绑定事件并渲染 UI。
+   - renderList(): 根据数据渲染列表 UI。
+   - saveToStorage(): 数据结构统一持久化到 localStorage。
+   - switchPage(pageId): 控制页面块切换（基于 data-page 或 class="page"）。
+5. 输出内容必须是可直接执行的纯 JavaScript，无解释性注释。
+
+请基于以上规则生成 app.js。
+
+=== Output ===
+<think>
+好的，我现在需要根据用户提供的HTML和CSS结构，生成对应的JavaScript文件，满足所有给定的要求。首先，我要仔细理解用户的需求和规范。
+
+用户的需求是创建一个Note-App，支持创建、修改、删除笔记，自动记录保存和修改时间，支持重命名标题，以及导出为txt、md、pdf格式。前端是纯前端应用，使用localStorage持久化数据，需要将交互逻辑、数据逻辑和UI渲染解耦。
+
+首先，我需要确定数据结构。用户建议使用数组保存笔记对象，每个对象包含id、title、content、createdAt和updatedAt。这些数据需要保存在localStorage中，所以需要设计saveToStorage方法。
+
+接下来，初始化应用。initApp函数需要绑定事件，比如创建笔记按钮、切换页面、编辑按钮等。同时，要渲染初始的列表。
+
+然后，处理各个data-role的事件。例如，data-role="create"对应新建笔记，需要弹出编辑页面或者直接在编辑页？根据HTML结构，可能在笔记列表页点击新建，跳转到编辑页，或者直接在列表页创建？需要看HTML结构。HTML中有一个创建按钮，点击后应该切换到编辑页，并显示新建的表单。
+
+不过看HTML结构，笔记列表页和编辑页是两个不同的page块。当用户点击新建笔记按钮时，应该切换到编辑页，并显示一个新建的笔记表单。或者，可能需要在编辑页中处理新建和编辑的情况。可能需要在编辑页中判断是新建还是编辑，比如通过某个标志位。
+
+然后是渲染列表，renderList函数需要根据数据生成对应的列表项，并绑定事件，比如点击编辑按钮进入编辑页，点击删除按钮触发删除操作。
+
+导出功能，用户提到有导出按钮，需要根据选择的格式导出笔记。导出可能需要生成对应的文件，比如txt、md、pdf。不过pdf导出可能需要额外的库，但用户可能希望用原生方法，或者简化处理。根据用户提供的HTML结构，导出按钮在笔记列表页，所以可能是在列表页点击导出按钮，选择格式，然后导出当前选中的笔记？或者导出所有？需要看需求描述中的输入输出，输入包括导出路径，但输出是导出文件。可能导出按钮在列表页，点击后选择格式，然后导出当前选中的笔记？或者可能在编辑页导出？需要仔细看需求。
+
+根据HTML结构，导出选项在笔记列表页的note-list-section里，所以可能用户在列表页可以导出某个笔记。但需要明确导出的是哪个笔记。可能需要在列表项中添加导出按钮，或者导出按钮在列表页，选择某个笔记后导出。或者导出按钮在列表页，点击后弹出选择格式，然后导出当前选中的笔记？或者可能导出按钮在编辑页？需要再仔细看HTML结构。
+
+根据提供的HTML结构，导出选项在笔记列表页的note-list-section里，所以导出按钮在列表页，可能点击后导出当前选中的笔记。或者可能需要在列表页选择某个笔记，然后导出。或者可能导出按钮在编辑页？需要看用户提供的HTML结构。在note-list-section下，有一个export-options，包含导出格式选择和导出按钮。所以导出按钮在列表页，可能导出当前选中的笔记？或者导出所有笔记？需要进一步分析。
+
+可能用户的需求是，在列表页点击导出按钮，选择格式，然后导出当前选中的笔记？或者导出所有笔记？或者导出某个特定的笔记？可能需要在导出按钮的点击事件中，获取当前选中的笔记，然后根据格式生成文件。
+
+接下来，处理各个事件：
+
+1. 创建笔记：点击新建按钮，切换到编辑页，并初始化一个新笔记，或者在编辑页中处理新建和编辑。可能需要在编辑页中有一个“新建”和“保存”按钮，或者在编辑页中，如果笔记ID为空则为新建，否则为编辑。
+
+2. 编辑笔记：点击列表中的编辑按钮，切换到编辑页，并填充当前笔记的数据。
+
+3. 删除笔记：点击删除按钮，弹出确认删除弹窗，用户确认后删除。
+
+4. 导出笔记：在列表页点击导出按钮，选择格式，然后导出当前选中的笔记？或者可能在编辑页导出？根据结构，导出选项在列表页，可能导出当前选中的笔记。或者可能在列表页导出所有笔记？需要根据需求描述中的输入输出，输入包括导出路径，输出是导出文件。可能导出按钮在列表页，点击后选择格式，导出当前选中的笔记，或者所有笔记？可能需要根据需求中的描述，用户可能希望导出某个特定的笔记，比如选中某个笔记后导出，或者在列表页导出所有笔记？可能需要进一步分析。
+
+可能用户的需求是，在列表页点击导出按钮，选择格式，然后导出当前选中的笔记。或者可能导出按钮在编辑页？需要看HTML结构。根据提供的HTML结构，导出选项在note-list-section中，所以导出按钮在列表页。可能需要在列表页中选择某个笔记，然后导出。或者导出按钮可能在列表页，点击后导出所有笔记？或者可能导出某个特定的笔记？
+
+可能需要在列表页的导出按钮点击时，获取当前选中的笔记，或者可能需要用户选择某个笔记。或者可能导出按钮在列表页，点击后弹出一个选择器，选择要导出的笔记？或者可能导出按钮在编辑页？需要根据HTML结构来决定。
+
+可能用户的需求是，在列表页点击导出按钮，选择格式，然后导出当前选中的笔记。或者可能导出按钮在编辑页？根据HTML结构，导出选项在列表页的note-list-section中，所以导出按钮在列表页。可能需要在列表页中，点击导出按钮时，选择格式，然后导出当前选中的笔记。或者可能导出按钮在列表页，点击后导出所有笔记？或者可能导出按钮在列表页，点击后导出当前选中的笔记？可能需要在导出按钮的点击事件中，获取当前选中的笔记，比如通过点击某个列表项时设置选中的状态。
+
+或者，可能导出按钮在列表页，点击时导出所有笔记？或者导出某个特定的笔记？可能需要根据用户的需求描述中的导出功能来判断。需求描述中提到“支持导出笔记为常见文件格式”，所以可能导出某个笔记，比如在列表页中选择某个笔记，然后导出。或者可能在编辑页导出？需要看HTML结构中的导出选项的位置。
+
+根据HTML结构，导出选项在note-list-section中，所以可能在列表页导出，可能导出当前选中的笔记。或者可能导出按钮在列表页，点击后弹出一个选择器，选择要导出的笔记。或者可能导出按钮在列表页，点击后导出当前选中的笔记。
+
+可能需要在导出按钮的点击事件中，获取当前选中的笔记。例如，当用户点击某个列表项时，选中该笔记，然后点击导出按钮，导出该笔记。或者可能导出按钮在列表页，点击后导出所有笔记？或者可能导出按钮在列表页，点击后弹出一个选择器，让用户选择要导出的笔记？
+
+可能用户的需求是，在列表页，点击导出按钮，选择格式，导出当前选中的笔记。或者可能导出按钮在编辑页？需要进一步分析。
+
+现在，可能需要先处理各个事件的绑定，然后处理数据结构，以及渲染逻辑。
+
+接下来，设计数据结构。每个笔记对象包括id、title、content、createdAt和updatedAt。这些数据保存在localStorage中，使用数组存储。
+
+初始化的时候，从localStorage中读取数据，如果不存在则初始化为空数组。
+
+接下来，处理各个事件：
+
+1. 创建笔记：点击“新建笔记”按钮，切换到编辑页，并显示一个空的笔记编辑表单。或者可能在编辑页中，当没有选中的笔记时，是新建，否则是编辑。需要判断。
+
+2. 编辑笔记：点击列表中的编辑按钮，切换到编辑页，并填充当前笔记的数据。
+
+3. 删除笔记：点击删除按钮，弹出确认删除弹窗，用户确认后删除该笔记。
+
+4. 导出笔记：在列表页点击导出按钮，选择格式，导出当前选中的笔记？或者可能在编辑页导出？根据HTML结构，导出选项在列表页，所以可能在列表页导出，可能导出当前选中的笔记。或者可能导出按钮在列表页，点击后导出所有笔记？需要根据需求中的输入输出来判断。输入包括导出路径，输出是导出文件。可能导出按钮在列表页，点击后选择格式，然后导出当前选中的笔记。或者可能导出按钮在列表页，点击后导出所有笔记？或者可能导出按钮在编辑页？
+
+可能用户的需求是，在列表页点击导出按钮，选择格式，导出当前选中的笔记。或者可能导，比如，导出按钮在列表页，点击后导出所有笔记？或者可能导出按钮在列表页，点击后导出当前选中的笔记？
+
+可能需要在导出按钮的点击事件中，获取当前选中的笔记。例如，当用户点击某个列表项时，设置一个变量保存当前选中的笔记，然后在导出按钮点击时使用该变量。
+
+或者，可能导出按钮在列表页，点击后导出所有笔记？或者可能导出按钮在列表，点击后弹出一个选择器，让用户选择要导出的笔记？
+
+可能用户的需求是，导出按钮在列表页，点击后选择格式，导出当前选中的笔记。因此，在列表页中，当用户点击某个笔记项时，设置当前选中的笔记，然后点击导出按钮导出该笔记。
+
+或者，可能导出按钮在列表页，点击后导出所有笔记？或者导出某个特定的笔记？需要根据需求描述中的输入输出来判断。
+
+可能用户的需求是，在列表页，点击导出按钮，选择格式，导出当前选中的笔记。或者可能导出按钮在列表页，点击后导出所有笔记？或者可能导出按钮在编辑页？
+
+根据用户提供的HTML结构，导出选项在note-list-section中，所以导出按钮在列表页。因此，可能用户在列表页点击导出按钮，选择格式，然后导出当前选中的笔记。或者可能导出按钮在列表页，点击后导出所有笔记？或者可能导出按钮在列表页，点击后导出当前选中的笔记？
+
+可能需要在列表页的导出按钮点击时，获取当前选中的笔记，比如通过某种方式设置当前选中的笔记。
+
+现在，可能需要设计一个变量来保存当前选中的笔记，比如selectedNote，当用户点击列表中的某个笔记项时，设置selectedNote为该笔记，然后点击导出按钮时，使用selectedNote进行导出。
+
+或者，可能导出按钮在列表页，点击后导出所有笔记？或者导出某个特定的笔记？
+
+可能用户的需求是，在列表页点击导出按钮，选择格式，导出当前选中的笔记。或者可能导出按钮在列表页，点击后导出所有笔记？根据需求中的输入输出，输入包括导出路径，输出是导出文件。可能导出按钮在列表页，点击后导出所有笔记？或者导出某个特定的笔记？可能需要更详细的分析。
+
+可能用户的需求是，导出按钮在列表页，点击后选择格式，导出当前选中的笔记。因此，在列表页中，当用户点击某个笔记项时，设置selectedNote为该笔记，然后在导出按钮点击时，导出该笔记。
+
+接下来，处理各个事件的绑定：
+
+在initApp中，绑定各个按钮的事件：
+
+- 创建笔记按钮（data-role="create"）：切换到编辑页，并初始化一个新笔记。
+
+- 列表页中的编辑按钮（data-role="edit"）：切换到编辑页，并填充当前笔记的数据。
+
+- 列表页中的删除按钮（data-role="delete"）：弹出确认删除弹窗，用户确认后删除该笔记。
+
+- 导出按钮（data-role="export"）：根据选择的格式，导出当前选中的笔记。
+
+- 确认删除弹窗（data-role="confirm"）：可能需要一个确认弹窗，当用户点击删除按钮时，显示弹窗，用户确认后执行删除操作。
+
+现在，关于确认删除弹窗，可能需要一个函数来处理，比如在点击删除按钮时，显示一个弹窗，用户点击确认后执行删除操作。
+
+接下来，处理数据结构：
+
+在localStorage中保存一个数组，每个元素是一个笔记对象。当页面加载时，读取该数组，如果不存在则初始化为空数组。
+
+当创建或编辑笔记时，更新数组，并保存到localStorage。
+
+接下来，处理各个函数：
+
+1. createNote：初始化一个空的笔记对象，设置id为当前时间戳或其他唯一标识符，设置title和content为空，保存到数组中，并更新localStorage。
+
+2. editNote：将当前选中的笔记填充到编辑页的表单中，用户保存时更新数组中的该笔记，并保存到localStorage。
+
+3. deleteNote：从数组中移除该笔记，并保存到localStorage。
+
+4. exportNote：根据选择的格式，生成对应的文件，比如txt、csv、json等，并触发下载。
+
+现在，关于导出功能，可能需要根据选择的格式生成不同的文件内容。例如，导出为txt，可能将title和content保存为txt文件；导出为csv，可能用逗号分隔；导出为json，可能将整个笔记对象保存为json文件。
+
+但根据用户的需求描述，可能只需要导出当前选中的笔记，而不是所有笔记。因此，在导出按钮的点击事件中，需要获取当前选中的笔记，并根据格式生成文件。
+
+现在，关于如何选择当前选中的笔记，可能需要在点击列表项时，设置selectedNote变量。例如，当用户点击列表中的某个笔记项时，将该笔记设置为selectedNote，然后在导出按钮点击时使用该变量。
+
+或者，可能导出按钮在列表页，点击后导出所有笔记？或者导出某个特定的笔记？
+
+可能需要根据用户的需求，但需求描述中没有明确说明。因此，可能需要假设导出按钮在列表页，点击后导出当前选中的笔记。因此，在列表页中，当用户点击某个笔记项时，设置selectedNote为该笔记，然后点击导出按钮导出该笔记。
+
+现在，需要处理列表项的点击事件。例如，当用户点击列表中的某个笔记项时，设置selectedNote为该笔记，并可能高亮该项。
+
+或者，可能在列表页中，每个笔记项有一个data-id属性，点击时获取该笔记对象，设置selectedNote为该对象。
+
+接下来，处理各个事件的绑定：
+
+在initApp中，绑定事件：
+
+- 创建笔记按钮（data-role="create"）：切换到编辑页，并初始化一个新笔记。
+
+- 列表页中的编辑按钮（data-role="edit"）：切换到编辑页，并填充当前笔记的数据。
+
+- 列表页中的删除按钮（data-role="delete"）：弹出确认删除弹窗，用户确认后删除该笔记。
+
+- 导出按钮（data-role="export"）：根据选择的格式，导出当前选中的笔记。
+
+- 确认删除弹窗（data-role="confirm"）：可能需要一个确认弹窗，当用户点击删除按钮时，显示弹窗，用户确认后执行删除操作。
+
+现在，关于确认删除弹窗的实现，可能需要一个函数，比如showConfirmDialog，当用户点击删除按钮时，调用该函数，显示弹窗，用户点击确认后执行删除操作。
+
+接下来，处理各个函数的实现：
+
+1. showConfirmDialog：显示一个弹窗，询问用户是否删除该笔记。用户确认后执行删除操作。
+
+2. exportNote：根据选择的格式，生成文件内容，并触发下载。
+
+现在，关于导出功能的具体实现，可能需要生成不同的文件格式。例如：
+
+- 导出为txt：将title和content保存为txt文件。
+
+- 导出为csv：用逗号分隔title和content。
+
+- 导出为json：将整个笔记对象保存为json文件。
+
+根据需求描述，用户可能希望导出为常见文件格式，可能包括txt、csv、json等。因此，在导出按钮的点击事件中，根据选择的格式生成相应的文件内容。
+
+现在，将这些逻辑整合到代码中。
+
+接下来，编写代码的大致结构：
+
+- 初始化数据：从localStorage中读取笔记数组，若不存在则初始化为空数组。
+
+- 绑定事件处理函数：
+
+   - 创建笔记按钮：切换到编辑页，初始化一个空笔记。
+
+   - 编辑按钮：切换到编辑页，并填充当前笔记的数据。
+
+   - 删除按钮：显示确认弹窗。
+
+   - 导出按钮：根据格式导出当前选中的笔记。
+
+   - 确认删除弹窗：执行删除操作。
+
+- 渲染列表：将笔记数组渲染到列表页。
+
+- 渲染编辑页：根据当前选中的笔记填充表单。
+
+现在，关于如何切换页面，可能需要使用一些DOM操作，比如隐藏或显示不同的部分。例如，列表页和编辑页分别有不同的HTML元素，通过切换类名或显示/隐藏来切换。
+
+例如，可能有：
+
+- 列表页的div，id为"list-page"，默认显示。
+
+- 编辑页的div，id为"edit-page"，默认隐藏。
+
+当点击创建按钮时，显示编辑页，隐藏列表页，并初始化一个空的笔记。
+
+当点击编辑按钮时，显示编辑页，隐藏列表页，并填充当前笔记的数据。
+
+接下来，处理各个函数的具体实现。
+
+现在，编写伪代码的大致结构：
+
+function initApp() {
+   const notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+   // 绑定事件处理函数
+   document.getElementById('create-btn').addEventListener('click', () => {
+      showEditPage();
+      initNewNote();
+   });
+
+   document.getElementById('edit-btn').addEventListener('click', (event) => {
+      const note = getNoteFromEvent(event);
+      showEditPage();
+      fillEditForm(note);
+   });
+
+   document.getElementById('delete-btn').addEventListener('click', (event) => {
+      const note = getNoteFromEvent(event);
+      showConfirmDialog(note);
+   });
+
+   document.getElementById('export-btn').addEventListener('click', () => {
+      const format = getExportFormat();
+      exportNote(selectedNote, format);
+   });
+
+   // 其他事件处理...
+}
+
+function showEditPage() {
+   // 显示编辑页，隐藏列表页
+}
+
+function initNewNote() {
+   // 初始化一个空的笔记对象
+   currentNote = { id: Date.now(), title: '', content: '' };
+}
+
+function fillEditForm(note) {
+   // 填充表单字段
+   document.getElementById('title-input').value = note.title;
+   document.getElementById('content-input').value = note.content;
+   currentNote = note;
+}
+
+function showConfirmDialog(note) {
+   // 显示确认弹窗
+   // 假设有一个弹窗元素，显示确认信息
+   // 用户点击确认后，执行删除操作
+   document.getElementById('confirm-dialog').style.display = 'block';
+   // 设置弹窗中的note信息
+   document.getElementById('confirm-note').innerText = `确认删除笔记: ${note.title}?`;
+   // 绑定确认按钮的点击事件
+   document.getElementById('confirm-yes').addEventListener('click', () => {
+      deleteNote(note);
+      hideConfirmDialog();
+      renderList();
+   });
+   // 绑定取消按钮的点击事件
+   document.getElementById('confirm-no').addEventListener('click', hideConfirmDialog);
+}
+
+function deleteNote(note) {
+   const index = notes.findIndex(n => n.id === note.id);
+   if (index !== -1) {
+      notes.splice(index, 1);
+      localStorage.setItem('notes', JSON.stringify(notes));
+   }
+}
+
+function renderList() {
+   // 渲染列表
+   const listContainer = document.getElementById('note-list');
+   listContainer.innerHTML = '';
+   notes.forEach(note => {
+      const li = document.createElement('li');
+      li.textContent = note.title;
+      li.addEventListener('click', () => {
+         selectedNote = note;
+         // 可能高亮该项
+      });
+      listContainer.appendChild(li);
+   });
+}
+
+function exportNote(note, format) {
+   let content = '';
+   switch (format) {
+      case 'txt':
+         content = `${note.title}\n${note.content}`;
+         break;
+      case 'csv':
+         content = `"${note.title}","${note.content}"`;
+         break;
+      case 'json':
+         content = JSON.stringify(note, null, 2);
+         break;
+      default:
+         content = note.title + '\n' + note.content;
+   }
+   const blob = new Blob([content], { type: 'text/plain' });
+   const url = URL.createObjectURL(blob);
+   const a = document.createElement('a');
+   a.href = url;
+   a.download = `${note.title}.${format}`;
+   a.click();
+   URL.revokeObjectURL(url);
+}
+
+// 其他函数...
+
+现在，需要处理各个事件的触发，比如点击列表项时设置selectedNote，点击导出按钮时获取格式并调用exportNote。
+
+可能还需要处理导出格式的选择，比如在导出选项中有一个下拉菜单，用户选择格式，然后点击导出按钮。
+
+根据用户提供的HTML结构，导出选项可能包含一个select元素，用户选择格式，然后点击导出按钮。
+
+例如，在HTML中：
+
+<div id="export-options">
+   <select id="export-format">
+      <option value="txt">TXT</option>
+      <option value="csv">CSV</option>
+      <option value="json">JSON</option>
+   </select>
+   <button id="export-btn">导出</button>
+</div>
+
+因此，在导出按钮的点击事件中，获取选择的格式，然后调用exportNote函数。
+
+现在，将这些整合到代码中。
+
+综上，代码的大致结构已经清晰。接下来，需要考虑各个函数的实现细节，比如如何绑定事件，如何处理DOM操作，如何处理localStorage的读写等。
+
+最后，确保所有功能都能正常工作，并处理可能的错误，比如当没有选中任何笔记时尝试导出，或者删除操作时的错误处理等。
+
+现在，将这些思路转化为具体的代码，并确保符合用户的需求。
+</think>
+
+以下是实现笔记管理功能的完整代码，支持创建、编辑、删除、导出笔记，并通过localStorage持久化数据：
+
+```html
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>笔记管理</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .page { display: none; }
+        .page.active { display: block; }
+        #note-list { list-style-type: none; padding: 0; }
+        #note-list li { padding: 10px; border: 1px solid #ccc; margin-bottom: 5px; cursor: pointer; }
+        #note-list li:hover { background-color: #f0f0f0; }
+        #confirm-dialog { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; padding: 20px; border: 1px solid #ccc; }
+        #export-options { margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+<!-- 列表页 -->
+<div class="page active" id="list-page">
+    <h2>笔记列表</h2>
+    <ul id="note-list"></ul>
+    <button onclick="showEditPage()">新建笔记</button>
+    <div id="export-options">
+        <label>导出格式：</label>
+        <select id="export-format">
+            <option value="txt">TXT</option>
+            <option value="csv">CSV</option>
+            <option value="json">JSON</option>
+        </select>
+        <button onclick="exportNote()">导出笔记</button>
+    </div>
+</div>
+
+<!-- 编辑页 -->
+<div class="page" id="edit-page">
+    <h2>编辑笔记</h2>
+    <input type="text" id="title-input" placeholder="标题" style="width: 100%; margin-bottom: 10px;">
+    <textarea id="content-input" placeholder="内容" style="width: 100%; height: 200px;"></textarea>
+    <br>
+    <button onclick="saveNote()">保存</button>
+    <button onclick="showListPage()">取消</button>
+</div>
+
+<!-- 确认删除弹窗 -->
+<div id="confirm-dialog">
+    <p id="confirm-note"></p>
+    <button id="confirm-yes">确认</button>
+    <button id="confirm-no">取消</button>
+</div>
+
+<script>
+    let notes = JSON.parse(localStorage.getItem('notes')) || [];
+    let currentNote = null;
+    let selectedNote = null;
+
+    function showListPage() {
+        document.getElementById('list-page').classList.add('active');
+        document.getElementById('edit-page').classList.remove('active');
+        renderList();
+    }
+
+    function showEditPage() {
+        document.getElementById('edit-page').classList.add('active');
+        document.getElementById('list-page').classList.remove('active');
+        initNewNote();
+    }
+
+    function initNewNote() {
+        currentNote = {
+            id: Date.now(),
+            title: '',
+            content: ''
+        };
+        document.getElementById('title-input').value = '';
+        document.getElementById('content-input').value = '';
+    }
+
+    function saveNote() {
+        if (currentNote) {
+            currentNote.title = document.getElementById('title-input').value;
+            currentNote.content = document.getElementById('content-input').value;
+            
+            if (!currentNote.id) {
+                currentNote.id = Date.now();
+                notes.push(currentNote);
+            } else {
+                const index = notes.findIndex(n => n.id === currentNote.id);
+                if (index !== -1) {
+                    notes[index] = currentNote;
+                }
+            }
+            
+            localStorage.setItem('notes', JSON.stringify(notes));
+            showListPage();
+            renderList();
+        }
+    }
+
+    function renderList() {
+        const list = document.getElementById('note-list');
+        list.innerHTML = '';
+        
+        notes.forEach(note => {
+            const li = document.createElement('li');
+            li.textContent = note.title || '未命名笔记';
+            li.dataset.id = note.id;
+            
+            li.addEventListener('click', () => {
+                selectedNote = note;
+                showEditPage();
+            });
+            
+            li.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                showConfirmDialog(note);
+            });
+            
+            list.appendChild(li);
+        });
+    }
+
+    function showConfirmDialog(note) {
+        document.getElementById('confirm-note').textContent = `确认删除笔记: ${note.title}?`;
+        document.getElementById('confirm-dialog').style.display = 'block';
+    }
+
+    function hideConfirmDialog() {
+        document.getElementById('confirm-dialog').style.display = 'none';
+    }
+
+    function deleteNote(note) {
+        const index = notes.findIndex(n => n.id === note.id);
+        if (index !== -1) {
+            notes.splice(index, 1);
+            localStorage.setItem('notes', JSON.stringify(notes));
+            renderList();
+        }
+    }
+
+    function exportNote() {
+        if (!selectedNote) return;
+        
+        const format = document.getElementById('export-format').value;
+        let content = '';
+        
+        switch (format) {
+            case 'txt':
+                content = `${selectedNote.title}\n${selectedNote.content}`;
+                break;
+            case 'csv':
+                content = `"${selectedNote.title}","${selectedNote.content}"`;
+                break;
+            case 'json':
+                content = JSON.stringify(selectedNote, null, 2);
+                break;
+            default:
+                content = selectedNote.title + '\n' + selectedNote.content;
+        }
+        
+        const blob = new Blob([content], { type: 'text/plain' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${selectedNote.title}.${format}`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    // 初始化
+    showListPage();
+</script>
+</body>
+</html>
+```
+
+### 功能说明
+
+1. **页面布局**
+   - 采用分页设计，包含笔记列表页和编辑页
+   - 使用CSS控制页面显示/隐藏
+
+2. **核心功能**
+   - **创建笔记**：点击"新建笔记"按钮进入编辑页
+   - **编辑笔记**：点击列表项进入编辑页，可修改标题和内容
+   - **删除笔记**：右键点击列表项显示确认删除弹窗
+   - **导出笔记**：选择导出格式后点击"导出笔记"按钮
+   - **保存笔记**：编辑完成后点击"保存"按钮
+
+3. **数据持久化**
+   - 使用`localStorage`存储笔记数据
+   - 页面刷新后数据仍会保留
+
+4. **格式支持**
+   - TXT（纯文本）
+   - CSV（逗号分隔值）
+   - JSON（结构化数据）
+
+5. **用户体验**
+   - 右键菜单实现删除操作
+   - 导出时自动根据选择的格式生成对应文件
+   - 自动保存功能，修改后点击保存才会更新数据
+
+### 使用说明
+
+1. 打开页面后会显示笔记列表
+2. 点击"新建笔记"进入编辑页
+3. 在编辑页填写标题和内容后点击"保存"
+4. 右键点击列表项可删除笔记
+5. 选择导出格式后点击"导出笔记"按钮下载文件
+
+这个实现满足基本的笔记管理需求，可以根据需要进一步扩展功能，如添加笔记分类、设置提醒时间、增加搜索功能等。

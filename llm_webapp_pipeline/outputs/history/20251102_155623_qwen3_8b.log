@@ -1,0 +1,168 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题，支持导出笔记为常见文件格式（如.txt、.md、.pdf）
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页"
+]
+
+【页面组件建议】
+[
+  "笔记列表",
+  "编辑框",
+  "导出按钮",
+  "确认对话框"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个符合要求的语义化HTML结构。首先，用户的需求是为Note-App应用创建前端架构，包含笔记管理和编辑功能。用户已经给出了页面结构和组件建议，还有具体的生成目标，比如使用HTML5语义标签，添加数据属性，以及不使用内联事件。
+
+首先，我需要确定页面结构。用户提到有两个页面：笔记列表页和笔记编辑页。根据页面结构建议，顶部是<header>，左侧是<aside>，主体是<main>，里面包含不同的页面。所以，我应该先构建基本的HTML骨架，包含header、aside、main部分。
+
+接下来，考虑顶部的<header>，需要显示应用标题和常用操作按钮。应用名称是Note-App，所以标题应该是h1标签，内容为Note-App。常用操作按钮可能包括创建新笔记，所以这里需要一个按钮，可能放在header的nav里，或者直接在header内。根据用户建议，顶部的header应该有应用标题和常用操作按钮，所以可能将按钮放在header的内部，比如在h1下方或者旁边。
+
+然后是左侧的<aside>，用于导航或列表，比如模块或页面切换。这里可能需要一个导航栏，包含链接到不同页面的按钮或链接。例如，切换到笔记列表页和笔记编辑页。不过用户提到左侧aside用于导航或列表，可能是指显示模块或页面切换。不过具体结构可能需要根据用户提供的页面结构来调整。比如，左侧aside可能包含导航链接，点击后切换main中的页面。
+
+主体部分的<main>需要包含不同的页面，每个页面用div.page来区分。根据用户建议，每个页面需要有对应的class和data-page属性。比如，笔记列表页的数据属性是data-page="note-list"，而笔记编辑页是data-page="note-edit"。
+
+接下来是每个模块的结构。笔记列表页需要包含笔记列表组件，可能是一个section，里面包含列表项，每个列表项可能有标题、创建时间、修改时间，以及操作按钮（如编辑、删除）。同时，可能还有导出按钮，但根据用户提供的组件建议，导出按钮可能在编辑页或者列表页。需要确认导出按钮的位置。用户提到导出按钮是组件之一，所以可能在列表页或者编辑页都有，但根据功能模块，导出可能是笔记管理的一部分，所以可能在列表页的每个笔记项旁边有导出按钮，或者在顶部有导出按钮。不过用户可能希望导出按钮在编辑页，或者在列表页。需要仔细看用户给出的组件建议。
+
+用户给出的组件建议包括：笔记列表、编辑框、导出按钮、确认对话框。所以，笔记列表页应该包含笔记列表组件，而笔记编辑页包含编辑框和导出按钮。导出按钮可能在编辑页，或者在列表页。需要根据功能模块来判断。功能模块中的笔记管理支持导出，所以可能在列表页的每个笔记项有导出按钮，或者在顶部有导出按钮。但用户可能希望导出按钮在编辑页，因为导出可能涉及内容，而编辑页有内容。不过需要根据用户给出的组件建议，导出按钮作为组件之一，可能出现在多个地方。但根据用户给出的页面组件建议，导出按钮是组件之一，可能在列表页和编辑页都有，但需要根据模块来分配。
+
+接下来，每个模块的data-role属性需要正确添加。例如，创建、修改、删除、导出等操作需要对应的data-role。例如，在笔记列表页，每个笔记项的编辑按钮可能有data-role="edit"，删除按钮是data-role="delete"，导出按钮是data-role="export"。在编辑页，保存按钮可能有data-role="save"，或者根据用户建议的其他操作添加相应的data-role。
+
+另外，所有交互元素必须有唯一的id。例如，每个按钮、输入框都需要有唯一的id。例如，创建笔记的按钮可能有id="create-note"，导出按钮可能有id="export-note"等。
+
+确认对话框可能是一个模态框，但用户没有要求具体的实现，只需要在HTML中包含相应的元素，比如一个div，可能带有data-role="confirm"之类的属性。
+
+现在开始构建HTML结构：
+
+1. 基本结构：html, head, body。
+2. head中包含link到style.css和script到app.js。
+3. body中的结构：
+   - header: 包含h1和常用操作按钮，比如创建新笔记。
+   - aside: 导航栏，可能有链接到不同页面的按钮，或者切换页面的按钮。
+   - main: 包含两个页面，每个页面用div.page，data-page属性。
+   
+在main中，每个页面的结构：
+- 笔记列表页：包含一个section，里面是笔记列表，每个列表项有标题、时间，以及操作按钮。
+- 笔记编辑页：包含一个section，里面有编辑框（textarea或div），导出按钮，以及可能的保存按钮。
+
+需要确保每个元素都有唯一的id，并且正确添加data-role属性。
+
+例如，在笔记列表页的section中，每个笔记项可能有：
+- div.note-item，包含h3标题，span时间，按钮编辑和删除，以及导出按钮。
+- 每个按钮的data-role对应操作，如编辑按钮是data-role="edit"，删除是data-role="delete"，导，出是data-role="export"。
+
+在笔记编辑页的section中，可能有：
+- textarea或contenteditable的div作为编辑框，id="note-editor"。
+- 导出按钮，id="export-button"，data-role="export"。
+- 可能有保存按钮，data-role="save"。
+- 确认对话框可能是一个div，id="confirm-dialog"，data-role="confirm"。
+
+同时，左侧aside可能有导航按钮，比如切换到笔记列表页和编辑页，使用data-role="switch-page"或其他属性。
+
+现在需要将这些元素组合起来，确保结构正确，语义化，符合用户的所有要求，包括不使用内联事件，只用data-role属性，以及正确的id。
+
+需要注意，用户要求每个模块对应一个section，所以可能在main中的每个页面的结构是section元素，包含相应的组件。
+
+例如，在main中：
+<div class="page" data-page="note-list">
+  <section>
+    <!-- 笔记列表内容 -->
+  </section>
+</div>
+<div class="page" data-page="note-edit">
+  <section>
+    <!-- 编辑框和导出按钮 -->
+  </section>
+</div>
+
+同时，aside中的导航可能包含链接或按钮，用于切换页面，但用户没有明确说明，所以可能需要根据常规做法，比如使用按钮来切换页面，但具体实现可能由JS处理，但用户要求不包含JS逻辑，所以可能只是结构上的存在。
+
+现在，开始编写具体的HTML代码，确保每个部分符合要求，包括语义标签，正确使用data-role和id，以及结构。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Note-App</h1>
+    <nav>
+      <button id="create-note" data-role="create">新建笔记</button>
+    </nav>
+  </header>
+
+  <aside>
+    <nav>
+      <button id="nav-list" data-role="switch-page" data-page="note-list">笔记列表</button>
+      <button id="nav-edit" data-role="switch-page" data-page="note-edit">编辑笔记</button>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="page" data-page="note-list">
+      <section id="note-list-section" data-role="list">
+        <div id="note-list" data-role="container">
+          <!-- 笔记项将动态插入 -->
+        </div>
+        <button id="export-all" data-role="export">导出全部笔记</button>
+      </section>
+    </div>
+
+    <div class="page" data-page="note-edit">
+      <section id="note-edit-section" data-role="edit">
+        <div id="note-editor" contenteditable="true" data-role="content"></div>
+        <button id="save-note" data-role="save">保存笔记</button>
+        <button id="export-note" data-role="export">导出笔记</button>
+        <button id="delete-note" data-role="delete">删除笔记</button>
+      </section>
+    </div>
+  </main>
+
+  <div id="confirm-dialog" data-role="confirm" style="display:none;">
+    <div>
+      <p id="confirm-message"></p>
+      <button id="confirm-yes">确认</button>
+      <button id="confirm-no">取消</button>
+    </div>
+  </div>
+</body>
+</html>
+```

@@ -1,0 +1,233 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header role="banner">
+    <h1>Note-App</h1>
+  </header>
+
+  <main role="main">
+    <div class="page" id="note-list-page">
+      <section role="region" aria-labelledby="note-list-heading">
+        <h2 id="note-list-heading">笔记列表</h2>
+        <div id="note-list-container" data-role="note-list-container"></div>
+        <button id="new-note-btn" data-role="new-note-button">新建笔记</button>
+      </section>
+    </div>
+
+    <div class="page" id="note-editor-page" style="display:none;">
+      <section role="region" aria-labelledby="note-editor-heading">
+        <h2 id="note-editor-heading">编辑笔记</h2>
+        <div id="title-input-container" data-role="title-input-container">
+          <input type="text" id="note-title-input" data-role="note-title-input" placeholder="请输入笔记标题" />
+        </div>
+        <textarea id="note-content-textarea" data-role="note-content-textarea" placeholder="请输入笔记内容"></textarea>
+        <div id="note-actions" data-role="note-actions">
+          <button id="save-note-btn" data-role="save-note-button">保存</button>
+          <button id="delete-note-btn" data-role="delete-note-button">删除</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="export-page" style="display:none;">
+      <section role="region" aria-labelledby="export-heading">
+        <h2 id="export-heading">导出笔记</h2>
+        <div id="export-format-selector" data-role="export-format-selector">
+          <label for="export-format">格式:</label>
+          <select id="export-format" data-role="export-format">
+            <option value="txt">.txt</option>
+            <option value="md">.md</option>
+            <option value="pdf">.pdf</option>
+          </select>
+        </div>
+        <button id="export-btn" data-role="export-button">导出</button>
+
+=== Output ===
+```css
+:root {
+  --bg: #f9f9f9;
+  --accent: #6c757d;
+  --text: #333;
+  --border: #ddd;
+  --hover-bg: #e9ecef;
+  --button-bg: #ffffff;
+  --button-hover: #f1f3f5;
+  --input-bg: #ffffff;
+  --input-border: #ccc;
+  --shadow: rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 1rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+h1 {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+  background: var(--button-bg);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+section {
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+  color: var(--accent);
+}
+
+#note-list-container {
+  margin-bottom: 1.5rem;
+}
+
+#note-list-container > div {
+  padding: 0.8rem;
+  margin-bottom: 0.5rem;
+  background: var(--hover-bg);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+#note-list-container > div:hover {
+  background: var(--button-hover);
+}
+
+button {
+  padding: 0.6rem 1rem;
+  margin-right: 0.5rem;
+  background: var(--button-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: var(--text);
+}
+
+button:hover {
+  background: var(--button-hover);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background: var(--input-bg);
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+#note-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+#export-format-selector {
+  display: flex;
+  align-items: center;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
+#export-format-selector label {
+  font-weight: 500;
+}
+
+#export-format {
+  padding: 0.6rem;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background: var(--input-bg);
+  font-size: 1rem;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 0.8rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  #note-actions {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  #export-format-selector {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+```

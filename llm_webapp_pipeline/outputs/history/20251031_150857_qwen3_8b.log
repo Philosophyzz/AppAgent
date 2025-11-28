@@ -1,0 +1,384 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通用Web应用模板</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="appHeader">
+        <div class="logo" id="siteLogo">应用名称</div>
+        <nav id="mainNav">
+            <button id="navToggle" data-role="toggle">菜单</button>
+            <ul id="navMenu">
+                <li><button id="homeBtn" data-role="navigate">首页</button></li>
+                <li><button id="settingsBtn" data-role="navigate">设置</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <aside id="appSidebar">
+        <div id="sidebarHeader">侧边栏</div>
+        <div id="sidebarContent">
+            <button id="sidebarSaveBtn" data-role="save">保存设置</button>
+            <button id="sidebarDeleteBtn" data-role="delete">清除数据</button>
+        </div>
+    </aside>
+
+    <main id="appMain">
+        <header id="mainHeader">
+            <h1 id="pageTitle">主内容区域</h1>
+            <div id="searchContainer">
+                <input type="text" id="searchInput" placeholder="搜索..." data-role="filter">
+                <button id="searchBtn" data-role="search">搜索</button>
+            </div>
+        </header>
+
+        <section id="contentArea">
+            <div id="listArea"></div>
+            <div id="formArea">
+                <form id="dataForm">
+                    <input type="text" id="inputField" placeholder="输入内容" data-role="input">
+                    <button type="submit" id="submitBtn" data-role="submit">提交</button>
+                </form>
+            </div>
+        </section>
+
+        <footer id="mainFooter">
+            <div id="footerInfo">页脚信息</div>
+        </footer>
+    </main>
+
+    <div id="modalOverlay" data-role="modal">
+        <div id="modalContent">
+            <div id="modalHeader">提示</div>
+            <div id="modalBody">操作确认</div>
+            <div id="modalActions">
+                <button id="confirmBtn" dat
+
+=== Output ===
+<think>
+好的，用户让我生成一个现代化、通用的CSS样式，基于提供的HTML结构。首先，我需要仔细分析用户的需求。目标有六个，包括通用风格、柔和色系、响应式布局、CSS变量、统一按钮和输入框样式，以及不输出解释和Markdown，只输出CSS。
+
+首先，我应该考虑使用CSS变量来定义主题颜色，这样方便后续修改。用户提到的变量是--bg、--accent、--text，我需要确保这些变量在全局样式中定义，并且在各个组件中正确应用。
+
+接下来是颜色选择。用户要求柔和色系，所以可能需要选择低饱和度的颜色。比如，背景色可以是浅灰色，accent颜色可以是蓝色系，文字颜色用深灰色。这样整体看起来比较柔和，符合现代设计趋势。
+
+然后是布局部分。需要确保在宽度小于600px时，侧边栏堆叠在内容区域上方。这可能需要使用媒体查询，调整aside和main的flex布局，或者改变display属性，让侧边栏变成块级元素，堆叠在内容上方。
+
+按钮、输入框和区域容器的统一风格。按钮需要有悬停和激活状态的样式，比如背景色变化、阴影或边框变化。输入框要保持一致的边框、内边距和焦点状态。区域容器可能需要内边距、背景色和阴影，以区分不同部分。
+
+响应式设计方面，除了侧边栏的堆叠，可能还需要调整导航栏的布局，比如在小屏幕上将菜单按钮变为汉堡菜单，展开导航栏。不过用户提供的HTML结构中，navToggle按钮可能用于切换菜单，所以需要确保在小屏幕上，导航菜单能够正确显示，可能使用隐藏和显示的CSS。
+
+然后检查各个元素的类名和ID，确保样式覆盖正确。比如，按钮可能有多个类，如button、nav-button等，需要统一样式。输入框可能有input、search-input等，统一边框、字体等。
+
+还要注意层级关系，比如header、aside、main、footer的布局，确保在不同屏幕尺寸下保持良好的结构。可能使用flex布局，让header和footer固定，中间内容区域弹性伸缩。
+
+另外，用户提到的模态框（modalOverlay）可能需要覆盖整个页面，所以设置position: fixed，top:0，left:0，width:100%，height:100%，背景半透明，z-index高。内容区域居中显示，使用flex布局。
+
+最后，测试各个状态下的样式是否符合要求，比如hover和active状态，确保按钮和链接的交互效果。同时，检查响应式布局在不同宽度下的表现，特别是600px以下的断点，确保侧边栏堆叠。
+
+可能遇到的挑战是确保所有元素的样式统一，避免不同组件之间的样式冲突。需要仔细检查每个类和ID的应用，确保CSS变量正确使用，并且所有元素都遵循统一的风格指南。同时，保持代码简洁，避免冗余的样式规则。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #2d3748;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+nav button {
+    background: none;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+nav button:hover {
+    background-color: var(--accent);
+    color: #ffffff;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+#mainHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+#searchContainer {
+    display: flex;
+    gap: 0.5rem;
+}
+
+#searchContainer input {
+    flex: 1;
+    padding: 0.5rem;
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+#searchContainer button {
+    padding: 0.5rem 1rem;
+    background-color: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#searchContainer button:hover {
+    background-color: #5a67d8;
+}
+
+section {
+    display: flex;
+    gap: 1rem;
+    flex: 1;
+}
+
+#listArea {
+    flex: 2;
+    padding: 1rem;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#formArea {
+    flex: 1;
+    padding: 1rem;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+form input {
+    padding: 0.75rem;
+    border: 2px solid var(--accent);
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+form button {
+    padding: 0.75rem;
+    background-color: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+form button:hover {
+    background-color: #5a67d8;
+}
+
+footer {
+    padding: 1rem;
+    background-color: #ffffff;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    background-color: #ffffff;
+    padding: 1rem;
+    box-shadow: 2px 0 4px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    z-index: 1000;
+}
+
+aside.show {
+    transform: translateX(0);
+}
+
+aside.hidden {
+    transform: translateX(-100%);
+}
+
+#sidebarHeader {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--accent);
+}
+
+#sidebarContent button {
+    margin-bottom: 0.5rem;
+    padding: 0.75rem;
+    background-color: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#sidebarContent button:hover {
+    background-color: #5a67d8;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background-color: #ffffff;
+    padding: 2rem;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: var(--accent);
+}
+
+.modal-body {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    color: var(--text);
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.modal-actions button {
+    padding: 0.5rem 1rem;
+    background-color: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.modal-actions button:hover {
+    background-color: #5a67d8;
+}
+
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+
+    aside {
+        position: relative;
+        width: 100%;
+        height: auto;
+        transform: translateX(0);
+    }
+
+    main {
+        margin-top: 0;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav button {
+        width: 100%;
+        text-align: left;
+        padding: 0.75rem;
+    }
+
+    #searchContainer {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    #searchContainer input, #searchContainer button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,42 @@
+
+FAIL outputs/tests/app.test.js
+  前端功能测试
+    ✓ 页面应包含 note-list-page 元素 (2 ms)
+    ✓ 页面应包含 note-edit-page 元素 (1 ms)
+    ✓ 页面应包含 export-page 元素 (1 ms)
+    ✓ 页面应包含 create-note-btn 按钮
+    ✓ 页面应包含 note-title-input 输入框 (1 ms)
+    ✓ 页面应包含 note-content-input 输入框 (1 ms)
+    ✓ 页面应包含 save-note-btn 按钮
+    ✓ 页面应包含 delete-note-btn 按钮
+    ✓ 页面应包含 export-txt-btn 按钮 (1 ms)
+    ✓ 页面应包含 export-md-btn 按钮
+    ✓ 页面应包含 export-pdf-btn 按钮
+    ✓ 页面应包含 notes-container 容器
+    ✓ 新建笔记按钮点击后应切换到编辑页面 (3 ms)
+    ✓ 保存笔记按钮点击后应保存笔记并返回列表页 (18 ms)
+    ✓ localStorage 中应能正确存储笔记数据
+    ✓ 编辑按钮应能切换到编辑页面 (3 ms)
+    ✓ 导出按钮应能切换到导出页面 (2 ms)
+    ✕ 删除笔记功能应能从 localStorage 中移除笔记
+
+  ● 前端功能测试 › 删除笔记功能应能从 localStorage 中移除笔记
+
+    ReferenceError: deleteNote is not defined
+
+      125 |     if (initialLength > 0) {
+      126 |       const id = notes[0].id;
+    > 127 |       deleteNote(id);
+          |       ^
+      128 |       const updatedNotes = JSON.parse(localStorage.getItem("notes") || "[]");
+      129 |       expect(updatedNotes.length).toBeLessThan(initialLength);
+      130 |     }
+
+      at Object.deleteNote (outputs/tests/app.test.js:127:7)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 17 passed, 18 total
+Snapshots:   0 total
+Time:        0.877 s, estimated 1 s
+Ran all test suites.
+Test results written to: outputs/tests/jest_result.json

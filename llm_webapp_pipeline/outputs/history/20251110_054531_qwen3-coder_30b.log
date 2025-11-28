@@ -1,0 +1,155 @@
+=== Prompt ===
+你是一名经验丰富的前端架构工程师，请根据以下系统 meta 信息，
+生成完整的语义化 HTML5 骨架文件，用于多页面或单页应用的结构留白设计。
+
+【系统名称】
+Note-App
+
+【系统描述】
+Note-App 是一个单用户本地笔记管理应用，支持创建、编辑、删除、保存和导出笔记。系统基于纯前端架构，使用本地存储技术，不依赖云同步，确保用户隐私安全和数据掌控。系统提供直观的用户界面，支持多种文件格式导出（.txt、.md、.pdf），并自动记录笔记的创建与修改时间。
+
+【模块信息】
+- 笔记管理模块: 负责笔记的创建、编辑、删除、保存和加载功能，支持笔记标题修改、时间戳自动更新。
+- 导出模块: 将笔记内容导出为 .txt、.md、.pdf 等常见格式文件，支持用户选择导出路径。
+- 异常处理模块: 处理文件读取失败、删除确认、导出路径权限不足等异常情况。
+
+【页面】
+- 笔记列表页
+- 笔记编辑页
+- 导出设置页
+
+【前端组件】
+[
+  "笔记列表组件",
+  "笔记编辑组件",
+  "导出配置组件",
+  "确认弹窗组件"
+]
+
+【约束条件】
+[
+  "纯前端架构，不依赖后端服务",
+  "使用现代浏览器兼容性要求"
+]
+
+【设计目标】
+1. 输出纯 HTML5 文档（<!DOCTYPE html> 开头，含 <head> 与 <body>）。
+2. 每个页面或模块应对应一个 <section> 或 <div class="page"> 块。
+3. 每个模块需具备语义化区域（如 header、main、footer、aside）。
+4. 每个交互元素（按钮、输入框、表格等）必须有唯一 id 和 data-role 属性。
+5. 引用外部资源：
+   <link rel="stylesheet" href="style.css" />
+   <script src="app.js"></script>
+6. 不得包含任何 JS 逻辑、解释性文字、Markdown 或注释。
+7. 若 meta 中有 database 或 backend 信息，请保留数据展示/录入留白（如表格或表单）。
+
+=== Output ===
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Note-App</h1>
+    <nav>
+      <a href="#notes-list" id="nav-notes-list" data-role="nav-link">笔记列表</a>
+      <a href="#note-editor" id="nav-note-editor" data-role="nav-link">编辑笔记</a>
+      <a href="#export-settings" id="nav-export-settings" data-role="nav-link">导出设置</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 笔记列表页 -->
+    <section id="notes-list" class="page" data-role="page" hidden>
+      <header>
+        <h2>笔记列表</h2>
+      </header>
+      <aside>
+        <button id="btn-new-note" data-role="action-button">新建笔记</button>
+      </aside>
+      <main>
+        <table id="notes-table" data-role="data-table">
+          <thead>
+            <tr>
+              <th>标题</th>
+              <th>创建时间</th>
+              <th>修改时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 动态填充 -->
+          </tbody>
+        </table>
+      </main>
+      <footer>
+        <p>共 <span id="notes-count">0</span> 条笔记</p>
+      </footer>
+    </section>
+
+    <!-- 笔记编辑页 -->
+    <section id="note-editor" class="page" data-role="page" hidden>
+      <header>
+        <h2>编辑笔记</h2>
+      </header>
+      <main>
+        <form id="note-form" data-role="data-form">
+          <input type="text" id="note-title" placeholder="笔记标题" data-role="input-title" />
+          <textarea id="note-content" placeholder="请输入笔记内容..." data-role="input-content"></textarea>
+          <input type="hidden" id="note-id" data-role="input-id" />
+        </form>
+      </main>
+      <footer>
+        <button id="btn-save-note" data-role="action-button">保存笔记</button>
+        <button id="btn-delete-note" data-role="action-button">删除笔记</button>
+      </footer>
+    </section>
+
+    <!-- 导出设置页 -->
+    <section id="export-settings" class="page" data-role="page" hidden>
+      <header>
+        <h2>导出设置</h2>
+      </header>
+      <main>
+        <div id="export-options" data-role="export-options">
+          <label>
+            <input type="radio" name="export-format" value="txt" id="export-txt" data-role="export-format" />
+            导出为 .txt
+          </label>
+          <label>
+            <input type="radio" name="export-format" value="md" id="export-md" data-role="export-format" />
+            导出为 .md
+          </label>
+          <label>
+            <input type="radio" name="export-format" value="pdf" id="export-pdf" data-role="export-format" />
+            导出为 .pdf
+          </label>
+        </div>
+        <button id="btn-export-note" data-role="action-button">开始导出</button>
+      </main>
+      <footer>
+        <p>选择导出格式并点击按钮进行导出</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- 确认弹窗组件 -->
+  <div id="confirm-modal" class="modal" data-role="modal" hidden>
+    <div class="modal-content">
+      <p id="confirm-message" data-role="modal-message"></p>
+      <div>
+        <button id="confirm-yes" data-role="modal-button">确定</button>
+        <button id="confirm-no" data-role="modal-button">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+```

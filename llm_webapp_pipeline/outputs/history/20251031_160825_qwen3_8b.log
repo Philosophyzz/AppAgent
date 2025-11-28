@@ -1,0 +1,222 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js"></script>
+</head>
+<body>
+    <header id="app-header" role="banner">
+        <h1>Note-App</h1>
+        <div id="header-actions">
+            <button id="createBtn" data-role="create">新建笔记</button>
+            <button id="searchBtn" data-role="search">搜索</button>
+            <button id="exportBtn" data-rol="export">导出</button>
+        </div>
+    </header>
+
+    <main id="app-main" role="main">
+        <section id="noteForm" data-role="form">
+            <form id="noteFormContainer">
+                <textarea id="noteContent" placeholder="输入笔记内容..." data-role="detail"></textarea>
+                <button type="submit" id="saveBtn" data-role="save">保存</button>
+                <button type="button" id="cancelBtn" data-role="cancel">取消</button>
+            </form>
+        </section>
+
+        <section id="dataArea">
+            <!-- 动态内容容器，由JS填充 -->
+        </section>
+    </main>
+
+    <footer id="app-footer" role="contentinfo">
+        <p>&copy; 2023 Note-App. 保留所有权利。</p>
+    </footer>
+</body>
+</html>
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，根据他们提供的HTML结构。首先，我要仔细分析用户的需求。用户希望这个样式不依赖具体应用场景，所以得保持通用性。颜色方面要柔和，布局简洁，还要支持hover和active状态，以及响应式布局，当宽度小于600px时堆叠。另外，必须使用CSS变量来定义主题色，比如--bg、--accent、--text。还要统一按钮、输入框和区域容器的风格，不能有解释或注释，直接输出CSS。
+
+首先，我得确定CSS变量的定义。用户提到的三个变量：背景色、强调色和文本颜色。我需要给这些变量设置默认值，比如浅灰色背景，柔和的蓝色作为强调色，深灰色文本。这样整体看起来比较柔和，符合现代设计。
+
+接下来是整体布局。HTML结构中有header、main和footer。main里面包含一个表单区域和一个数据区域。需要确保整体布局在不同屏幕尺寸下都能适应。响应式部分，当宽度小于600px时，表单和数据区域需要堆叠。可能需要用flex布局，设置flex-direction为column，并在媒体查询中调整。
+
+然后是各个元素的样式。header部分需要固定定位吗？或者只是常规的布局？根据用户提供的结构，可能不需要固定定位，但需要居中标题和按钮。header中的按钮应该水平排列，用flex布局，justify-content: space-between，让标题在左边，按钮在右边。按钮的样式要统一，使用变量定义背景色和颜色，hover时改变背景色。
+
+表单部分，textarea和按钮需要统一风格。输入框和按钮的边框应该用变量定义的颜色，可能带一点圆角。按钮的hover和active状态需要变化，比如背景色变深或者添加阴影。表单的整体容器可能需要内边距和阴影，提升层次感。
+
+数据区域作为容器，可能需要边框、内边距，以及滚动条处理，确保内容过多时可以滚动。使用flex布局，可能设置flex-wrap为wrap，让项目在小屏幕上堆叠。
+
+响应式设计方面，当屏幕宽度小于600px时，表单和数据区域应该堆叠。可能需要为main设置flex-direction: column，或者用媒体查询调整。比如，在媒体查询中，将#noteForm和#dataArea的display设置为block，或者调整flex属性。
+
+按钮的统一风格，所有按钮使用相同的变量，padding、圆角、字体大小。输入框的边框、内边距、字体颜色也要一致。区域容器可能需要边框、内边距，以及背景色。
+
+还要注意一些细节，比如表单的提交按钮和取消按钮的样式是否一致，悬停效果是否明显。确保所有元素在不同屏幕尺寸下排列合理，特别是移动设备上的布局。
+
+最后，检查是否所有要求都被满足：CSS变量、响应式设计、hover/active状态、统一的按钮、输入框和容器样式，以及柔和的配色。确保没有遗漏任何部分，并且代码简洁，没有多余的注释或解释。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #2d3748;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 1rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 1rem 1.5rem;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+#header-actions button {
+    padding: 0.6rem 1rem;
+    margin-left: 0.5rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-weight: 500;
+}
+
+#header-actions button:hover {
+    background-color: #5a5fcf;
+}
+
+main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 100%;
+}
+
+section {
+    flex: 1 1 100%;
+    background-color: white;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: all 0.2s;
+}
+
+section:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+#noteForm {
+    flex: 1 1 100%;
+    max-width: 100%;
+}
+
+#noteFormContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#noteContent {
+    flex: 1;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    resize: vertical;
+    font-size: 1rem;
+    color: var(--text);
+    background-color: #fff;
+}
+
+#noteFormContainer button {
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+#noteFormContainer button[type="submit"] {
+    background-color: var(--accent);
+    color: white;
+}
+
+#noteFormContainer button[type="submit"]:hover {
+    background-color: #5a5fcf;
+    transform: translateY(-1px);
+}
+
+#noteFormContainer button[type="button"] {
+    background-color: #e0e0e0;
+    color: #333;
+}
+
+#noteFormContainer button[type="button"]:hover {
+    background-color: #d0d0d0;
+}
+
+#dataArea {
+    flex: 1 1 100%;
+    min-height: 150px;
+    padding: 1rem;
+    background-color: #fff;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-style: italic;
+    color: #888;
+}
+
+footer {
+    margin-top: 2rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+@media (min-width: 600px) {
+    main {
+        flex-direction: row;
+    }
+}

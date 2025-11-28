@@ -1,0 +1,9 @@
+{
+  "status": "fixed",
+  "issues": [
+    "HTML 存在重复 id: ['export-format-select', 'export-path-input']",
+    "JS 引用了不存在的 HTML 元素 id: ['format', 'note_list', 'path', 'search']",
+    "JS 语法错误: C:\\Users\\sxr\\AppData\\Local\\Temp\\tmp1ars4zas.js:1\n<!DOCTYPE html>\n^\n\nSyntaxError: Unexpected token '<'\n    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n    at checkSyntax (node:internal/main/check_syntax:78:3)\n\nNode.js v22.14.0",
+    "JS 运行时报错: C:\\Users\\sxr\\AppData\\Local\\Temp\\tmpz9epuhld.js:60\n                <!DOCTYPE html>\n                ^\n\nSyntaxError: Unexpected token '<'\n    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n    at Module._compile (node:internal/modules/cjs/loader:1528:20)\n    at Object..js (node:internal/modules/cjs/loader:1706:10)\n    at Module.load (node:internal/modules/cjs/loader:1289:32)\n    at Function._load (node:internal/modules/cjs/loader:1108:12)\n    at TracingChannel.traceSync (node:diagnostics_channel:322:14)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:220:24)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:170:5)\n    at node:internal/main/run_main_module:36:49\n\nNode.js v22.14.0"
+  ]
+}

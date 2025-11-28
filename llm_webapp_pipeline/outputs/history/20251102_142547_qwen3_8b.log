@@ -1,0 +1,265 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="create-note-btn" data-role="create">新建笔记</button>
+            <button id="export-btn" data-role="export">导出笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav aria-label="页面导航">
+            <button data-page="note-list" id="nav-note-list">笔记列表</button>
+            <button data-page="note-editor" id="nav-editor">编辑笔记</button>
+            <button data-Page="export-settings" id="nav-export">导出设置</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section>
+                <h2>笔记列表</h2>
+                <div id="note-list-container">
+                    <!-- 笔记项将在此动态渲染 -->
+                </div>
+                <div id="note-list-footer">
+                    <p>最后修改时间：<span id="last-modified">--:--</span></p>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-editor">
+            <section>
+                <h2>笔记编辑</h2>
+                <div id="editor-container">
+                    <div id="note-title">
+                        <input type="text" id="title-input" placeholder="标题" data-role="edit">
+                    </div>
+                    <div id="editor-content">
+                        <textarea id="content-editor" data-role="edit"></textarea>
+                    </div>
+                    <div id="editor-actions">
+                        <button id="save-btn" data-role="save">保存</button>
+                        <button id="cancel-btn" data-role="cancel">取消</button>
+                    </div>
+                    <div id="timestamp">
+                        <p>创建时间：<span id="create-time">--:--</span></p>
+                        <p>修改时间：<span id="update-time">--:--</span></p>
+                    </div>
+
+=== Output ===
+<think>
+嗯，用户让我生成一个现代化、通用的CSS样式，基于提供的HTML结构。首先，我需要仔细分析他们的需求。目标有六个点，我得一一对应。
+
+首先，通用风格不依赖具体应用场景。这意味着不能针对特定功能设计，比如按钮或输入框的样式要通用。然后是柔和色系和简洁布局，可能需要使用低饱和度的颜色，比如浅灰、淡蓝之类的。响应式布局方面，当宽度小于600px时堆叠，所以需要媒体查询处理布局变化。
+
+接下来是CSS变量，定义--bg、--accent、--text，这样主题可以灵活调整。按钮、输入框、区域容器要统一风格，所以这些元素的边框、内边距、字体等需要一致。
+
+现在看HTML结构，有header、aside、main，里面包含多个页面，每个页面有不同的内容。需要确保整体布局的结构清晰，可能使用flex布局。header和aside可能固定位置，main作为主要内容区域。
+
+首先设置根元素的字体和变量。背景色用--bg，文本颜色用--text，强调色是--accent。然后设置body的margin和padding为0，字体和行高。
+
+对于header，可能需要固定定位，或者flex布局。nav里的按钮，统一样式，悬停和激活状态的变化。aside的导航按钮同样处理，可能用flex布局排列。
+
+main部分的page元素，每个页面可能有不同的内容，但需要保持一致的样式。比如，section的标题，可能用h2，然后内部的容器和footer部分。
+
+输入框和按钮需要统一的边框、内边距、圆角，以及hover效果。比如，输入框的边框颜色在焦点时变为强调色，按钮的hover和active状态改变背景色和文字颜色。
+
+响应式布局方面，当屏幕宽度小于600px时，aside和main可能需要堆叠，或者调整flex方向。比如，使用媒体查询，将aside的flex-direction改为column，或者调整main的布局。
+
+还要注意各个元素的间距，使用rem或em单位，方便缩放。按钮的padding统一，输入框的margin和padding也保持一致。
+
+可能遇到的问题：如何确保所有按钮和输入框都应用统一的样式，可能需要为这些元素设置通用的类，比如.button、.input等，或者使用属性选择器。但用户可能希望不添加额外类，所以需要检查现有HTML结构中的元素，比如按钮有data-role属性，或者特定的ID，但用户可能希望更通用的样式。
+
+比如，所有按钮用button元素，输入框用input和textarea，区域容器可能用div或section。所以需要为这些元素设置通用样式，同时处理hover和active状态。
+
+最后，测试媒体查询是否在600px以下正确堆叠，可能需要调整flex布局的方向或顺序，确保导航按钮在移动设备上显示正确。
+
+现在把这些思考转化为CSS代码，确保所有要求都被满足，不使用注释和Markdown，只输出CSS。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #4f46e5;
+    --text: #1e293b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+    padding: 1rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    background-color: #e5e7eb;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+nav button:hover {
+    background-color: var(--accent);
+    color: white;
+}
+
+aside {
+    width: 200px;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-right: 1rem;
+}
+
+aside nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 0;
+    margin-bottom: 0.5rem;
+    border-radius: 0.375rem;
+    background-color: #f3f4f6;
+    transition: all 0.2s ease;
+}
+
+aside nav button:hover {
+    background-color: var(--accent);
+    color: white;
+}
+
+main {
+    flex: 1;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.page {
+    display: none;
+    flex: 1;
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+}
+
+section {
+    flex: 1;
+    padding: 1rem;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+}
+
+section h2 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    color: var(--accent);
+}
+
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.375rem;
+    background-color: #f9fafb;
+    color: var(--text);
+    transition: all 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+    background-color: #f1f5f9;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    background-color: #e5e7eb;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--accent);
+    color: white;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.timestamp p {
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+
+    aside {
+        margin-right: 0;
+        margin-bottom: 1rem;
+        width: 100%;
+    }
+
+    main {
+        margin-left: 0;
+    }
+}

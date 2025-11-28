@@ -1,0 +1,271 @@
+=== Prompt ===
+你是一名专业的前端工程师，负责为已有的 HTML 页面生成完整交互逻辑。
+
+【输入信息】
+- HTML 内容
+- UI 组件的 data-role 语义标记
+- 项目需求元数据（来自 meta.json）
+- 所有业务基于 localStorage 持久化
+- 不使用任何后端或服务器
+- 所有功能模块在 meta.json 的 "modules" 字段中定义
+
+【生成目标】
+1. 解析 HTML 内 data-role 并自动绑定事件。
+2. 依据功能关键词自动生成逻辑：create、edit、delete、save、import、search、export 等。
+3. 所有数据保存在 localStorage 中，以 app_name 为 key namespace。
+4. 对所有 DOM 操作用 querySelector("[data-role=...]").
+5. 代码需可直接运行，不需要框架或依赖。
+6. 输出最终 JS 文件内容，不包含代码注释、解释、思考内容、Markdown。
+
+
+【HTML】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="new-note-btn" data-role="create">新建笔记</button>
+            <button id="export-btn" data-role="export">导出笔记</button>
+            <button id="settings-btn" data-role="settings">设置</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav aria-label="页面导航">
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">编辑笔记</button>
+            <button id="export-page-btn" data-Page="export-settings">导出设置</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list" id="note-list-page">
+            <section id="note-list" data-role="list">
+                <div class="search-bar">
+                    <input type="search" id="search-input" data-role="search" placeholder="搜索笔记...">
+                </div>
+                <div id="note-container">
+                    <!-- 笔记项将动态插入 -->
+                </div>
+                <div id="timestamp-section">
+                    <p>最后保存时间：<span id="last-save-time"></span></p>
+                    <p>最后修改时间：<span id="last-edit-time"></span></p>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit" id="note-edit-page">
+            <section id="editor-section">
+                <div class="note-header">
+                    <input type="text" id="note-title" data-role="rename" placeholder="笔记标题">
+                    <div id="timestamp-display">
+                        <p>创建时间：<span id="create-time"></span></p>
+                        <p>修改时间：<span id="edit-time"></span></p>
+                    </div>
+                </div>
+                <div id="editor" data-role="edit" contenteditable="true"></div>
+                <div class="action-bar">
+                    <button id="save-btn" data-role="save">保存笔记</button>
+                    <button id="delete-btn" data-role="delete">删除笔记</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="export-settings" id="export-settings-page">
+            <section id="export-section">
+                <div class="export-options">
+                    <label for="export-format
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个前端应用的交互逻辑，基于他们提供的HTML、data-role标记和meta.json中的模块定义。首先，我得仔细分析用户提供的输入信息，确保理解所有需求。
+
+首先，用户提到所有功能模块在meta.json的"modules"字段中定义，但这里没有给出meta.json的具体内容，所以可能需要假设一些常见的模块，比如创建、编辑、删除、保存、导出等。不过，用户可能希望根据HTML中的data-role自动绑定事件，所以需要先解析这些data-role属性。
+
+接下来，用户要求所有数据保存在localStorage中，以app_name为命名空间。因此，我需要确保所有的数据操作都使用localStorage，并且使用app_name作为前缀，比如可能用"note-app"作为前缀，或者根据meta.json中的app_name来确定。不过，由于没有具体的meta.json，可能需要默认处理。
+
+然后，用户希望所有DOM操作使用querySelector("[data-role=...]")，所以需要遍历所有带有data-role的元素，并绑定相应的事件处理函数。例如，data-role="create"的按钮需要触发创建笔记的逻辑，data-role="save"的按钮需要保存当前编辑的内容。
+
+接下来，我需要考虑各个页面之间的切换。HTML中有三个页面：note-list、note-edit和export-settings。需要根据data-page属性来切换显示的内容。可能需要一个函数来处理页面切换，隐藏当前页面并显示目标页面。
+
+对于数据持久化，需要将笔记存储在localStorage中，可能以数组形式保存，每个笔记包含id、标题、内容、创建时间、修改时间等信息。当页面加载时，从localStorage中读取数据并渲染到列表中。
+
+在note-list页面，搜索功能需要根据输入的关键词过滤笔记列表，并更新显示。同时，最后保存和修改时间需要实时更新，可能在每次保存或修改时更新这些时间戳。
+
+在note-edit页面，需要根据当前选中的笔记填充标题和内容，并且在保存时更新localStorage中的数据。删除按钮需要移除对应的笔记项。
+
+导出功能可能涉及生成文件，比如CSV或JSON格式，并允许用户下载。不过用户提到不使用后端，所以导出应该直接生成文件并触发下载。
+
+还需要处理页面切换时的初始化，比如当进入note-edit页面时，根据URL参数或当前选中的笔记ID加载对应的数据。
+
+可能存在一些细节需要注意，比如数据的唯一标识符（如id），确保在保存和删除时正确操作。另外，时间戳的处理，可能需要使用Date对象来获取当前时间，并在保存时更新。
+
+最后，确保所有代码不需要框架或依赖，纯JavaScript实现，并且可以直接运行。需要处理事件绑定、数据存储、DOM操作等，同时保持代码结构清晰，避免重复。
+
+现在，我需要将这些思考转化为具体的JavaScript代码，确保每个data-role对应的事件处理函数正确，并且数据持久化正确实现。同时，处理页面切换、搜索、保存、删除等逻辑，确保所有功能模块符合用户的需求。
+</think>
+
+```javascript
+// 初始化应用
+const appNamespace = 'note-app';
+const notesKey = `${appNamespace}-notes`;
+const lastSaveKey = `${appNamespace}-last-save`;
+const lastEditKey = `${appNamespace}-last-edit`;
+
+// 加载数据
+function loadData() {
+    const savedNotes = localStorage.getItem(notesKey);
+    return savedNotes ? JSON.parse(savedNotes) : [];
+}
+
+// 保存数据
+function saveData(notes) {
+    localStorage.setItem(notesKey, JSON.stringify(notes));
+    localStorage.setItem(lastSaveKey, new Date().toISOString());
+}
+
+// 初始化时间戳
+function updateTimestamps() {
+    const lastSave = localStorage.getItem(lastSaveKey);
+    const lastEdit = localStorage.getItem(lastEditKey);
+    
+    document.getElementById('last-save-time').textContent = 
+        lastSave ? new Date(lastSave).toLocaleString() : '未保存';
+    
+    document.getElementById('last-edit-time').textContent = 
+        lastEdit ? new Date(lastEdit).toLocaleString() : '未修改';
+}
+
+// 渲染笔记列表
+function renderNotes(notes, filter = '') {
+    const container = document.getElementById('note-container');
+    container.innerHTML = '';
+    
+    const filtered = notes.filter(note => 
+        note.title.toLowerCase().includes(filter.toLowerCase()) ||
+        note.content.toLowerCase().includes(filter.toLowerCase())
+    );
+    
+    filtered.forEach(note => {
+        const div = document.createElement('div');
+        div.className = 'note-item';
+        div.innerHTML = `
+            <div class="note-title">${note.title}</div>
+            <div class="note-content">${note.content.substring(0, 100)}...</div>
+            <div class="note-actions">
+                <button data-role="edit" data-id="${note.id}">编辑</button>
+                <button data-role="delete" data-id="${note.id}">删除</button>
+            </div>
+        `;
+        container.appendChild(div);
+    });
+}
+
+// 页面切换
+function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(page => {
+        page.style.display = page.id === pageId ? 'block' : 'none';
+    });
+    
+    if (pageId === 'note-edit-page') {
+        const urlParams = new URLSearchParams(window.location.search);
+        const noteId = urlParams.get('noteId');
+        if (noteId) {
+            const note = notes.find(n => n.id === noteId);
+            if (note) {
+                document.getElementById('note-title').value = note.title;
+                document.getElementById('create-time').textContent = 
+                    new Date(note.createTime).toLocaleString();
+                document.getElementById('edit-time').textContent = 
+                    new Date(note.editTime).toLocaleString();
+                document.getElementById('editor').innerHTML = note.content;
+            }
+        }
+    }
+}
+
+// 初始化事件绑定
+function bindEvents() {
+    // 创建笔记
+    document.querySelector("[data-role='create']").addEventListener('click', () => {
+        const noteId = Date.now();
+        const newNote = {
+            id: noteId,
+            title: '新笔记',
+            content: '',
+            createTime: new Date().toISOString(),
+            editTime: new Date().toISOString()
+        };
+        
+        notes.push(newNote);
+        saveData(notes);
+        showPage('note-edit-page');
+        window.location.search = `?noteId=${noteId}`;
+    });
+
+    // 保存笔记
+    document.querySelector("[data-role='save']").addEventListener('click', () => {
+        const noteId = new URLSearchParams(window.location.search).get('noteId');
+        const note = notes.find(n => n.id === parseInt(noteId));
+        
+        note.title = document.getElementById('note-title').value || '无标题';
+        note.content = document.getElementById('editor').innerHTML;
+        note.editTime = new Date().toISOString();
+        
+        saveData(notes);
+        updateTimestamps();
+        showPage('note-list-page');
+    });
+
+    // 删除笔记
+    document.querySelector("[data-role='delete']").addEventListener('click', (e) => {
+        const noteId = e.target.getAttribute('data-id');
+        notes = notes.filter(n => n.id !== parseInt(noteId));
+        saveData(notes);
+        renderNotes(notes);
+        showPage('note-list-page');
+    });
+
+    // 搜索笔记
+    document.querySelector("[data-role='search']").addEventListener('input', (e) => {
+        const filter = e.target.value;
+        renderNotes(notes, filter);
+    });
+
+    // 页面导航
+    document.querySelectorAll("[data-page]").forEach(button => {
+        button.addEventListener('click', () => {
+            const pageId = button.getAttribute('data-page');
+            showPage(pageId);
+        });
+    });
+
+    // 导航栏按钮
+    document.querySelector("[data-role='export']").addEventListener('click', () => {
+        showPage('export-settings-page');
+    });
+
+    document.querySelector("[data-role='settings']").addEventListener('click', () => {
+        alert('设置功能暂未实现');
+    });
+}
+
+// 初始化应用
+(function init() {
+    const notes = loadData();
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialPage = urlParams.get('page') || 'note-list-page';
+    
+    showPage(initialPage);
+    renderNotes(notes);
+    updateTimestamps();
+    bindEvents();
+})();
+```

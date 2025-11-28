@@ -1,0 +1,186 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="new-note-btn" data-role="create">新建笔记</button>
+            <button id="export-btn" data-role="export">导出笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav aria-label="页面导航">
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">编辑笔记</button>
+            <button id="export-page-btn" data
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，基于他们提供的HTML结构。首先，我要仔细阅读用户的要求，确保不遗漏任何细节。
+
+用户的目标有几个关键点：通用风格、柔和色系、简洁布局、支持hover/active状态和响应式布局，使用CSS变量，统一按钮、输入框和区域容器的风格，而且不输出解释或Markdown，直接给CSS。
+
+首先，我需要确定CSS变量。用户提到使用--bg、--accent、--text，所以我应该在根元素定义这些变量，方便后续使用。柔和的色系，可能选浅灰作为背景，淡蓝或浅紫作为accent，深灰或黑色作为文字颜色。比如，--bg设为#f5f7fa，--accent为#6c6ce0，--text为#333333。
+
+接下来是布局。整体结构分为header、aside和main。需要确保在宽度小于600px时，aside堆叠在header旁边，或者变成垂直排列。可能需要使用flex布局，设置flex-direction为row，在媒体查询中调整为column。
+
+然后是各个元素的样式。header部分，h1和nav的样式，需要居中或左对齐？可能h1居左，nav在右侧？或者整体居中？用户没有具体说明，但通用风格可能让header居中，或者左对齐。这里可能需要让header内部元素flex布局，h1在左，nav在右。
+
+按钮的样式需要统一，使用变量，圆角，padding，hover和active效果。输入框和区域容器也要有统一的边框、内边距、字体等。比如输入框的border是变量--bg，或者更淡的色？可能用--bg作为背景，边框为较浅的色，或者用--accent作为边框颜色？
+
+响应式方面，当宽度小于600px时，aside应该堆叠在header下方，或者调整布局。可能需要媒体查询，将aside的flex-direction改为column，或者调整margin和padding。
+
+还要考虑按钮的样式，确保hover和active状态有变化，比如背景色变化，阴影或边框变化。输入框的focus状态也需要突出，比如边框颜色变accent，或者内阴影。
+
+区域容器可能是指内容区域，比如main部分，需要有padding，背景色，可能使用--bg变量。
+
+现在开始编写CSS，先定义变量，然后设置根元素的字体和行高。接着是body的样式，背景色使用--bg，字体颜色--text，padding和margin。然后是header的样式，flex布局，justify-content和align-items设置为space-between或flex-start，根据需要调整。
+
+按钮的样式，使用变量，padding，圆角，hover和active的背景色变化。输入框和textarea的样式，统一的边框、内边距，focus时的边框颜色变化。aside的导航按钮可能需要不同的样式，或者和主按钮统一。
+
+响应式部分，媒体查询在宽度小于600px时，调整aside的位置，可能设置margin-top，或者改变flex-direction为column，让aside在header下方。
+
+最后检查是否所有元素都应用了统一的风格，确保没有遗漏，比如按钮、输入框、区域容器的样式是否一致，hover和active状态是否处理，响应式布局是否正确。
+
+可能需要注意的一些细节：按钮的padding是否足够，字体大小是否合适，颜色对比是否足够，以及媒体查询的断点是否正确设置为600px。同时，确保所有元素使用CSS变量，方便主题切换。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce0;
+    --text: #333333;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: var(--text);
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.95rem;
+}
+
+nav button:hover {
+    background-color: #5a5ce0;
+}
+
+nav button:active {
+    transform: scale(0.98);
+}
+
+aside {
+    background-color: #ffffff;
+    padding: 1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+aside button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-size: 0.95rem;
+}
+
+aside button:hover {
+    background-color: #5a5ce0;
+}
+
+aside button:active {
+    transform: scale(0.98);
+}
+
+main {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--bg);
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(108,108,224,0.2);
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    aside {
+        margin: 0;
+        margin-top: 1rem;
+        width: 100%;
+    }
+
+    aside button {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}

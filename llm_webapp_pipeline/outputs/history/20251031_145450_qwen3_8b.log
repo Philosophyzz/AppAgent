@@ -1,0 +1,348 @@
+=== Prompt ===
+你是一名视觉设计师。
+
+【任务】
+为以下 HTML 生成风格统一的 CSS：
+
+HTML 内容：
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+    </header>
+    <div class="container">
+        <aside class="sidebar">
+            <nav>
+                <button id="newNoteBtn">新建笔记</button>
+                <button id="saveBtn">保存笔记</button>
+                <button id="exportBtn">导出笔记</button>
+                <button id="deleteBtn">删除笔记</button>
+                <button id="loadBtn">加载笔记</button>
+            </nav>
+            <div class="file-path" id="filePathDisplay">文件路径: 未选择</div>
+        </aside>
+        <main class="main-content">
+            <div class="toolbar">
+                <div class="time-stamp" id="timeStamp">最后修改时间: 未保存</div>
+                <div class="file-select">
+                    <label for="fileInput">选择文件路径:</label>
+                    <input type="file" id="fileInput" accept=".json,.md,.txt" style="display:none;">
+                </div>
+            </div>
+            <div class="editor-area">
+                <textarea id="noteContent" placeholder="在此输入笔记内容..."></textarea>
+                <div class="note-title" id="noteTitle">笔记标题</div>
+                <div class="note-list" id="noteList">
+                    <div class="note-item">笔记内容示例</div>
+                </div>
+            </div>
+            <div id="printArea" class="export-area" style="display:none;">
+                <h2>导出内容</h2>
+                <textarea id="exportContent" readonly></textarea>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
+
+【要求】
+1️⃣ 定义 :root 主题变量 (--bg、--panel、--accent、--text)；
+2️⃣ 整体暗色风格、柔和阴影、圆角；
+3️⃣ 使用 Flex/Grid 布局；
+4️⃣ 按钮样式 .btn .primary .danger 等；
+5️⃣ 响应式布局 @media (max-width: 600px)；
+6️⃣ 打印模式 @media print 仅保留 #printArea；
+7️⃣ 输出纯 CSS 代码。
+
+=== Output ===
+<think>
+好的，我现在需要为用户提供的HTML生成风格统一的CSS。首先，我得仔细阅读用户的任务和要求，确保不遗漏任何细节。
+
+用户要求定义:root主题变量，包括--bg、--panel、--accent、--text。整体暗色风格，柔和阴影，圆角。使用Flex或Grid布局，按钮样式要有.btn .primary .danger等，响应式布局在600px以下，打印模式只保留#prinArea，输出纯CSS。
+
+首先，我需要设置:root中的变量。暗色主题的话，背景色应该是深色，比如#1e1e1e，面板颜色可能稍浅一点，比如#2d2d2d。accent颜色可以选一个柔和的，比如#88b04b，text颜色用浅灰色#ccc。这样整体暗色风格就出来了。
+
+接下来是整体布局。用户用了Flex和Grid，所以需要考虑如何布局。HTML结构中有header、container包含sidebar和main-content。container应该用Flex布局，sidebar和main-content分别占据左右部分。sidebar可能固定宽度，main-content占据剩余空间。在响应式布局下，当屏幕小于600px时，可能需要将sidebar和main-content堆叠起来，或者调整布局。
+
+按钮样式部分，用户提到了.btn .primary .danger等。可能需要定义基础按钮样式，然后.primary用accent颜色，.danger用红色。同时，按钮要有圆角，柔和阴影，悬停效果。
+
+然后是响应式设计，@media (max-width: 600px)，可能需要将sidebar和main-content的布局改为垂直排列，或者调整flex的方向。例如，将container的flex-direction改为column，sidebar和main-content都放在同一列，可能sidebar在顶部或底部，或者隐藏sidebar，让main-content占据全部宽度。
+
+打印模式下，只保留#prinArea，所以需要设置@media print时，隐藏其他元素，只显示#prinArea。同时，可能需要调整字体大小，确保打印时清晰。
+
+接下来是各个元素的样式。header需要居中，h1的样式。container使用Flex布局，sidebar和main-content的flex属性。sidebar中的nav和file-path的布局，可能用flex-column。main-content中的toolbar、editor-area、export-area的布局，可能用flex或者grid。
+
+editor-area中的textarea和note-title、note-list的布局，可能需要垂直排列，或者使用flex。note-list可能用flex wrap，或者grid布局，根据内容调整。
+
+按钮的样式，需要定义.btn的基础样式，包括padding、border-radius、box-shadow，以及hover效果。.primary按钮用accent颜色，.danger用红色。同时，按钮可能需要不同的背景色，比如primary是蓝色，danger是红色。
+
+响应式设计部分，当屏幕宽度小于600px时，可能需要调整sidebar的位置，或者隐藏，让main-content占据全宽。例如，将sidebar的flex属性设置为none，或者调整宽度为100%。
+
+打印样式部分，需要隐藏所有元素，除了#prinArea，可能设置display: none;，然后#prinArea显示，同时调整字体大小，确保打印时合适。
+
+现在需要检查各个部分是否覆盖了所有要求，比如变量定义、布局、按钮样式、响应式和打印模式。同时，确保代码是纯CSS，没有其他内容。
+
+可能需要注意一些细节，比如textarea的样式，是否需要调整边框，或者滚动条。note-list中的note-item可能需要边距，或者悬停效果。文件路径显示的div可能需要不同的颜色或样式。
+
+另外，flex布局的使用，比如container作为flex容器，sidebar和main-content作为flex子项，设置flex:1 0 auto，这样sidebar固定宽度，main-content占据剩余空间。在响应式情况下，可能需要调整flex-direction为column，或者设置sidebar的宽度为100%。
+
+最后，测试各个样式是否符合预期，确保暗色主题，圆角，柔和阴影，按钮样式正确，响应式和打印模式处理得当。
+</think>
+
+```css
+:root {
+    --bg: #1e1e1e;
+    --panel: #2d2d2d;
+    --accent: #88b04b;
+    --text: #ccc;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--panel);
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+header h1 {
+    margin: 0;
+    color: #f0f0f0;
+    font-size: 1.5rem;
+}
+
+.container {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: var(--panel);
+    padding: 1rem;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.3);
+    flex-shrink: 0;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.sidebar nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--accent);
+    color: #111;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.sidebar nav button:hover {
+    background-color: #a8d86e;
+}
+
+.file-path {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.time-stamp {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+.file-select {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.file-select label {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.editor-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    overflow: hidden;
+}
+
+.editor-area textarea {
+    flex: 1;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--panel);
+    color: #eee;
+    font-size: 1rem;
+    resize: none;
+    box-shadow: inset 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.note-title {
+    font-size: 1.2rem;
+    color: #f0f0f0;
+    margin-bottom: 0.5rem;
+}
+
+.note-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.note-item {
+    background-color: var(--panel);
+    padding: 1rem;
+    border-radius: 8px;
+    min-width: 200px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    font-size: 0.95rem;
+    color: #ccc;
+}
+
+.export-area {
+    display: none;
+    flex: 1;
+    padding: 1rem;
+    background-color: var(--panel);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.export-area h2 {
+    margin-top: 0;
+    color: #f0f0f0;
+}
+
+.export-area textarea {
+    width: 100%;
+    height: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--panel);
+    color: #eee;
+    font-size: 1rem;
+    resize: none;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.btn.primary {
+    background-color: var(--accent);
+    color: #111;
+}
+
+.btn.primary:hover {
+    background-color: #a8d86e;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.btn.danger {
+    background-color: #e63946;
+    color: #fff;
+}
+
+.btn.danger:hover {
+    background-color: #cc0000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* 响应式设计 */
+@media (max-width: 600px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        order: -1;
+        margin-bottom: 1rem;
+    }
+
+    .main-content {
+        padding: 0.5rem;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    #printArea,
+    #printArea * {
+        visibility: visible;
+        display: block;
+    }
+
+    #printArea {
+        margin: 2rem auto;
+        width: 90%;
+        box-shadow: none;
+    }
+
+    #printArea textarea {
+        white-space: pre-wrap;
+        word-wrap: break-word;
+    }
+}
+```

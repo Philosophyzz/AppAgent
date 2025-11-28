@@ -1,0 +1,164 @@
+=== Prompt ===
+你是一名经验丰富的前端架构工程师，请根据以下系统 meta 信息，
+生成完整的语义化 HTML5 骨架文件，用于多页面或单页应用的结构留白设计。
+
+【系统名称】
+Note-App
+
+【系统描述】
+Note-App 是一款面向单用户本地使用的轻量级笔记管理应用，支持创建、编辑、保存和删除笔记。系统具备自动时间戳记录、笔记标题重命名、多种格式导出（.txt, .md, .pdf）等功能。系统采用纯前端架构，本地存储数据，不依赖云同步，确保用户隐私与数据掌控。
+
+【模块信息】
+- 笔记创建模块: 用于创建新的笔记，包括标题和内容输入。系统自动记录创建时间。
+- 笔记编辑模块: 用于编辑已有笔记，包括标题修改和内容更新。系统自动更新修改时间。
+- 笔记删除模块: 用于删除指定笔记，操作前需用户确认。
+- 笔记导出模块: 将笔记内容导出为 .txt、.md 或 .pdf 格式文件。
+- 笔记加载模块: 加载本地已保存的笔记内容并展示。
+
+【页面】
+- 主页
+- 笔记编辑页
+- 导出设置页
+
+【前端组件】
+[
+  "笔记列表组件",
+  "编辑器组件",
+  "标题输入组件",
+  "导出按钮组件",
+  "确认弹窗组件"
+]
+
+【约束条件】
+[
+  "纯前端应用，不依赖后端服务",
+  "支持离线使用",
+  "界面简洁直观"
+]
+
+【设计目标】
+1. 输出纯 HTML5 文档（<!DOCTYPE html> 开头，含 <head> 与 <body>）。
+2. 每个页面或模块应对应一个 <section> 或 <div class="page"> 块。
+3. 每个模块需具备语义化区域（如 header、main、footer、aside）。
+4. 每个交互元素（按钮、输入框、表格等）必须有唯一 id 和 data-role 属性。
+5. 引用外部资源：
+   <link rel="stylesheet" href="style.css" />
+   <script src="app.js"></script>
+6. 不得包含任何 JS 逻辑、解释性文字、Markdown 或注释。
+7. 若 meta 中有 database 或 backend 信息，请保留数据展示/录入留白（如表格或表单）。
+
+=== Output ===
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js"></script>
+</head>
+<body>
+  <header role="banner">
+    <h1>Note-App</h1>
+  </header>
+
+  <main role="main">
+    <!-- 主页 -->
+    <section id="home-page" class="page" data-role="home">
+      <aside role="complementary">
+        <nav>
+          <ul>
+            <li><a href="#home-page" data-role="nav-link">主页</a></li>
+            <li><a href="#edit-page" data-role="nav-link">编辑笔记</a></li>
+            <li><a href="#export-page" data-role="nav-link">导出设置</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <header role="heading">
+          <h2>笔记列表</h2>
+        </header>
+
+        <div id="note-list" data-role="note-list">
+          <!-- 笔记列表组件将在此处渲染 -->
+        </div>
+
+        <footer role="contentinfo">
+          <button id="create-note-btn" data-role="create-note-btn">新建笔记</button>
+        </footer>
+      </main>
+    </section>
+
+    <!-- 笔记编辑页 -->
+    <section id="edit-page" class="page" data-role="edit">
+      <aside role="complementary">
+        <nav>
+          <ul>
+            <li><a href="#home-page" data-role="nav-link">主页</a></li>
+            <li><a href="#edit-page" data-role="nav-link">编辑笔记</a></li>
+            <li><a href="#export-page" data-role="nav-link">导出设置</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <header role="heading">
+          <h2>编辑笔记</h2>
+        </header>
+
+        <div id="editor-container" data-role="editor-container">
+          <!-- 编辑器组件将在此处渲染 -->
+        </div>
+
+        <footer role="contentinfo">
+          <button id="save-note-btn" data-role="save-note-btn">保存笔记</button>
+          <button id="delete-note-btn" data-role="delete-note-btn">删除笔记</button>
+        </footer>
+      </main>
+    </section>
+
+    <!-- 导出设置页 -->
+    <section id="export-page" class="page" data-role="export">
+      <aside role="complementary">
+        <nav>
+          <ul>
+            <li><a href="#home-page" data-role="nav-link">主页</a></li>
+            <li><a href="#edit-page" data-role="nav-link">编辑笔记</a></li>
+            <li><a href="#export-page" data-role="nav-link">导出设置</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <header role="heading">
+          <h2>导出笔记</h2>
+        </header>
+
+        <div id="export-settings" data-role="export-settings">
+          <!-- 导出按钮组件将在此处渲染 -->
+        </div>
+
+        <footer role="contentinfo">
+          <button id="export-txt-btn" data-role="export-txt-btn">导出为 .txt</button>
+          <button id="export-md-btn" data-role="export-md-btn">导出为 .md</button>
+          <button id="export-pdf-btn" data-role="export-pdf-btn">导出为 .pdf</button>
+        </footer>
+      </main>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p>&copy; 2025 Note-App - 本地笔记管理应用</p>
+  </footer>
+
+  <!-- 确认弹窗组件 -->
+  <div id="confirm-modal" data-role="confirm-modal" style="display:none;">
+    <p id="confirm-message">确定执行此操作吗？</p>
+    <button id="confirm-yes" data-role="confirm-yes">是</button>
+    <button id="confirm-no" data-role="confirm-no">否</button>
+  </div>
+</body>
+</html>
+```

@@ -1,0 +1,265 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="new-note-btn" data-role="create">新建笔记</button>
+            <button id="export-btn" data-role="export">导出笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav id="sidebar-nav">
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">编辑笔记</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section">
+                <h2>我的笔记</h2>
+                <div id="note-list" data-role="list">
+                    <!-- 笔记项将在此动态渲染 -->
+                </div>
+                <div id="time-stamp" data-role="timestamp">
+                    <p>最后修改时间: <span id="last-modified">--:--</span></p>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit">
+            <section id="note-edit-section">
+                <h2>编辑笔记</h2>
+                <div id="note-editor" data-role="editor">
+                    <textarea id="content-input" data-role="input" placeholder="在此输入笔记内容..."></textarea>
+                </div>
+                <div id="action-bar">
+                    <button id="save-btn" data-role="save">保存笔记</button>
+                    <button id="rename-btn" data,role="rename">重命名</button>
+                    <button id="delete-btn" data-role="delete">删除笔记</button>
+                    <button id="export-edit-btn" data-role="export">导出为PDF</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+=== Output ===
+<think>
+好的，我现在需要帮用户解决一个关于生成现代化CSS样式的问题。用户是一名Web视觉设计专家，希望根据提供的HTML结构生成通用的CSS样式。首先，我得仔细分析用户的需求，确保每个目标都满足。
+
+首先，用户要求通用风格，不依赖具体应用场景。这意味着我不能针对特定功能或内容设计样式，而是要保持整体的简洁和适用性。接下来是柔和色系和简洁布局。我应该选择低饱和度的颜色，比如浅灰、淡蓝或柔和的粉色，确保视觉上的舒适感。
+
+然后是支持hover/active状态和响应式布局。响应式部分需要注意当宽度小于600px时，元素要堆叠。这可能需要使用媒体查询，调整flex布局或改变元素的排列方式。hover和active状态需要为按钮、输入框等添加效果，比如颜色变化或阴影。
+
+使用CSS变量来定义主题，用户提到了--bg、--accent、--text。我需要确保这些变量在全局中定义，并在各个元素中使用，方便主题切换。同时，按钮、输入框、区域容器要统一风格，比如圆角、内边距、字体等。
+
+现在，我需要检查HTML结构，看看各个部分如何布局。header、aside、main是主要的结构，可能需要flex布局来排列。按钮、导航栏、输入框等元素需要统一的样式。比如，按钮可能有相同的padding、圆角、字体颜色等。
+
+响应式设计方面，当屏幕宽度小于600px时，aside可能需要堆叠在header旁边，或者变成侧边栏折叠。可能需要使用媒体查询，调整flex方向或隐藏某些元素。
+
+接下来，我需要考虑各个元素的样式。比如，header的背景色使用--bg，文字颜色使用--text。按钮的背景色是--accent，hover时可能变深。输入框和textarea需要有统一的边框、内边距和字体。
+
+还要注意区域容器，比如main中的page，可能需要有阴影或边距。时间戳和编辑器区域的样式也要保持一致。
+
+可能遇到的问题包括如何确保所有元素在不同屏幕尺寸下的适应性，以及如何通过CSS变量灵活调整主题。需要确保所有样式都通过变量引用，避免硬编码颜色值。
+
+最后，要确保不输出解释、注释或Markdown，只输出CSS代码。因此，我需要整理所有样式，按照结构分块，使用变量，并处理响应式和状态效果。
+
+现在，我需要将这些思考转化为具体的CSS代码，确保满足所有用户的要求。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #1a202c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+nav button:hover {
+    background-color: #5a5fcf;
+    transform: translateY(-1px);
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.page {
+    display: none;
+    flex: 1;
+    padding: 1rem;
+    background-color: #ffffff;
+    box-shadow: 0 -2px 4px rgba(0,0,0,0.05);
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+}
+
+section {
+    flex: 1;
+    padding: 1rem;
+}
+
+section h2 {
+    margin-bottom: 1rem;
+    color: var(--text);
+}
+
+[data-role="list"] {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+[data-role="list"] > div {
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+[data-role="timestamp"] {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+[data-role="editor"] {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+[data-role="input"] {
+    flex: 1;
+    padding: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    resize: none;
+    transition: all 0.2s ease;
+}
+
+[data-role="input"]:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(108, 108, 229, 0.2);
+}
+
+#action-bar {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+#action-bar button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#action-bar button:hover {
+    background-color: #5a5fcf;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+    
+    aside {
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        height: calc(100vh - 60px);
+        overflow-y: auto;
+        background-color: #ffffff;
+        box-shadow: -2px 0 4px rgba(0,0,0,0.1);
+    }
+    
+    main {
+        margin-top: 60px;
+    }
+    
+    nav {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    nav button {
+        width: 100%;
+        text-align: left;
+        padding: 0.75rem;
+    }
+}

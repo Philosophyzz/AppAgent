@@ -1,0 +1,128 @@
+=== Prompt ===
+请根据以下抽取结果和配置，判断该 Web 应用的整体架构类型，
+并规划需要启动的 Agent 模块。
+
+【抽取结果】
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "desc": "创建、修改、删除笔记，支持自动记录保存时间、修改时间，可重命名标题",
+      "inputs": [
+        "笔记内容",
+        "标题",
+        "保存路径"
+      ],
+      "outputs": [
+        "保存的笔记文件",
+        "错误提示信息",
+        "导出文件"
+      ]
+    },
+    {
+      "name": "导出模块",
+      "desc": "支持将笔记导出为 .txt、.md、.pdf 等常见文件格式",
+      "inputs": [
+        "笔记内容",
+        "导出格式",
+        "目标路径"
+      ],
+      "outputs": [
+        "导出文件",
+        "错误提示信息"
+      ]
+    },
+    {
+      "name": "时间戳记录",
+      "desc": "自动记录笔记的保存时间与修改时间",
+      "inputs": [
+        "笔记内容"
+      ],
+      "outputs": [
+        "时间戳信息"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "Electron / Qt / PyQt / Tkinter",
+    "pages": [
+      "笔记列表页",
+      "笔记编辑页",
+      "导出设置页"
+    ],
+    "components": [
+      "笔记列表",
+      "编辑器",
+      "时间戳显示",
+      "导出格式选择器",
+      "路径选择器"
+    ]
+  },
+  "backend": {
+    "framework": "业务逻辑层",
+    "apis": [
+      "创建笔记API",
+      "修改笔记API",
+      "删除笔记API",
+      "导出笔记API",
+      "加载笔记API"
+    ],
+    "has_auth": false
+  },
+  "database": {
+    "required": false,
+    "type": "本地文件系统（JSON 或 SQLite）",
+    "tables": []
+  },
+  "constraints": {
+    "frontend": [
+      "采用 Electron / Qt / PyQt / Tkinter 前端框架"
+    ],
+    "backend": [
+      "业务逻辑层处理笔记管理、时间戳记录、导出模块"
+    ],
+    "database": [
+      "使用本地文件系统存储，可选 JSON 或 SQLite"
+    ]
+  },
+  "dependencies": [
+    "需求文档",
+    "config.json"
+  ]
+}
+
+【配置(config.json)】
+{}
+
+现有Agent:FrontendAgent、ValidatorAgent(无BackendAgent、DatabaseAgent)
+
+请严格输出 JSON 格式：
+{
+  "app_name": "<应用名称>",
+  "architecture_type": "frontend_only | frontend_backend | fullstack",
+  "reasons": "<判断理由>",
+  "agents_to_run": ["FrontendAgent", "BackendAgent", "DatabaseAgent", "ValidatorAgent"],
+  "tech_stack": {
+    "frontend": "React/Vue/HTML",
+    "backend": "Flask/FastAPI/Node/None",
+    "database": "SQLite/MySQL/None"
+  },
+  "notes": "如果发现需求与配置矛盾，请说明。"
+}
+
+=== Output ===
+{
+
+
+  "app_name": "Note-App",
+  "architecture_type": "frontend_only",
+  "reasons": "应用的前端部分使用 Electron / Qt / PyQt / Tkinter 等框架，后端描述为业务逻辑层，但没有明确的后端框架或数据库依赖。根据配置，没有 BackendAgent 和 DatabaseAgent，因此判断为前端为主的架构。",
+  "agents_to_run": ["FrontendAgent", "ValidatorAgent"],
+  "tech_stack": {
+    "frontend": "Electron / Qt / PyQt / Tk",
+    "backend": "None",
+    "database": "None"
+  },
+  "notes": "根据抽取结果，应用没有明确使用传统后端框架（如 Flask/FastAPI），而是将业务逻辑层作为后端处理，但配置中未指定 BackendAgent 和 DatabaseAgent。因此，判断为前端为主的架构。"
+}

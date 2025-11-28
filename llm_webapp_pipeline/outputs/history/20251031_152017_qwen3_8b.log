@@ -1,0 +1,178 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1 id="appTitle">Note-App</h1>
+        <div id="actionBar">
+            <button id="btnCreate" data-role="create">新建笔记</button>
+            <button id="btnSearch" data-role="search">搜索</button>
+            <button id="btnExport" data,role="export">导出</button>
+        </div>
+    </header>
+    <main>
+        <section id="dataArea">
+            <!-- 动态内容容器：笔记列表/详情/表单将在此渲染 -->
+        </section>
+    </main>
+    <footer>
+        <p>© 2023 Note-App 版权所有</p>
+    </footer>
+</body>
+</html>
+
+=== Output ===
+<think>
+嗯，用户让我生成一个现代化、通用的CSS样式，基于提供的HTML结构。首先，我需要理解他们的需求。目标有六个点，我得一个一个来看。
+
+首先，通用风格，不依赖具体应用场景。这意味着不能针对特定功能做样式，比如按钮或输入框要保持统一。然后是柔和色系和简洁布局。柔和色系可能用浅色背景，淡雅的 accent 颜色，比如浅蓝或淡粉。简洁布局的话，可能需要使用flex或者grid布局，保持结构清晰。
+
+接下来是响应式布局，宽度小于600px时堆叠。所以需要媒体查询，当屏幕宽度小于600px时，调整元素的排列方式，比如将actionBar的按钮堆叠成垂直排列。
+
+使用CSS变量定义主题，变量名是--bg、--accent、--text。这需要在根元素（比如html或body）上定义这些变量，然后在各个样式中使用这些变量，方便主题切换。
+
+按钮、输入框、区域容器要统一风格。比如按钮的padding、圆角、字体颜色，输入框的边框、内边距，区域容器的背景色和内边距。
+
+现在开始考虑结构。HTML结构有header、main、footer。header里有h1和actionBar，main里有dataArea，footer是版权信息。
+
+首先设置根元素的字体和颜色变量。比如--bg设为#f5f5f5，--accent是#6c63ff，--text是#333。然后body的背景色用--bg，字体颜色用--text。
+
+header部分，h1需要居中，可能用flex布局。actionBar里的按钮需要水平排列，但响应式时要堆叠。所以用flex-wrap: wrap，或者在媒体查询里改变flex-direction。
+
+按钮的样式要统一，使用变量，hover和active状态改变背景色和颜色。比如按钮的背景是--bg，hover时变成--accent，active时更深的色调。
+
+输入框可能在dataArea里，所以需要给input元素设置统一的样式，比如边框颜色为--accent，内边距，圆角。
+
+区域容器可能是指dataArea，设置内边距，背景色，可能用box-shadow增加层次感。
+
+响应式部分，当屏幕宽度小于600px时，actionBar的按钮堆叠，可能用flex-direction: column，或者调整按钮的margin。
+
+还要注意字体大小和行高，保持可读性。可能使用rem或者em单位，方便调整。
+
+检查是否有遗漏的部分，比如footer的样式，可能需要居中文字，设置背景色或者边框。
+
+最后，确保所有样式都使用CSS变量，没有硬编码的颜色值。测试不同状态下的样式是否符合预期，比如hover和active效果是否明显，响应式布局是否正确。
+
+现在把这些思路转化为具体的CSS代码，确保结构清晰，符合所有要求。
+</think>
+
+:root {
+    --bg: #f5f5f5;
+    --accent: #6c63ff;
+    --text: #333;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+header h1 {
+    flex: 1;
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--accent);
+}
+
+#actionBar {
+    display: flex;
+    gap: 1rem;
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+button:hover {
+    background: var(--accent);
+    color: #fff;
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+main {
+    flex: 1;
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+#dataArea {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    margin-top: 1rem;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    margin-top: 1rem;
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+}
+
+footer {
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #888;
+    background: #fff;
+}
+
+@media (max-width: 600px) {
+    #actionBar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

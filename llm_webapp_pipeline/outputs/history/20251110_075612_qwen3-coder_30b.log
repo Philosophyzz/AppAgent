@@ -1,0 +1,424 @@
+=== Prompt ===
+你是资深测试工程师。
+请根据以下系统元信息与源代码，生成一份完整的测试计划：
+- 测试范围、测试项
+- 单元测试点（函数级）
+- 功能测试点（用户交互级）
+- 边界与异常测试点
+
+【系统结构】
+{
+  "app_name": "Note-App",
+  "description": "Note-App 是一个单用户本地笔记管理应用，专注于提供轻量、易用、离线可访问的笔记记录与管理功能。该应用不依赖云同步，确保用户隐私和数据掌控权。用户可以创建、编辑、保存、删除笔记，并能将笔记导出为 .txt、.md、.pdf 等常见格式。系统自动记录笔记的创建和修改时间戳，支持重命名标题。",
+  "modules": [
+    {
+      "name": "笔记管理模块",
+      "desc": "负责笔记的创建、编辑、删除、保存和加载功能。支持自动记录时间戳和标题重命名。",
+      "inputs": [
+        "新建笔记内容",
+        "编辑笔记内容",
+        "删除笔记确认",
+        "重命名笔记标题"
+      ],
+      "outputs": [
+        "成功保存笔记",
+        "提示删除确认",
+        "更新后的笔记列表",
+        "自动更新时间戳"
+      ],
+      "extended_logic": "当用户新建或修改笔记时，系统自动更新修改时间；当用户删除笔记时，需弹窗确认操作；支持笔记标题的即时重命名和持久化存储。"
+    },
+    {
+      "name": "导出模块",
+      "desc": "将笔记内容导出为 .txt、.md、.pdf 等格式文件，支持用户自定义导出路径。",
+      "inputs": [
+        "选择导出格式",
+        "指定导出路径",
+        "确认导出操作"
+      ],
+      "outputs": [
+        "成功导出文件",
+        "提示路径权限不足",
+        "提示导出失败"
+      ],
+      "extended_logic": "若用户选择的导出路径无写入权限，系统应提示错误并允许用户重新选择路径；导出内容需保持原始格式与结构。"
+    },
+    {
+      "name": "加载模块",
+      "desc": "从本地存储加载已有的笔记内容，支持在应用启动时自动加载所有笔记。",
+      "inputs": [
+        "应用启动",
+        "手动刷新笔记列表"
+      ],
+      "outputs": [
+        "显示笔记列表",
+        "加载失败提示"
+      ],
+      "extended_logic": "加载失败时应提示用户文件损坏或无法读取，系统可尝试恢复或提示用户检查文件。"
+    },
+    {
+      "name": "异常处理模块",
+      "desc": "处理系统运行过程中可能出现的异常情况，如文件读取失败、权限不足、空内容等。",
+      "inputs": [
+        "文件读取失败",
+        "路径无写入权限",
+        "空标题或空内容笔记"
+      ],
+      "outputs": [
+        "错误提示信息",
+        "用户重新操作选项"
+      ],
+      "extended_logic": "系统应提供用户友好的错误提示，并在必要时允许用户重新操作，如重新选择导出路径。"
+    }
+  ],
+  "frontend": {
+    "framework": "React",
+    "pages": [
+      "主界面（笔记列表）",
+      "编辑界面（笔记内容编辑）",
+      "导出界面（导出路径选择）"
+    ],
+    "components": [
+      "笔记列表组件",
+      "笔记编辑组件",
+      "导出路径选择组件",
+      "确认弹窗组件",
+      "时间戳显示组件"
+    ],
+    "interactions": [
+      "点击笔记进入编辑",
+      "编辑后自动保存",
+      "点击导出按钮触发导出流程",
+      "删除前弹出确认框",
+      "加载笔记时显示加载状态"
+    ]
+  },
+  "backend": {
+    "required": false,
+    "framework": "无",
+    "apis": [],
+    "has_auth": false
+  },
+  "database": {
+    "required": true,
+    "type": "LocalStorage / IndexedDB",
+    "tables": [
+      {
+        "name": "notes",
+        "fields": [
+          "id",
+          "title",
+          "content",
+          "created_at",
+          "updated_at",
+          "export_format"
+        ],
+        "relations": "无"
+      }
+    ]
+  },
+  "constraints": {
+    "frontend": [
+      "纯前端架构，不依赖后端服务",
+      "兼容主流浏览器",
+      "本地存储机制，不依赖云同步"
+    ],
+    "backend": [
+      "无后端服务，纯前端实现",
+      "不涉及远程API调用"
+    ],
+    "database": [
+      "使用本地存储（LocalStorage 或 IndexedDB）",
+      "数据一致性由前端逻辑保障"
+    ]
+  },
+  "dependencies": [
+    "需求文档",
+    "模型推理结果"
+  ],
+  "inferred_notes": "由于文档未明确后端与数据库结构，根据‘本地存储’+‘纯前端界面’架构推断，系统采用浏览器本地存储（LocalStorage 或 IndexedDB）作为数据存储机制。前端使用 React 框架构建用户界面，后端无服务层，API 不存在。模块设计基于功能描述推断，如导出模块需处理路径权限问题，加载模块需处理文件损坏等边界情况。"
+}
+
+【HTML】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header role="banner">
+    <h1>Note-App</h1>
+    <nav role="navigation">
+      <ul>
+        <li><a href="#notes" data-role="nav-link">笔记管理</a></li>
+        <li><a href="#export" data-role="nav-link">导出笔记</a></li>
+        <li><a href="#load" data-role="nav-link">加载笔记</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main role="main">
+    <section id="notes" class="page" data-role="module">
+      <header>
+        <h2>笔记管理</h2>
+      </header>
+      <aside role="complementary">
+        <div id="note-list" data-role="component">
+          <!-- 笔记列表组件 -->
+        </div>
+      </aside>
+      <div id="note-editor" data-role="component">
+        <!-- 笔记编辑组件 -->
+      </div>
+      <footer>
+        <button id="save-note" data-role="action-button">保存笔记</button>
+        <button id="delete-note" data-role="action-button">删除笔记</button>
+      </footer>
+    </section>
+
+    <section id="export" class="page" data-role="module">
+      <header>
+        <h2>导出笔记</h2>
+      </header>
+      <div id="export-form" data-role="component">
+        <!-- 导出路径选择组件 -->
+      </div>
+      <div id="export-options" data-role="component">
+        <label>
+          <input type="radio" name="format" value="txt" id="export-txt" data-role="export-format" />
+          导出为 .txt
+        </label>
+        <label>
+          <input type="radio" name="format" value="md" id="export-md" data-role="export-format" />
+          导出为 .md
+        </label>
+        <label>
+          <input type="radio" name="format" value="pdf" id="export-pdf" data-role="export-format" />
+          导出为 .pdf
+        </label>
+      </div>
+      <footer>
+        <button id="confirm-export" data-role="action-button">确认导出</button>
+      </footer>
+    </section>
+
+    <section id="load" class="page" data-role="module">
+ 
+
+【JS】
+(() => {
+  'use strict';
+
+  const noteList = document.getElementById('note-list');
+  const noteEditor = document.getElementById('note-editor');
+  const saveNoteBtn = document.getElementById('save-note');
+  const deleteNoteBtn = document.getElementById('delete-note');
+  const confirmExportBtn = document.getElementById('confirm-export');
+  const exportTxt = document.getElementById('export-txt');
+  const exportMd = document.getElementById('export-md');
+  const exportPdf = document.getElementById('export-pdf');
+  const exportForm = document.getElementById('export-form');
+  const exportOptions = document.getElementById('export-options');
+  const navLinks = document.querySelectorAll('a[data-role="nav-link"]');
+  const pages = document.querySelectorAll('.page');
+
+  let currentNoteId = null;
+  let notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+  const renderNotes = () => {
+    if (!noteList) return;
+    noteList.innerHTML = '';
+    notes.forEach(note => {
+      const noteEl = document.createElement('div');
+      noteEl.dataset.id = note.id;
+      noteEl.innerHTML = `
+        <h3>${note.title}</h3>
+        <p>${note.content.substring(0, 100)}...</p>
+        <small>更新时间: ${new Date(note.updated_at).toLocaleString()}</small>
+        <button data-action="edit">编辑</button>
+        <button data-action="delete">删除</button>
+      `;
+      noteList.appendChild(noteEl);
+    });
+  };
+
+  const renderEditor = (note) => {
+    if (!noteEditor) return;
+    noteEditor.innerHTML = `
+      <input type="text" id="note-title" value="${note.title}" />
+      <textarea id="note-content">${note.content}</textarea>
+    `;
+  };
+
+  const saveNote = () => {
+    const titleInput = document.getElementById('note-title');
+    const contentInput = document.getElementById('note-content');
+    if (!titleInput || !contentInput) return;
+
+    const title = titleInput.value.trim();
+    const content = contentInput.value.trim();
+
+    if (!title || !content) {
+      alert('标题和内容不能为空');
+      return;
+    
+
+输出格式：
+{
+  "test_scope": "描述整体测试范围",
+  "test_items": [
+    {
+      "name": "测试项名称",
+      "target": "对应函数或模块",
+      "type": "unit | integration | ui",
+      "steps": ["测试步骤"],
+      "expected": "预期结果"
+    }
+  ]
+}
+
+=== Output ===
+{
+  "test_scope": "对Note-App进行完整的测试，涵盖功能测试、单元测试、边界与异常处理测试。测试范围包括笔记管理模块（创建、编辑、删除、保存、加载）、导出模块（格式选择、路径处理）、加载模块（本地存储读取）、异常处理模块（空内容、权限不足、文件损坏等），确保系统在各种使用场景下稳定运行。",
+  "test_items": [
+    {
+      "name": "笔记创建功能",
+      "target": "笔记管理模块",
+      "type": "unit",
+      "steps": [
+        "调用saveNote函数",
+        "传入有效的标题和内容",
+        "验证是否成功保存到localStorage"
+      ],
+      "expected": "笔记被保存到localStorage中，包含正确的id、title、content、created_at和updated_at字段"
+    },
+    {
+      "name": "笔记编辑功能",
+      "target": "笔记管理模块",
+      "type": "unit",
+      "steps": [
+        "调用renderEditor函数",
+        "传入一个已存在的笔记对象",
+        "验证编辑器是否正确渲染"
+      ],
+      "expected": "编辑器中的标题和内容字段被正确填充"
+    },
+    {
+      "name": "笔记删除确认弹窗",
+      "target": "笔记管理模块",
+      "type": "ui",
+      "steps": [
+        "点击删除按钮",
+        "弹出确认对话框",
+        "点击确认或取消"
+      ],
+      "expected": "若点击确认，则笔记被删除；若点击取消，则笔记保留"
+    },
+    {
+      "name": "笔记标题重命名",
+      "target": "笔记管理模块",
+      "type": "unit",
+      "steps": [
+        "修改笔记标题输入框",
+        "调用saveNote函数",
+        "验证标题是否更新"
+      ],
+      "expected": "笔记标题在localStorage中被正确更新，且时间戳自动更新"
+    },
+    {
+      "name": "导出为.txt格式",
+      "target": "导出模块",
+      "type": "unit",
+      "steps": [
+        "选择导出格式为.txt",
+        "指定导出路径",
+        "调用导出函数"
+      ],
+      "expected": "成功生成.txt文件并保存到指定路径"
+    },
+    {
+      "name": "导出路径无写入权限",
+      "target": "导出模块",
+      "type": "exception",
+      "steps": [
+        "选择无写入权限的路径",
+        "点击确认导出按钮"
+      ],
+      "expected": "提示用户路径权限不足，并允许用户重新选择路径"
+    },
+    {
+      "name": "笔记列表加载失败",
+      "target": "加载模块",
+      "type": "exception",
+      "steps": [
+        "模拟localStorage读取失败",
+        "尝试加载笔记列表"
+      ],
+      "expected": "提示用户加载失败，并提供错误信息"
+    },
+    {
+      "name": "空标题或空内容保存",
+      "target": "笔记管理模块",
+      "type": "exception",
+      "steps": [
+        "尝试保存空标题或空内容笔记",
+        "点击保存按钮"
+      ],
+      "expected": "提示用户标题和内容不能为空"
+    },
+    {
+      "name": "笔记列表渲染",
+      "target": "笔记管理模块",
+      "type": "unit",
+      "steps": [
+        "调用renderNotes函数",
+        "传入包含多个笔记的数组"
+      ],
+      "expected": "页面正确渲染所有笔记的标题、内容预览和时间戳"
+    },
+    {
+      "name": "笔记自动时间戳更新",
+      "target": "笔记管理模块",
+      "type": "unit",
+      "steps": [
+        "编辑现有笔记",
+        "调用saveNote函数"
+      ],
+      "expected": "updated_at字段更新为当前时间"
+    },
+    {
+      "name": "导出格式选择",
+      "target": "导出模块",
+      "type": "ui",
+      "steps": [
+        "点击导出按钮",
+        "选择不同导出格式（txt/md/pdf）",
+        "点击确认导出"
+      ],
+      "expected": "根据选择的格式生成对应格式的文件"
+    },
+    {
+      "name": "应用启动时自动加载笔记",
+      "target": "加载模块",
+      "type": "integration",
+      "steps": [
+        "页面加载",
+        "系统自动读取localStorage中的笔记"
+      ],
+      "expected": "笔记列表正确显示，无加载错误"
+    },
+    {
+      "name": "笔记编辑后自动保存",
+      "target": "笔记管理模块",
+      "type": "ui",
+      "steps": [
+        "在编辑器中修改内容",
+        "离开编辑页面或点击保存按钮"
+      ],
+      "expected": "修改内容被自动保存到localStorage"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【前端框架】
+Electron / Qt / PyQt / Tkinter
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题
+- 导出功能: 支持将笔记导出为常见文件格式（如 .txt、.md、.pdf）
+- 异常处理模块: 处理文件无法读取、删除操作确认、导出路径权限不足等异常情况
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页",
+  "导出设置页"
+]
+
+【页面组件建议】
+[
+  "笔记列表",
+  "编辑器",
+  "文件选择器",
+  "时间戳显示",
+  "导出格式选择"
+]
+
+【约束条件】
+[
+  "基于 Electron / Qt / PyQt / Tkinter 开发"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个语义化的HTML结构，用于他们的Note-App应用。首先，我得仔细分析用户的需求。用户使用的是Electron、Qt、PyQt或Tkinter，不过这里生成的是HTML，所以可能主要是Electron，因为其他框架通常用于桌面应用，而HTML是Web技术，Electron结合了Web技术来构建桌面应用。
+
+用户的功能模块包括笔记管理、导出功能和异常处理。页面结构建议有三个页面：笔记列表页、笔记编辑页和导出设置页。组件建议有笔记列表、编辑器、文件选择器、时间戳显示和导出格式选择。约束条件里提到要基于这些框架开发，但生成的是HTML结构，所以可能需要考虑不同框架的兼容性，不过用户可能更关注HTML结构本身。
+
+首先，顶部的<header>需要显示应用标题和常用操作按钮。左侧<aside>用于导航或列表，比如页面切换。主体<main>包含主要功能区块，每个模块对应一个<section>。每个section需要根据模块的输入输出结构添加输入框、按钮、占位div。所有交互元素必须有唯一id，并添加data-role属性，比如创建、修改、删除、导出等。
+
+用户还提到如果有多个页面，在<main>中为每页创建<div class="page" data-page="xxx">结构。禁止使用内联事件，不包含JS逻辑。引用外部资源，如style.css和app.js。
+
+现在，我需要构建HTML结构。首先，基本的HTML骨架，包括头部、侧边栏、主体。头部包含应用标题和操作按钮，比如新建笔记、导出。侧边栏用于导航，可能有三个链接对应三个页面。主体部分包含三个页面，每个页面用div包裹，data-page属性对应页面名称。
+
+在主体中的每个section，需要对应不同的模块。例如，笔记列表页可能包含笔记列表组件、时间戳显示，以及操作按钮（创建、删除）。笔记编辑页需要编辑器、时间戳显示，以及保存按钮。导出设置页需要文件选择器、导出格式选择、导出按钮，以及异常处理相关的元素，比如权限提示。
+
+每个交互元素必须有唯一id，比如创建笔记按钮的id可能是#btn-create-note，删除按钮的id是#btn-delete-note。data-role属性要正确，比如创建类用data-role="create"，删除用data-role="delete"，导出用data-role="export"。
+
+需要注意，用户提到的异常处理模块可能需要在相关操作中处理，比如删除或导出时，但HTML结构中可能需要提示区域，比如<div id="error-message">用于显示错误信息。
+
+另外，用户要求不包含JS逻辑，所以所有按钮和元素只做结构定义，不添加onclick等属性。外部资源链接要正确引用。
+
+现在，我需要检查各个部分是否符合要求。比如，三个页面是否正确嵌套在main中，每个section是否对应正确的模块，元素的id和data-role是否正确，以及是否满足所有约束条件。确保没有使用内联事件，结构语义化，符合HTML5标准。
+
+最后，生成完整的HTML代码，包含必要的标签和结构，确保每个部分都符合用户的要求，并且没有遗漏任何模块或组件。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <div class="toolbar">
+            <button id="btn-new-note" data-role="create">新建笔记</button>
+            <button id="btn-export" data-role="export">导出笔记</button>
+        </div>
+    </header>
+
+    <aside>
+        <nav>
+            <ul>
+                <li><button data-page="note-list">笔记列表</button></li>
+                <li><button data-page="note-edit">笔记编辑</button></li>
+                <li><button data
+```

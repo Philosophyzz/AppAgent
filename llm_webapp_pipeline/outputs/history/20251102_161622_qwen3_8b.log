@@ -1,0 +1,233 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js"></script>
+</head>
+<body>
+  <header id="header">
+    <h1 id="header-title">Note-App</h1>
+    <button id="new-note-btn" data-role="create">新建笔记</button>
+  </header>
+  <aside id="nav">
+    <nav>
+      <button id="nav-list" data-page="note-list">笔记列表</button>
+      <button id="nav-editor" data-page="note-editor">笔记编辑</button>
+    </nav>
+  </aside>
+  <main>
+    <div class="page" data-page="note-list">
+      <section id="note-list-section">
+        <h2>笔记列表</h2>
+        <div id="note-list">
+          <!-- 笔记项将在此动态生成 -->
+        </div>
+        <div id="export-options">
+          <button id="export-btn-list" data-role="export">导出笔记</button>
+        </div>
+        <div id="confirm-dialog">
+          <p>确定要执行此操作吗？</p>
+          <button id="confirm-btn" data-role="confirm">确认</button>
+          <button id="cancel-btn" data-role="cancel">取消</button>
+        </div>
+      </section>
+    </div>
+    <div class="page" data-page="note-editor">
+      <section id="note-editor-section">
+        <h2>编辑笔记</h2>
+        <div id="rename-title">
+          <label for="rename-title-input">重命名标题：</label>
+          <input type="text" id="rename-title-input" data-role="edit">
+        </div>
+        <div id="editor">
+          <textarea id="note-editor" data-role="edit"></textarea>
+        </div>
+        <div id="export-options-editor">
+          <button id="export-btn-editor" data-role="export">导出笔记</button>
+        </div>
+        <div id="action-buttons">
+          <button id="save-btn" data-role="save">保存</button>
+          <button id="cancel-btn-editor" data-role="cancel">取消</button>
+        </div>
+        <div id="confirm-dialog-editor">
+          <p>确定要执行此操作吗？</p>
+          <button id="confirm-btn-editor" data-role="confirm">确认</button>
+          <button id="cancel-btn-editor" data-role="cancel">取消</button>
+        </div>
+      </sectio
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，基于他们提供的HTML结构。首先，我要仔细分析用户的需求，确保每个目标都满足。
+
+用户提到要通用风格，不依赖具体应用场景，所以不能针对特定功能做样式，得保持通用性。柔和色系和简洁布局是关键，可能需要使用低饱和度的颜色，比如浅灰、淡蓝之类的。响应式布局方面，当宽度小于600px时要堆叠，所以需要媒体查询来调整布局，比如将aside变成块级元素，或者改变flex方向。
+
+CSS变量部分，用户指定了--bg、--accent、--text，我需要确保这些变量在样式中被正确使用，并且可以方便地调整主题。按钮、输入框、区域容器的统一风格，可能需要为这些元素设置一致的边框、内边距、背景色等。
+
+接下来，我需要检查HTML结构，看看有哪些元素需要样式。header、aside、main、section、button、input、textarea、div等。要确保这些元素的样式统一，比如按钮的悬停和激活状态，输入框的边框和焦点效果。
+
+响应式设计方面，当屏幕宽度小于600px时，aside可能需要堆叠在main旁边或者变成块级元素。使用flex布局，设置flex-direction为column，或者调整margin和position。
+
+然后，考虑如何使用CSS变量。比如，背景色用--bg，强调色用--accent，文字颜色用--text。这样用户以后修改主题颜色时只需要调整变量即可。
+
+按钮的样式需要统一，可能设置padding、border-radius、背景色，以及hover和active状态的样式变化。输入框和textarea也要有统一的边框、内边距，焦点时的边框颜色变化。
+
+区域容器可能指的是section或者div，需要有适当的内边距和背景色，保持整洁。确认对话框的按钮需要有明确的悬停效果，以及取消和确认按钮的区分，比如不同的背景色。
+
+还要注意整体布局的结构，比如header固定在顶部，aside作为侧边栏，main作为主要内容区域。在小屏幕时，可能需要将aside放在main上方，或者调整宽度。
+
+可能遇到的问题是如何在不同屏幕尺寸下保持布局的整洁，以及确保所有元素在响应式调整后依然美观。需要测试媒体查询的断点，确保在600px以下时，元素堆叠正确，不会出现重叠或布局错乱。
+
+最后，确保没有输出解释或注释，只输出CSS代码。检查是否有遗漏的元素，比如确认对话框中的按钮是否都应用了样式，以及所有数据属性是否被正确处理，但用户可能不需要针对数据属性做特殊处理，只需统一样式即可。
+
+现在，把这些思考整合成一个符合要求的CSS代码，确保所有目标都满足，并且代码简洁、可维护。
+</think>
+
+:root {
+  --bg: #f5f7fa;
+  --accent: #3b82f6;
+  --text: #1e293b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+}
+
+header {
+  background-color: #fff;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.375rem;
+  background-color: var(--accent);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+button:hover {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+button:active {
+  background-color: #1e40af;
+  transform: translateY(0);
+}
+
+aside {
+  background-color: #fff;
+  padding: 1rem;
+  width: 200px;
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+main {
+  flex: 1;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+section {
+  background-color: #fff;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+section h2 {
+  margin-bottom: 1rem;
+  color: #2c3e50;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+div[data-role="export"], div[data-role="confirm"] {
+  margin-top: 1rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+
+div[data-role="confirm"] button {
+  padding: 0.5rem 1rem;
+  border-radius: 0.375rem;
+  background-color: #e2e8f0;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+div[data-role="confirm"] button:hover {
+  background-color: #c2c9d2;
+}
+
+@media (max-width: 600px) {
+  body {
+    flex-direction: column;
+  }
+  
+  aside {
+    position: relative;
+    width: 100%;
+    flex: 1;
+    margin-bottom: 1rem;
+  }
+  
+  main {
+    margin-top: 1rem;
+  }
+}

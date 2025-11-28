@@ -1,0 +1,125 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题
+- 导出模块: 支持将笔记导出为常见文件格式（如 .txt 、.md 、.pdf ）
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页"
+]
+
+【页面组件建议】
+[
+  "笔记列表",
+  "编辑器",
+  "文件选择对话框",
+  "时间戳显示",
+  "导出按钮"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个符合要求的语义化HTML结构。首先，用户的需求是为Note-App应用创建前端架构，包含笔记管理和导出模块，页面结构包括笔记列表页和笔记编辑页，组件有笔记列表、编辑器、文件选择对话框等。
+
+首先，我得理清页面结构。根据用户的要求，顶部是<header>，显示应用标题和常用操作按钮。左侧是<aside>，用于导航或切换页面。主体<main>包含主要功能区块，每个模块对应<section>。同时，如果有多个页面，需要在<main>中用div.page来区分。
+
+接下来，我需要考虑每个页面的结构。笔记列表页应该包含笔记列表组件，可能还有导出按钮和时间戳显示。而笔记编辑页则需要编辑器、保存按钮、重命名功能，以及导出按钮。每个页面都需要对应的section，并且每个元素要有唯一的id和适当的data-role属性。
+
+用户提到要避免内联事件，所以所有交互元素比如按钮、输入框等都需要有id，但不添加onclick之类的属性。同时，要引用外部的CSS和JS文件，确保结构正确。
+
+然后，我需要检查每个模块的data-role是否正确。例如，创建、修改、删除、导出这些操作对应的data-role属性。比如，导出按钮应该有data-role="export"，而保存按钮可能需要data-role="save"。重命名标题可能涉及输入框，需要考虑是否有对应的data-role，比如data-role="rename"。
+
+在笔记列表页，可能需要一个导出按钮，所以导出按钮的data-role应该是export。同时，每个笔记项可能有删除按钮，data-role="delete"。时间戳显示可能需要一个span或者div，但可能不需要data-role，除非有交互。
+
+对于笔记编辑页，编辑器区域可能有保存按钮，data-role="save"，导出按钮data-role="export"，以及重命名标题的输入框，可能需要data-role="rename"。同时，可能有创建或修改的按钮，根据操作类型添加对应的data-role。
+
+还要注意页面切换，使用div.page结构，并设置data-page属性，比如笔记列表页是data-page="note-list"，编辑页是data-page="note-edit"。
+
+最后，确保所有元素都有唯一的id，比如笔记列表的id可能是note-list，编辑器的id是editor，导出按钮的id是export-button等。同时，结构要符合HTML5的语义标签，如header、aside、main、section、div等。
+
+可能还需要考虑布局，比如aside作为侧边栏，main作为主要内容区域，每个页面在main中切换显示。确保结构清晰，模块化，符合用户的要求。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="new-note-btn" data-role="create">新建笔记</button>
+            <button id="export-btn" data-role="export">导出笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav id="sidebar-nav">
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">编辑笔记</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section">
+                <h2>我的笔记</h2>
+                <div id="note-list" data-role="list">
+                    <!-- 笔记项将在此动态渲染 -->
+                </div>
+                <div id="time-stamp" data-role="timestamp">
+                    <p>最后修改时间: <span id="last-modified">--:--</span></p>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit">
+            <section id="note-edit-section">
+                <h2>编辑笔记</h2>
+                <div id="note-editor" data-role="editor">
+                    <textarea id="content-input" data-role="input" placeholder="在此输入笔记内容..."></textarea>
+                </div>
+                <div id="action-bar">
+                    <button id="save-btn" data-role="save">保存笔记</button>
+                    <button id="rename-btn" data,role="rename">重命名</button>
+                    <button id="delete-btn" data-role="delete">删除笔记</button>
+                    <button id="export-edit-btn" data-role="export">导出为PDF</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+```

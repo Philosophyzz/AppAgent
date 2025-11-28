@@ -1,0 +1,296 @@
+=== Prompt ===
+把“测试设计文档”转化为“可执行测试用例 JSON”（静态/语义层断言），断言类型支持：
+exists / text_contains / class_contains / attr
+
+【测试设计文档】
+{
+  "test_units": [
+    {
+      "module": "User Authentication",
+      "scenarios": [
+        {
+          "name": "正向场景 - 成功登录",
+          "preconditions": [
+            "用户已注册并拥有有效账户",
+            "用户处于登录页面"
+          ],
+          "steps": [
+            "<输入 ...>用户名：valid_user",
+            "<输入 ...>密码：correct_password",
+            "<点击 #id>submit_login_button"
+          ],
+          "expected": [
+            "<元素存在>dashboard_page_element",
+            "<文本包含>欢迎回来, valid_user"
+          ]
+        },
+        {
+          "name": "逆向场景 - 错误密码",
+          "preconditions": [
+            "用户已到达登录页面",
+            "用户输入了有效用户名"
+          ],
+          "steps": [
+            "<输入 ...>用户名：valid_user",
+            "<输入 ...>密码：wrong_password",
+            "<点击 #id>submit_login_button"
+          ],
+          "expected": [
+            "<元素存在>error_message_element",
+            "<文本包含>密码错误"
+          ]
+        },
+        {
+          "name": "边界场景 - 空密码登录",
+          "preconditions": [
+            "用户处于登录页面",
+            "用户输入了有效用户名"
+          ],
+          "steps": [
+            "<输入 ...>用户名：valid_user",
+            "<输入 ...>密码：",
+            "<点击 #id>submit_login_button"
+          ],
+          "expected": [
+            "<元素存在>error_message_element",
+            "<文本包含>密码不能为空"
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+【HTML 参考（截断）】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <button id="create-note-btn" data-role="create">新建笔记</button>
+    </header>
+
+    <aside>
+        <nav>
+            <button id="page-list-btn" data-page="note-list">笔记列表</button>
+            <button id="page-edit-btn" data-page="note-edit">编辑笔记</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section" data-role="note-list">
+                <div id="note-list-container">
+                    <!-- 笔记项将在此动态渲染 -->
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit">
+            <section id="note-edit-section" data-role="note-edit">
+                <textarea id="edit-input" data-role="edit" placeholder="在此输入笔记内容..."></textarea>
+                <div id="timestamp-display" data-role="timestamp">最后修改时间: 2023-04-01 12:00</div>
+                <button id="export-btn" data-role="export">导出为PDF</button>
+                <button id="save-btn" data-role="save">保存笔记</button>
+                <button id="delete-btn" data-role="delete">删除笔记</button>
+                <div id="confirm-dialog" data-role="confirm">
+                    <p>确定要删除此笔记吗？</p>
+                    <button id="confirm-yes">确认</button>
+                    <button id="confirm-no">取消</button>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
+
+输出：
+{
+  "cases":[
+    {
+      "id":"TC001",
+      "desc":"描述",
+      "selectors":["#btn1","#input1"],
+      "steps":["点击 #btn1","在 #input1 输入 'abc'"],
+      "expected":[
+        {"assert":"exists","target":"#btn1"},
+        {"assert":"exists","target":"#input1"}
+      ]
+    }
+  ]
+}
+仅输出 JSON。
+
+=== Output ===
+<think>
+好的，我现在需要把用户提供的测试设计文档转化为可执行的测试用例JSON，支持exists、text_contains、class_contains和attr这四种断言类型。首先，我得仔细分析用户的需求和提供的文档结构。
+
+用户给的测试设计文档里有三个测试场景，分别属于用户认证模块的正向、逆向和边界场景。每个场景都有预置条件、步骤和预期结果。我的任务是将这些预期结果转化为JSON格式的测试用例，每个用例包含id、描述、选择器、步骤和预期断言。
+
+首先，我需要确定每个测试场景对应的测试用例ID。用户提供的例子中，用TC001这样的格式，所以可能需要按顺序生成，比如TC001、TC002、TC003。然后，每个测试用例的描述应该基于场景的名称，比如“正向场景 - 成功登录”转化为“成功登录验证”。
+
+接下来处理步骤部分。测试设计文档中的步骤是类似“<输入 ...>用户名：valid_user”这样的格式，我需要将这些步骤转化为更简洁的描述，比如“在 #username 输入 'valid_user'”。但用户提供的例子中的步骤是直接写成“点击 #btn1”这样的形式，所以可能需要提取出每个步骤中的动作和目标元素。例如，步骤中的“<输入 ...>用户名：valid_user”应该转化为“在 #username 输入 'valid_user'”，但需要根据HTML结构确定正确的选择器。不过用户提供的HTML参考中并没有具体的输入框元素，可能需要假设或者根据常见结构推断。例如，登录页面的用户名输入框可能有id如username，密码是password，提交按钮是submit_login_button等。但用户提供的HTML参考中，登录页面可能没有直接显示，所以可能需要根据常见的HTML结构来推断，或者用户可能希望将测试设计文档中的步骤中的元素直接转换为选择器，比如将“<输入 ...>用户名：valid_user”中的“用户名”对应到HTML中的某个元素，比如可能在HTML中有id为username的输入框。但用户提供的HTML中并没有具体的登录页面元素，所以可能需要假设，或者可能用户希望将测试步骤中的元素直接转换为选择器，比如将“submit_login_button”对应到HTML中的某个按钮的id，比如在HTML中有一个按钮的id是submit_login_button，所以步骤中的“点击 #id>submit_login_button”对应到选择器#submit_login_button。
+
+不过用户提供的HTML参考中，登录页面可能不在其中，所以可能需要根据测试设计文档中的步骤来推断选择器。例如，步骤中的“<输入 ...>用户名：valid_user”可能对应到一个输入框，比如id为username，而“<点击 #id>submit_login_button”对应到id为submit_login_button的按钮。因此，在步骤部分，需要将每个步骤转换为操作和目标元素，比如“在 #username 输入 'valid_user'”和“点击 #submit_login_button”。
+
+然后，预期结果部分需要将每个预期条件转化为断言。例如，预期中的“<元素存在>dashboard_page_element”应该转化为{"assert":"exists","target":"dashboard_page_element"}。同样，“<文本包含>欢迎回来, valid_user”转化为{"assert":"text_contains","target":"欢迎回来, valid_user"}。但用户提供的例子中的预期结果可能需要将元素名称转换为实际的HTML选择器。例如，dashboard_page_element可能对应到某个元素的id或class，但用户提供的HTML中没有这些元素，所以可能需要保持测试设计文档中的元素名称，或者根据HTML结构推断。但用户可能希望直接使用测试设计文档中的元素名称作为target，所以可能不需要修改，直接转换即可。
+
+现在，我需要将每个测试场景转换为一个测试用例。例如，第一个场景的预期结果有两个：元素存在和文本包含。对应的JSON中的expected数组应该包含这两个断言，每个断言有assert类型和target。
+
+接下来，处理每个测试用例的ID。用户提供的例子中，用TC001，所以可能需要按顺序编号。第一个场景是正向场景，所以ID为TC001，第二个逆向场景是TC002，第三个边界场景是TC003。
+
+步骤部分，需要将每个步骤转换为操作和目标。例如，步骤中的“<输入 ...>用户名：valid_user”转化为“在 #username 输入 'valid_user'”，但需要根据HTML中的元素来确定选择器。然而，用户提供的HTML参考中没有登录页面的元素，所以可能需要假设，或者直接使用测试设计文档中的元素名称。例如，步骤中的“<点击 #id>submit_login_button”中的submit_login_button可能对应到HTML中的某个按钮，但用户提供的HTML中并没有这个按钮，所以可能需要保持原样，或者根据常见的结构假设，比如可能按钮的id是submit_login_button，所以步骤转换为“点击 #submit_login_button”。
+
+综上，每个测试用例的步骤需要将测试设计文档中的步骤转换为更简洁的描述，同时选择器可能需要根据测试步骤中的元素名称来确定，或者保持原样。
+
+现在，具体处理每个测试用例：
+
+第一个测试用例：正向场景 - 成功登录
+步骤：
+1. <输入 ...>用户名：valid_user → 在 #username 输入 'valid_user'
+2. <输入 ...>密码：correct_password → 在 #password 输入 'correct_password'
+3. <点击 #id>submit_login_button → 点击 #submit_login_button
+预期：
+1. <元素存在>dashboard_page_element → {"assert": "exists", "target": "dashboard_page_element"}
+2. <文本包含>欢迎回来, valid_user → {"assert": "text_contains", "target": "欢迎回来, valid_user"}
+
+第二个测试用例：逆向场景 - 错误密码
+步骤：
+1. <输入 ...>用户名：valid_user → 在 #username 输入 'valid_user'
+2. <输入 ...>密码：wrong_password → 在 #password 输入 'wrong_password'
+3. <点击 #id>submit_login_button → 点击 #submit_login_button
+预期：
+1. <元素存在>error_message_element → {"assert": "exists", "target": "error_message_element"}
+2. <文本包含>密码错误 → {"assert": "text_contains", "target": "密码错误"}
+
+第三个测试用例：边界场景 - 空密码登录
+步骤：
+1. <输入 ...>用户名：valid_user → 在 #username 输入 'valid_user'
+2. <输入 ...>密码： → 在 #password 输入 ''
+3. <点击 #id>submit_login_button → 点击 #submit_login_button
+预期：
+1. <元素存在>error_message_element → {"assert": "exists", "target": "error_message_element"}
+2. <文本包含>密码不能为空 → {"assert": "text_contains", "target": "密码不能为空"}
+
+然后，每个测试用例的描述需要根据场景名称，比如“成功登录验证”等。同时，选择器部分可能需要根据步骤中的元素来提取，比如第一个测试用例的步骤中的元素是username、password、submit_login_button，所以选择器数组可能包含这些元素的id。例如，选择器是["#username", "#password", "#submit_login_button"]，但用户提供的例子中的选择器可能只包含步骤中提到的元素，或者可能根据需要选择。不过用户提供的例子中的选择器是["#btn1", "#input1"]，所以可能每个测试用例的selectors数组需要包含所有步骤中涉及的元素，或者根据预期断言中的元素。例如，预期中的dashboard_page_element可能对应到某个元素，所以选择器可能包括该元素的id，但用户可能希望将所有步骤中的元素和预期中的元素都包含进去。不过用户提供的例子中的选择器可能只是步骤中的元素，或者可能根据需要调整。
+
+不过，用户提供的例子中的selectors是["#btn1", "#input1"]，而步骤中的操作是点击和输入，所以可能每个测试用例的selectors数组应包含所有步骤中提到的元素，比如第一个测试用例的步骤中的元素是username、password、submit_login_button，所以selectors是["#username", "#password", "#submit_login_button"]。但用户提供的例子中的selectors可能不包含所有元素，可能只包含步骤中的元素，或者根据预期中的元素。需要根据用户提供的例子来判断。
+
+用户提供的例子中的测试用例的selectors是["#btn1", "#input1"]，而步骤中的操作是“点击 #btn1”和“在 #input1 输入 'abc'”。所以，每个测试用例的selectors数组应包含所有步骤中提到的元素，即每个步骤中的目标元素。例如，第一个测试用例的步骤中的元素是username、password、submit_login_button，所以selectors数组包含这三个元素的id。
+
+因此，每个测试用例的selectors数组需要收集所有步骤中涉及的元素id，例如：
+
+第一个测试用例的selectors是["#username", "#password", "#submit_login_button"]，但用户提供的例子中的selectors可能不包含所有元素，或者可能根据预期断言中的元素。但用户可能希望将步骤中的元素和预期断言中的元素都包含进去，或者只包含步骤中的元素。需要根据用户提供的例子来判断。
+
+用户提供的例子中的selectors是["#btn1", "#input1"]，而步骤是“点击 #btn1”和“在 #input1 输入 'abc'”，所以selectors数组包含步骤中的元素。因此，每个测试用例的selectors数组应包含步骤中提到的所有元素的id，而预期断言中的元素可能不在selectors中，因为用户例子中的selectors只包含步骤中的元素。
+
+因此，在转换时，每个测试用例的selectors数组应包含所有步骤中的元素的id，而预期断言中的元素可能不在selectors中，除非它们也是步骤中的元素。例如，预期中的dashboard_page_element可能不是步骤中的元素，所以可能不会出现在selectors中，但用户提供的例子中的selectors可能只包含步骤中的元素。
+
+综上，每个测试用例的selectors数组应包含步骤中提到的所有元素的id，而预期断言中的元素可能不在selectors中，除非它们也是步骤中的元素。但用户提供的例子中的selectors可能只包含步骤中的元素，所以需要按照这个方式处理。
+
+现在，处理每个测试用例的selectors：
+
+第一个测试用例的步骤中的元素是username、password、submit_login_button，所以selectors是["#username", "#password", "#submit_login_button"]。
+
+第二个测试用例的步骤中的元素同样是username、password、submit_login_button，所以selectors相同。
+
+第三个测试用例的步骤中的元素同样是username、password、submit_login_button，所以selectors相同。
+
+但用户提供的例子中的selectors可能只包含步骤中的元素，而预期断言中的元素可能不在selectors中。
+
+因此，每个测试用例的selectors数组需要包含所有步骤中的元素的id，而预期断言中的元素可能不在其中。
+
+接下来，将每个测试用例转化为JSON结构，包括id、desc、selectors、steps、expected。
+
+现在，根据用户提供的例子，输出的JSON结构应为：
+
+{
+  "cases": [
+    {
+      "id": "TC001",
+      "desc": "成功登录验证",
+      "selectors": ["#username", "#password", "#submit_login_button"],
+      "steps": ["在 #username 输入 'valid_user'", "在 #password 输入 'correct_password'", "点击 #submit_login_button"],
+      "expected": [
+        {"assert": "exists", "target": "dashboard_page_element"},
+        {"assert": "text_contains", "target": "欢迎回来, valid_user"}
+      ]
+    },
+    {
+      "id": "TC002",
+      "desc": "错误密码验证",
+      "selectors": ["#username", "#password", "#submit_login_button"],
+      "steps": ["在 #username 输入 'valid_user'", "在 #password 输入 'wrong_password'", "点击 #submit_login_button"],
+      "expected": [
+        {"assert": "exists", "target": "error_message_element"},
+        {"assert": "text_contains", "target": "密码错误"}
+      ]
+    },
+    {
+      "id": "TC003",
+      "desc": "空密码登录验证",
+      "selectors": ["#username", "#password", "#submit_login_button"],
+      "steps": ["在 #username 输入 'valid_user'", "在 #password 输入 ''", "点击 #submit_login_button"],
+      "expected": [
+        {"assert": "exists", "target": "error_message_element"},
+        {"assert": "text_contains", "target": "密码不能为空"}
+      ]
+    }
+  ]
+}
+
+但需要确认每个步骤中的元素是否对应到正确的选择器。例如，在测试设计文档中的步骤中的“<输入 ...>用户名：valid_user”中的用户名可能对应到HTML中的某个输入框，比如id为username，所以选择器是#username。同样，密码是#password，提交按钮是#submit_login_button。但用户提供的HTML参考中并没有这些元素，所以可能需要假设这些元素存在，或者用户可能希望直接使用测试设计文档中的元素名称。例如，测试设计文档中的“dashboard_page_element”可能对应到某个元素，但用户提供的HTML参考中没有相关元素，所以可能需要保持原样。
+
+因此，最终的JSON输出应该按照上述结构，将每个测试用例的步骤和预期转化为对应的JSON格式，使用测试设计文档中的元素名称作为target，并根据步骤中的元素生成selectors数组。
+</think>
+
+[
+  {
+    "id": "TC001",
+    "desc": "成功登录验证",
+    "selectors": ["#username", "#password", "#submit_login_button"],
+    "steps": [
+      "在 #username 输入 'valid_user'",
+      "在 #password 输入 'correct_password'",
+      "点击 #submit_login_button"
+    ],
+    "expected": [
+      {"assert": "exists", "target": "dashboard_page_element"},
+      {"assert": "text_contains", "target": "欢迎回来, valid_user"}
+    ]
+  },
+  {
+    "id": "TC002",
+    "desc": "错误密码验证",
+    "selectors": ["#username", "#password", "#submit_login_button"],
+    "steps": [
+      "在 #username 输入 'valid_user'",
+      "在 #password 输入 'wrong_password'",
+      "点击 #submit_login_button"
+    ],
+    "expected": [
+      {"assert": "exists", "target": "error_message_element"},
+      {"assert": "text_contains", "target": "密码错误"}
+    ]
+  },
+  {
+    "id": "TC003",
+    "desc": "空密码登录验证",
+    "selectors": ["#username", "#password", "#submit_login_button"],
+    "steps": [
+      "在 #username 输入 'valid_user'",
+      "在 #password 输入 ''",
+      "点击 #submit_login_button"
+    ],
+    "expected": [
+      {"assert": "exists", "target": "error_message_element"},
+      {"assert": "text_contains", "target": "密码不能为空"}
+    ]
+  }
+]

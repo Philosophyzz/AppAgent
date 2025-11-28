@@ -1,0 +1,100 @@
+=== Prompt ===
+你是一名专业的前端架构工程师。  
+请根据以下功能需求（来自 meta.json），生成一个通用的 HTML5 页面结构。
+
+【应用名称】
+Note-App
+
+【功能需求】
+[]
+
+【界面元素建议】
+[]
+
+【数据结构概要】
+[]
+
+【生成目标】
+1. 根据功能内容（如创建、编辑、搜索、导出等）生成语义化 HTML。
+2. 页面应包含清晰的区域结构：
+   - <header> 顶部区域（展示标题与主要操作按钮）
+   - <aside> 侧边栏（可选，用于列表或导航）
+   - <main> 主体区域（展示数据或表单）
+   - <footer> 页脚（可选）
+3. 为每个交互组件（按钮、输入框、表单、列表项）添加唯一 id。
+4. 对具有业务语义的组件添加 data-role 属性，例如：
+   - data-role="create" / "save" / "delete" / "edit" / "search" / "export"
+   - data-role="list" / "detail" / "form" / "modal"
+5. 若 meta 中存在数据实体（如任务、记录、条目），请在 main 中留出容器区域：
+   <div id="dataArea"></div> 或类似结构，由 JS 动态填充。
+6. 所有动态元素（如列表、详情、表单）应为留白占位符，不包含业务内容。
+7. 禁止使用内联事件（如 onclick），不编写任何 JS 逻辑。
+8. 在 <head> 中引入外部文件：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+9. 若 meta 信息不足，请生成一个通用布局模板（header + main + footer）。
+10. 输出纯 HTML，不包含 Markdown、注释或思考性文字。
+
+=== Output ===
+<think>
+好的，用户让我生成一个通用的HTML5页面结构，应用名称是Note-App。首先，我需要根据提供的meta.json中的信息来构建页面。不过用户提到功能需求、界面元素建议和数据结构概要都是空的，所以可能需要生成一个通用模板。
+
+用户的要求包括语义化HTML，分header、main、footer区域，每个交互组件要有唯一id和data-role属性。动态元素要留白，不包含内容。还要在head里引入CSS和JS文件。禁止内联事件和JS逻辑。
+
+首先，我得确定页面的基本结构。因为没有具体的功能需求，所以按照通用布局，包含header、main和footer。main里需要留出容器区域，比如<div id="dataArea">，供JS动态填充。
+
+接下来，header部分应该有应用标题和主要操作按钮。比如创建按钮，data-role设为create，id设为createBtn。可能还需要搜索和导出按钮，但用户没提，所以保持简单。
+
+aside侧边栏是可选的，但用户没有提到，所以可能不需要。不过如果有的话，可以留出位置，但根据需求，这里可能不需要。
+
+main区域要包含数据容器，所以放一个div，id为dataArea。另外，可能需要表单区域，比如用于创建或编辑笔记，所以添加一个form容器，id为noteForm，data-role为form。
+
+footer部分可以简单处理，比如版权信息。
+
+每个组件都要有唯一id，比如按钮用id="createBtn"，表单用id="noteForm"，数据区域用id="dataArea"。同时，给相关元素添加data-role属性，比如按钮的data-role="create"，表单的data-role="form"。
+
+在head里引入外部CSS和JS文件，确保link和script标签正确。
+
+检查是否所有动态元素都是占位符，没有内容。比如列表、表单都是空的，由JS填充。确保没有内联事件，比如onclick，全部用data-role来标识交互。
+
+最后，生成完整的HTML结构，确保符合语义化标签，结构清晰。可能还需要考虑响应式设计，但用户没提，所以保持基本结构。
+</think>
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js"></script>
+</head>
+<body>
+    <header id="app-header" role="banner">
+        <h1>Note-App</h1>
+        <div id="header-actions">
+            <button id="createBtn" data-role="create">新建笔记</button>
+            <button id="searchBtn" data-role="search">搜索</button>
+            <button id="exportBtn" data-rol="export">导出</button>
+        </div>
+    </header>
+
+    <main id="app-main" role="main">
+        <section id="noteForm" data-role="form">
+            <form id="noteFormContainer">
+                <textarea id="noteContent" placeholder="输入笔记内容..." data-role="detail"></textarea>
+                <button type="submit" id="saveBtn" data-role="save">保存</button>
+                <button type="button" id="cancelBtn" data-role="cancel">取消</button>
+            </form>
+        </section>
+
+        <section id="dataArea">
+            <!-- 动态内容容器，由JS填充 -->
+        </section>
+    </main>
+
+    <footer id="app-footer" role="contentinfo">
+        <p>&copy; 2023 Note-App. 保留所有权利。</p>
+    </footer>
+</body>
+</html>

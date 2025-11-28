@@ -1,0 +1,229 @@
+=== Prompt ===
+你是前端开发专家，请修复以下静态问题，保证 HTML/CSS/JS 引用和结构完整：
+问题列表：
+['HTML 未正确引用 app.js']
+
+HTML：
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1 id="appTitle">Note-App</h1>
+        <button id="createBtn" data-role="create">新建笔记</button>
+        <div id="searchBar" data-role="search">
+            <input type="text" id="searchInput" placeholder="搜索笔记...">
+        </div>
+    </header>
+    <main>
+        <div id="dataArea" data-role="list"></div>
+        <button id="exportBtn" data-role="export">导出笔记</button>
+    </main>
+    <footer>
+        <p data-role="footer">© 2023 Note-App</p>
+    </footer>
+</body>
+</html>
+
+CSS：
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce6;
+    --text: #1e1e2f;
+}
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 1rem;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 0.375rem;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+button:hover {
+    background-color: #5a5ae6;
+    box-shadow: 0 4px 6px rgba(108, 108, 230, 0.3);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+#searchBar input {
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--accent);
+    border-radius: 0.375rem;
+    width: 100%;
+    max-width: 300px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+#searchBar input:focus {
+    outline: none;
+    border-color: #8e8eff;
+    box-shadow: 0 0 0 3px rgba(142, 142, 255, 0.3);
+}
+
+#dataArea {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+#exportBtn {
+    margin-top: 1rem;
+    padding: 0.75rem 1.5rem;
+    background-color: var(--accent);
+}
+
+footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+    margin-top: 2rem;
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    #searchBar {
+        margin-top: 1rem;
+    }
+    
+    button {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+}
+
+JS：
+const createBtn = document.getElementById('createBtn');
+const searchInput = document.getElementById('searchInput');
+const dataArea = document.getElementById('dataArea');
+const exportBtn = document.getElementById('exportBtn');
+
+let notes = JSON.parse(localStorage.getItem('notes') || '[]');
+
+function renderNotes(notesToRender) {
+    dataArea.innerHTML = '';
+    notesToRender.forEach(note => {
+        const noteDiv = document.createElement('div');
+        noteDiv.className = 'note';
+        noteDiv.innerHTML = `
+            <h3>${note.title}</h3>
+            <p>${note.content}</p>
+            <span>${note.date}</span>
+            <button class="deleteBtn">删除</button>
+        `;
+        dataArea.appendChild(noteDiv);
+    });
+}
+
+createBtn.addEventListener('click', () => {
+    const title = prompt('请输入笔记标题：');
+    const content = prompt('请输入笔记内容：');
+    if (title && content) {
+        const newNote = {
+            title,
+            content,
+            date: new Date().toLocaleString()
+        };
+        notes.push(newNote);
+        localStorage.setItem('notes', JSON.stringify(notes));
+        renderNotes(notes);
+    }
+});
+
+searchInput.addEventListener('input', () => {
+    const query = searchInput.value.toLowerCase();
+    const filteredNotes = notes.filter(note => 
+        note.title.toLowerCase().includes(query) || 
+        note.content.toLowerCase().includes(query)
+    );
+    renderNotes(filteredNotes);
+});
+
+exportBtn.addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(notes, null, 2)], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'notes.json';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+});
+
+dataArea.addEventListener('click', function(e) {
+    if (e.target.classList.contains('deleteBtn')) {
+        const note = e.target.closest('.note');
+        const index = Array.from(dataArea.children).indexOf(note);
+        notes.splice(index, 1);
+        localStorage.setItem('notes', JSON.stringify(notes));
+        renderNotes(notes);
+    }
+});
+
+window.onload = () => {
+    renderNotes(notes);
+};
+
+请输出修复后的三份代码，以 JSON 格式返回：
+{
+  "html_fixed": "<修复后的HTML>",
+  "css_fixed": "<修复后的CSS>",
+  "js_fixed": "<修复后的JS>"
+}
+
+=== Output ===
+{
+
+
+  "html_fixed": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Note-App</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n    <script src=\"app.js\" defer></script>\n</head>\n<body>\n    <header>\n        <h1 id=\"appTitle\">Note-App</h1>\n        <button id=\"createBtn\" data-role=\"create\">新建笔记</button>\n        <div id=\"searchBar\" data-role=\"search\">\n            <input type=\"text\" id=\"searchInput\" placeholder=\"搜索笔记...\">\n        </div>\n    </header>\n    <main>\n        <div id=\"dataArea\" data-role=\"list\"></div>\n        <button id=\"exportBtn\" data-role=\"export\">导出笔记</button>\n    </main>\n    <footer>\n        <p data-role=\"footer\">© 2023 Note-App</p>\n    </footer>\n</body>\n</html>",
+  "css_fixed": ":root {\n    --bg: #f5f7fa;\n    --accent: #6c6ce6;\n    --text: #1e1e2f;\n}\n\n* {\n    box-sizing: border-box;\n    font-family: 'Segoe UI', sans-serif;\n    margin: 0;\n    padding: 0;\n}\n\nbody {\n    background-color: var(--bg);\n    color: var(--text);\n    line-height: 1.6;\n    padding: 1rem;\n}\n\nheader {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    margin-bottom: 1.5rem;\n    flex-wrap: wrap;\n    gap: 1rem;\n}\n\nheader h1 {\n    font-size: 1.5rem;\n    font-weight: 600;\n}\n\nbutton {\n    padding: 0.75rem 1.5rem;\n    border: none;\n    border-radius: 0.375rem;\n    background-color: var(--accent);\n    color: white;\n    cursor: pointer;\n    transition: all 0.2s ease;\n    font-weight: 500;\n}\n\nbutton:hover {\n    background-color: #5a5ae6;\n    box-shadow: 0 4px 6px rgba(108, 108, 230, 0.3);\n}\n\nbutton:active {\n    transform: translateY(1px);\n}\n\n#searchBar input {\n    padding: 0.5rem 1rem;\n    border: 2px solid var(--accent);\n    border-radius: 0.375rem;\n    width: 100%;\n    max-width: 300px;\n    font-size: 1rem;\n    transition: all 0.2s ease;\n}\n\n#searchBar input:focus {\n    outline: none;\n    border-color: #8e8eff;\n    box-shadow: 0 0 0 3px rgba(142, 142, 255, 0.3);\n}\n\n#dataArea {\n    background-color: white;\n    border: 1px solid #e0e0e0;\n    border-radius: 0.5rem;\n    padding: 1rem;\n    margin-bottom: 1.5rem;\n}\n\n#exportBtn {\n    margin-top: 1rem;\n    padding: 0.75rem 1.5rem;\n    background-color: var(--accent);\n}\n\nfooter {\n    text-align: center;\n    font-size: 0.9rem;\n    color: #666;\n    margin-top: 2rem;\n}\n\n@media (max-width: 600px) {\n    header {\n        flex-direction: column;\n        align-items: flex-start;\n    }\n\n    #searchBar {\n        margin-top: 1rem;\n    }\n\n    button {\n        width: 100%;\n        margin-top: 0.5rem;\n    }\n}",
+  "js_fixed": "const createBtn = document.getElementById('createBtn');\nconst searchInput = document.getElementById('searchInput');\nconst dataArea = document.getElementById('dataArea');\nconst exportBtn = document.getElementById('exportBtn');\n\nlet notes = JSON.parse(localStorage.getItem('notes') || '[]');\n\nfunction renderNotes(notesToRender) {\n    dataArea.innerHTML = '';\n    notesToRender.forEach(note => {\n        const noteDiv = document.createElement('div');\n        noteDiv.className = 'note';\n        noteDiv.innerHTML = `\n            <h3>${note.title}</h3>\n            <p>${note.content}</p>\n            <span>${note.date}</span>\n            <button class=\"deleteBtn\">删除</button>\n        `;\n        dataArea.appendChild(noteDiv);\n    });\n}\n\ncreateBtn.addEventListener('click', () => {\n    const title = prompt('请输入笔记标题：');\n    const content = prompt('请输入笔记内容：');\n    if (title && content) {\n        const newNote = {\n            title,\n            content,\n            date: new Date().toLocaleString()\n        };\n        notes.push(newNote);\n        localStorage.setItem('notes', JSON.stringify(notes));\n        renderNotes(notes);\n    }\n});\n\nsearchInput.addEventListener('input', () => {\n    const query = searchInput.value.toLowerCase();\n    const filteredNotes = notes.filter(note => \n        note.title.toLowerCase().includes(query) || \n        note.content.toLowerCase().includes(query)\n    );\n    renderNotes(filteredNotes);\n});\n\nexportBtn.addEventListener('click', () => {\n    const blob = new Blob([JSON.stringify(notes, null, 2)], {type: 'application/json'});\n    const url = URL.createObjectURL(blob);\n    const a = document.createElement('a');\n    a.href = url;\n    a.download = 'notes.json';\n    document.body.appendChild(a);\n    a.click();\n    document.body.removeChild(a);\n    URL.revokeObjectURL(url);\n});\n\ndataArea.addEventListener('click', function(e) {\n    if (e.target.classList.contains('deleteBtn')) {\n        const note = e.target.closest('.note');\n        const index = Array.from(dataArea.children).indexOf(note);\n        notes.splice(index, 1);\n        localStorage.setItem('notes', JSON.stringify(notes));\n        renderNotes(notes);\n    }\n});\n\nwindow.onload = () => {\n    renderNotes(notes);\n};"
+}

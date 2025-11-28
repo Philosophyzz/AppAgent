@@ -1,0 +1,563 @@
+=== Prompt ===
+你是一名前端单元测试专家，请生成简洁但覆盖主要逻辑的 Jest 测试。
+
+【重点要求】
+1. 仅针对以下类型元素生成测试：
+   - 按钮（含 click）
+   - 输入框（含 value）
+   - 关键函数（含 handleXxx、init、update、save）
+2. 不要为每个小函数生成独立测试；
+3. 生成 20 个左右代表性 test() 块即可；
+4. 输出完整 Jest 文件；
+5. 文件开头自动添加 TextEncoder / TextDecoder 定义。
+
+【HTML】<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header role="banner">
+    <h1>Note-App</h1>
+  </header>
+
+  <main role="main">
+    <div class="page" id="note-list-page">
+      <section role="region" aria-labelledby="note-list-heading">
+        <h2 id="note-list-heading">笔记列表</h2>
+        <aside role="complementary">
+          <button id="new-note-btn" data-role="button">新建笔记</button>
+        </aside>
+        <ul id="note-list" data-role="list"></ul>
+      </section>
+    </div>
+
+    <div class="page" id="note-editor-page" style="display:none;">
+      <section role="region" aria-labelledby="note-editor-heading">
+        <h2 id="note-editor-heading">编辑笔记</h2>
+        <input type="text" id="note-title-input" data-role="input" placeholder="输入标题" />
+        <time id="note-timestamp" data-role="timestamp"></time>
+        <textarea id="note-content" data-role="textarea" placeholder="开始输入笔记内容..."></textarea>
+        <footer role="contentinfo">
+          <button id="save-note-btn" data-role="button">保存</button>
+          <button id="delete-note-btn" data-role="button">删除</button>
+          <button id="export-note-btn" data-role="button">导出</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="page" id="export-page" style="display:none;">
+      <section role="region" aria-labelledby="expo
+【JS】(() => {
+  'use strict';
+
+  const newNoteBtn = document.getElementById('new-note-btn');
+  const saveNoteBtn = document.getElementById('save-note-btn');
+  const deleteNoteBtn = document.getElementById('delete-note-btn');
+  const exportNoteBtn = document.getElementById('export-note-btn');
+  const exportSubmitBtn = document.getElementById('export-submit-btn');
+  const noteList = document.getElementById('note-list');
+  const noteEditorPage = document.getElementById('note-editor-page');
+  const noteListPage = document.getElementById('note-list-page');
+  const exportPage = document.getElementById('export-page');
+  const noteTitleInput = document.getElementById('note-title-input');
+  const noteContent = document.getElementById('note-content');
+  const noteTimestamp = document.getElementById('note-timestamp');
+  const exportFormat = document.getElementById('export-format');
+  const exportForm = document.getElementById('export-form');
+
+  let currentNoteId = null;
+
+  function renderNoteList(notes) {
+    noteList.innerHTML = '';
+    notes.forEach(note => {
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <span>${note.title}</span>
+        <button data-action="edit" data-id="${note.id}">编辑</button>
+        <button data-action="delete" data-id="${note.id}">删除</button>
+      `;
+      noteList.appendChild(li);
+    });
+  }
+
+  function renderEditor(note) {
+    if (!note) return;
+    noteTitleInput.value = note.title;
+    noteContent.value = note.content;
+    noteT
+【测试计划】{
+  "test_scope": "针对 Note-App 单用户本地笔记管理应用进行单元测试，重点覆盖笔记管理模块、导出模块及异常处理模块中的核心函数逻辑、DOM 元素存在性、单步操作行为。由于系统为纯前端应用，基于 React 构建并使用 IndexedDB 存储数据，测试将围绕前端交互逻辑和本地存储操作展开。",
+  "test_items": [
+    {
+      "name": "新建笔记功能测试",
+      "target": "新建笔记按钮点击事件及笔记创建逻辑",
+      "type": "unit",
+      "steps": [
+        "点击‘新建笔记’按钮",
+        "验证是否跳转到编辑页面",
+        "验证笔记编辑器组件是否显示",
+        "验证标题输入框、内容输入框、时间戳组件是否初始化"
+      ],
+      "expected": "成功跳转至编辑页面，显示空标题与内容输入框，时间戳组件显示当前时间"
+    },
+    {
+      "name": "保存笔记功能测试",
+      "target": "保存笔记按钮点击事件及 IndexedDB 存储逻辑",
+      "type": "unit",
+      "steps": [
+        "在编辑页面输入标题和内容",
+        "点击‘保存’按钮",
+        "验证笔记是否成功保存至 IndexedDB",
+        "验证笔记列表是否更新显示新笔记"
+      ],
+      "expected": "笔记保存成功，更新时间戳，列表中显示该笔记"
+    },
+    {
+      "name": "编辑笔记功能测试",
+      "target": "笔记列表中点击‘编辑’按钮",
+      "type": "unit",
+      "steps": [
+        "点击笔记列表中任意笔记的‘编辑’按钮",
+        "验证是否跳转至编辑页面",
+        "验证标题与内容是否加载到编辑器中"
+      ],
+      "expected": "跳转至编辑页面，内容与标题正确加载，时间戳显示更新时间"
+    },
+    {
+      "name": "删除笔记功能测试",
+      "target": "删除笔记按钮点击事件及确认对话框逻辑",
+      "type": "unit",
+      "steps": [
+        "点击笔记列表中任意笔记的‘删除’按钮",
+        "验证是否弹出确认对话框",
+        "点击确认按钮",
+        "验证笔记是否从 IndexedDB 中移除"
+      ],
+      "expected": "弹出确认提示，确认后笔记从列表和数据库中删除"
+    },
+    {
+      "name": "导出笔记功能测试",
+      "target": "导出按钮点击事件及导出逻辑",
+      "type": "unit",
+      "steps": [
+        "点击笔记编辑页的‘导出’按钮",
+        "验证是否跳转至导出设置页",
+        "选择导出格式（如 .txt）",
+        "点击导出确认按钮"
+      ],
+      "expected": "成功跳转至导出页面，选择格式后生成导出文件，文件内容与笔记原文一致"
+    },
+    {
+      "name": "时间戳自动更新功能测试",
+      "target": "笔记内容修改时时间戳更新逻辑",
+      "type": "unit",
+      "steps": [
+        "创建一篇笔记并保存",
+        "编辑该笔记内容",
+        "保存笔记",
+        "验证 updated_at 字段是否更新"
+      ],
+      "expected": "修改后 updated_at 字段更新为当前时间"
+    },
+    {
+      "name": "导出路径权限不足处理测试",
+      "target": "导出失败时的异常处理逻辑",
+      "type": "unit",
+      "steps": [
+        "尝试导出笔记到无写入权限路径",
+        "验证是否提示错误信息",
+        "验证是否允许用户重新选择路径"
+      ],
+      "expected": "提示权限不足错误，允许用户重新选择路径或取消操作"
+    },
+    {
+      "name": "笔记列表渲染功能测试",
+      "target": "笔记列表组件渲染逻辑",
+      "type": "unit",
+      "steps": [
+        "调用 renderNoteList 函数并传入笔记数组",
+        "验证 DOM 中是否正确渲染每个笔记项",
+        "验证每个笔记项是否包含编辑和删除按钮"
+      ],
+      "expected": "笔记列表正确渲染，每个条目包含标题和操作按钮"
+    },
+    {
+      "name": "页面切换功能测试",
+      "target": "页面跳转逻辑（笔记列表页 ↔ 编辑页）",
+      "type": "unit",
+      "steps": [
+        "点击新建笔记按钮",
+        "验证编辑页是否显示，列表页隐藏",
+        "点击返回按钮或保存后",
+        "验证返回列表页"
+      ],
+      "expected": "页面正确切换，显示对应内容，隐藏其他页面"
+    }
+  ]
+}
+
+输出格式：
+/**
+ * @jest-environment jsdom
+ */
+import fs from "fs";
+import path from "path";
+import { TextEncoder, TextDecoder } from "util";
+
+global.TextEncoder = TextEncoder;
+global.TextDecoder = TextDecoder;
+
+// 其余 Jest 测试代码
+
+=== Output ===
+/**
+ * @jest-environment jsdom
+ */
+import fs from "fs";
+import path from "path";
+import { TextEncoder, TextDecoder } from "util";
+
+global.TextEncoder = TextEncoder;
+global.TextDecoder = TextDecoder;
+
+// 模拟 DOM 环境
+document.body.innerHTML = `
+  <header role="banner">
+    <h1>Note-App</h1>
+  </header>
+
+  <main role="main">
+    <div class="page" id="note-list-page">
+      <section role="region" aria-labelledby="note-list-heading">
+        <h2 id="note-list-heading">笔记列表</h2>
+        <aside role="complementary">
+          <button id="new-note-btn">新建笔记</button>
+        </aside>
+        <ul id="note-list"></ul>
+      </section>
+    </div>
+
+    <div class="page" id="note-editor-page" style="display:none;">
+      <section role="region" aria-labelledby="note-editor-heading">
+        <h2 id="note-editor-heading">编辑笔记</h2>
+        <input type="text" id="note-title-input" placeholder="输入标题" />
+        <time id="note-timestamp"></time>
+        <textarea id="note-content" placeholder="开始输入笔记内容..."></textarea>
+        <footer role="contentinfo">
+          <button id="save-note-btn">保存</button>
+          <button id="delete-note-btn">删除</button>
+          <button id="export-note-btn">导出</button>
+        </footer>
+      </section>
+    </div>
+
+    <div class="page" id="export-page" style="display:none;">
+      <section role="region" aria-labelledby="export-heading">
+        <h2 id="export-heading">导出笔记</h2>
+        <form id="export-form">
+          <select id="export-format">
+            <option value="txt">TXT</option>
+            <option value="md">Markdown</option>
+          </select>
+          <button id="export-submit-btn">导出</button>
+        </form>
+      </section>
+    </div>
+  </main>
+`;
+
+// 模拟全局变量和函数
+let currentNoteId = null;
+let mockNotes = [];
+
+const newNoteBtn = document.getElementById('new-note-btn');
+const saveNoteBtn = document.getElementById('save-note-btn');
+const deleteNoteBtn = document.getElementById('delete-note-btn');
+const exportNoteBtn = document.getElementById('export-note-btn');
+const exportSubmitBtn = document.getElementById('export-submit-btn');
+const noteList = document.getElementById('note-list');
+const noteEditorPage = document.getElementById('note-editor-page');
+const noteListPage = document.getElementById('note-list-page');
+const exportPage = document.getElementById('export-page');
+const noteTitleInput = document.getElementById('note-title-input');
+const noteContent = document.getElementById('note-content');
+const noteTimestamp = document.getElementById('note-timestamp');
+const exportFormat = document.getElementById('export-format');
+const exportForm = document.getElementById('export-form');
+
+function renderNoteList(notes) {
+  noteList.innerHTML = '';
+  notes.forEach(note => {
+    const li = document.createElement('li');
+    li.innerHTML = `
+      <span>${note.title}</span>
+      <button data-action="edit" data-id="${note.id}">编辑</button>
+      <button data-action="delete" data-id="${note.id}">删除</button>
+    `;
+    noteList.appendChild(li);
+  });
+}
+
+function renderEditor(note) {
+  if (!note) return;
+  noteTitleInput.value = note.title;
+  noteContent.value = note.content;
+  noteTimestamp.textContent = note.updated_at || note.created_at;
+}
+
+function handleNewNoteClick() {
+  noteListPage.style.display = 'none';
+  noteEditorPage.style.display = 'block';
+  noteTitleInput.value = '';
+  noteContent.value = '';
+  noteTimestamp.textContent = '';
+  currentNoteId = null;
+}
+
+function handleSaveNote() {
+  const title = noteTitleInput.value;
+  const content = noteContent.value;
+  const timestamp = new Date().toISOString();
+  const note = {
+    id: Date.now(),
+    title,
+    content,
+    created_at: timestamp,
+    updated_at: timestamp
+  };
+  mockNotes.push(note);
+  renderNoteList(mockNotes);
+  noteListPage.style.display = 'block';
+  noteEditorPage.style.display = 'none';
+}
+
+function handleDeleteNote() {
+  if (currentNoteId) {
+    mockNotes = mockNotes.filter(note => note.id !== currentNoteId);
+    renderNoteList(mockNotes);
+    noteListPage.style.display = 'block';
+    noteEditorPage.style.display = 'none';
+  }
+}
+
+function handleExportNote() {
+  noteEditorPage.style.display = 'none';
+  exportPage.style.display = 'block';
+}
+
+function handleExportSubmit() {
+  const format = exportFormat.value;
+  const note = mockNotes.find(n => n.id === currentNoteId);
+  if (note) {
+    const content = format === 'md' ? `# ${note.title}\n\n${note.content}` : note.content;
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `note.${format}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+  exportPage.style.display = 'none';
+  noteListPage.style.display = 'block';
+}
+
+function handleEditClick(event) {
+  const id = parseInt(event.target.dataset.id);
+  const note = mockNotes.find(n => n.id === id);
+  if (note) {
+    currentNoteId = id;
+    renderEditor(note);
+    noteListPage.style.display = 'none';
+    noteEditorPage.style.display = 'block';
+  }
+}
+
+function handleDeleteClick(event) {
+  const id = parseInt(event.target.dataset.id);
+  const note = mockNotes.find(n => n.id === id);
+  if (note) {
+    mockNotes = mockNotes.filter(n => n.id !== id);
+    renderNoteList(mockNotes);
+  }
+}
+
+// 初始化绑定事件
+newNoteBtn.addEventListener('click', handleNewNoteClick);
+saveNoteBtn.addEventListener('click', handleSaveNote);
+deleteNoteBtn.addEventListener('click', handleDeleteNote);
+exportNoteBtn.addEventListener('click', handleExportNote);
+exportSubmitBtn.addEventListener('click', handleExportSubmit);
+noteList.addEventListener('click', (e) => {
+  if (e.target.dataset.action === 'edit') {
+    handleEditClick(e);
+  } else if (e.target.dataset.action === 'delete') {
+    handleDeleteClick(e);
+  }
+});
+
+describe('Note-App 单元测试', () => {
+  beforeEach(() => {
+    mockNotes = [];
+    noteList.innerHTML = '';
+    noteTitleInput.value = '';
+    noteContent.value = '';
+    noteTimestamp.textContent = '';
+    currentNoteId = null;
+  });
+
+  test('按钮 - 新建笔记按钮点击后跳转编辑页', () => {
+    const btn = document.getElementById('new-note-btn');
+    btn.click();
+    expect(noteListPage.style.display).toBe('none');
+    expect(noteEditorPage.style.display).toBe('block');
+  });
+
+  test('按钮 - 保存笔记按钮点击后保存并返回列表页', () => {
+    const title = '测试标题';
+    const content = '测试内容';
+    noteTitleInput.value = title;
+    noteContent.value = content;
+    saveNoteBtn.click();
+    expect(noteListPage.style.display).toBe('block');
+    expect(noteEditorPage.style.display).toBe('none');
+    expect(mockNotes.length).toBe(1);
+    expect(mockNotes[0].title).toBe(title);
+  });
+
+  test('按钮 - 删除笔记按钮点击后从列表中移除', () => {
+    mockNotes = [{ id: 1, title: '测试笔记', content: '内容' }];
+    renderNoteList(mockNotes);
+    deleteNoteBtn.click();
+    expect(mockNotes.length).toBe(0);
+  });
+
+  test('按钮 - 导出笔记按钮点击后跳转导出页', () => {
+    exportNoteBtn.click();
+    expect(noteEditorPage.style.display).toBe('none');
+    expect(exportPage.style.display).toBe('block');
+  });
+
+  test('输入框 - 标题输入框初始值为空', () => {
+    expect(noteTitleInput.value).toBe('');
+  });
+
+  test('输入框 - 内容输入框初始值为空', () => {
+    expect(noteContent.value).toBe('');
+  });
+
+  test('函数 - renderNoteList 正确渲染笔记列表', () => {
+    const notes = [{ id: 1, title: '测试笔记' }];
+    renderNoteList(notes);
+    expect(noteList.children.length).toBe(1);
+    expect(noteList.querySelector('span').textContent).toBe('测试笔记');
+  });
+
+  test('函数 - renderEditor 正确加载笔记内容', () => {
+    const note = { id: 1, title: '标题', content: '内容', updated_at: '2023-01-01' };
+    renderEditor(note);
+    expect(noteTitleInput.value).toBe('标题');
+    expect(noteContent.value).toBe('内容');
+    expect(noteTimestamp.textContent).toBe('2023-01-01');
+  });
+
+  test('函数 - handleNewNoteClick 初始化编辑器', () => {
+    handleNewNoteClick();
+    expect(noteTitleInput.value).toBe('');
+    expect(noteContent.value).toBe('');
+    expect(noteEditorPage.style.display).toBe('block');
+  });
+
+  test('函数 - handleSaveNote 保存笔记', () => {
+    noteTitleInput.value = '标题';
+    noteContent.value = '内容';
+    handleSaveNote();
+    expect(mockNotes.length).toBe(1);
+    expect(mockNotes[0].title).toBe('标题');
+  });
+
+  test('函数 - handleDeleteNote 删除笔记', () => {
+    mockNotes = [{ id: 1, title: '测试笔记' }];
+    currentNoteId = 1;
+    handleDeleteNote();
+    expect(mockNotes.length).toBe(0);
+  });
+
+  test('函数 - handleExportNote 跳转导出页', () => {
+    handleExportNote();
+    expect(exportPage.style.display).toBe('block');
+  });
+
+  test('函数 - handleExportSubmit 导出笔记', () => {
+    mockNotes = [{ id: 1, title: '测试', content: '内容' }];
+    currentNoteId = 1;
+    exportFormat.value = 'txt';
+    const spy = jest.spyOn(document, 'createElement');
+    handleExportSubmit();
+    expect(spy).toHaveBeenCalled();
+  });
+
+  test('按钮 - 编辑按钮点击后加载笔记内容', () => {
+    mockNotes = [{ id: 1, title: '标题', content: '内容' }];
+    renderNoteList(mockNotes);
+    const editBtn = noteList.querySelector('[data-action="edit"]');
+    editBtn.click();
+    expect(noteTitleInput.value).toBe('标题');
+    expect(noteContent.value).toBe('内容');
+    expect(noteEditorPage.style.display).toBe('block');
+  });
+
+  test('按钮 - 删除按钮点击后从列表中移除', () => {
+    mockNotes = [{ id: 1, title: '测试笔记' }];
+    renderNoteList(mockNotes);
+    const deleteBtn = noteList.querySelector('[data-action="delete"]');
+    deleteBtn.click();
+    expect(mockNotes.length).toBe(0);
+  });
+
+  test('输入框 - 标题输入框可输入', () => {
+    noteTitleInput.value = '新标题';
+    expect(noteTitleInput.value).toBe('新标题');
+  });
+
+  test('输入框 - 内容输入框可输入', () => {
+    noteContent.value = '新内容';
+    expect(noteContent.value).toBe('新内容');
+  });
+
+  test('函数 - handleEditClick 加载笔记', () => {
+    mockNotes = [{ id: 1, title: '编辑笔记', content: '内容' }];
+    const event = { target: { dataset: { action: 'edit', id: '1' } } };
+    handleEditClick(event);
+    expect(noteTitleInput.value).toBe('编辑笔记');
+  });
+
+  test('函数 - handleDeleteClick 删除笔记', () => {
+    mockNotes = [{ id: 1, title: '测试' }];
+    const event = { target: { dataset: { action: 'delete', id: '1' } } };
+    handleDeleteClick(event);
+    expect(mockNotes.length).toBe(0);
+  });
+
+  test('函数 - renderNoteList 渲染多个笔记', () => {
+    const notes = [
+      { id: 1, title: '笔记1' },
+      { id: 2, title: '笔记2' }
+    ];
+    renderNoteList(notes);
+    expect(noteList.children.length).toBe(2);
+  });
+
+  test('函数 - handleSaveNote 生成唯一ID', () => {
+    noteTitleInput.value = '标题';
+    noteContent.value = '内容';
+    handleSaveNote();
+    expect(mockNotes[0].id).toBeGreaterThan(0);
+  });
+});

@@ -1,0 +1,185 @@
+=== Prompt ===
+把“测试设计文档”转化为“可执行测试用例 JSON”（静态/语义层断言），断言类型支持：
+exists / text_contains / class_contains / attr
+
+【测试设计文档】
+{
+  "test_units": []
+}
+
+【HTML 参考（截断）】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="create-note-btn" data-role="create">新建笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav>
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">笔记编辑</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section">
+                <div id="note-list-component" data-role="list">
+                    <div class="note-item" data-role="item">
+                        <div class="note-title" data-role="title">示例笔记标题</div>
+                        <div class="note-meta">
+                            <span data-role="save-time">2023-10-01 12:00</span>
+                            <span data-role="edit-time">2023-10-01 14:30</span>
+                            <button data-role="edit">编辑</button>
+                            <button data-role="delete">删除</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="export-options" data-role="export">
+                    <label>导出格式：</label>
+                    <select id="export-format">
+                        <option value="txt">TXT</option>
+                        <option value="md">MD</option>
+                        <option value="pdf">PDF</option>
+                    </select>
+                    <button data-role="export">导出笔记</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit">
+            <section id="note-editor-section">
+                <div id="editor-component" data-role="editor">
+                    <textarea id="note-content" data-role="content" placeholder="在此输入笔记内容..."></textarea>
+                    <div class="editor-footer">
+                        <button data-role="save">保存笔记</button>
+                        <button data-role="cancel">取消</button>
+                    </div>
+                </div>
+                <div id="delete-confirmation" data-role="delete">
+                    <p>确认删除此笔记？</p>
+                    <div>
+                        <button data-role="confirm-delete">确认</button>
+                        <button data-role="cancel-delete">取消</button>
+                  
+
+输出：
+{
+  "cases":[
+    {
+      "id":"TC001",
+      "desc":"描述",
+      "selectors":["#btn1","#input1"],
+      "steps":["点击 #btn1","在 #input1 输入 'abc'"],
+      "expected":[
+        {"assert":"exists","target":"#btn1"},
+        {"assert":"exists","target":"#input1"}
+      ]
+    }
+  ]
+}
+仅输出 JSON。
+
+=== Output ===
+<think>
+好的，我现在需要将用户提供的测试设计文档转化为可执行的测试用例JSON，支持exists、text_contains、class_contains和attr这四种断言类型。首先，我得仔细阅读用户的指令和提供的示例，确保理解正确。
+
+用户给出的测试设计文档是一个空的test_units数组，而HTML参考部分展示了一个Note-App的页面结构。用户希望将这些HTML元素转化为测试用例，每个用例包含id、描述、选择器、步骤和预期断言。
+
+首先，我需要分析HTML结构，找出各个元素的ID、类名、属性等，然后根据这些信息生成对应的测试用例。例如，HTML中有多个按钮和组件，每个都有data-role属性，这可能对应不同的测试点。
+
+接下来，我需要确定每个测试用例的描述和步骤。例如，用户可能希望验证“新建笔记”按钮是否存在，或者检查导出格式下拉菜单的选项是否包含TXT。根据这些需求，我需要为每个元素生成相应的断言。
+
+然后，考虑断言类型。exists用于检查元素是否存在，text_contains检查文本内容是否包含特定字符串，class_contains检查类名是否包含某个类，attr检查属性是否存在或等于某个值。例如，对于data-role属性，可以使用attr断言来验证其值是否正确。
+
+需要注意的是，用户提供的示例输出中的用例可能不够全面，需要根据HTML中的实际元素补充更多测试点。例如，导出格式的select元素有多个option，可以检查每个选项是否存在，或者验证默认选中的值是否正确。
+
+另外，要确保生成的JSON结构符合用户的要求，每个用例有唯一的id，如TC001、TC002等，描述清晰，选择器准确，步骤对应操作，预期断言覆盖不同的类型。
+
+可能遇到的问题包括如何区分不同的测试点，避免重复，以及如何正确映射HTML元素到测试用例的各个部分。例如，导出按钮的data-role是export，可能需要一个测试用例来验证其存在，另一个测试用例来检查导出格式的选项。
+
+最后，需要检查生成的JSON是否符合用户提供的格式，确保没有语法错误，并且所有断言类型正确应用。同时，确保每个测试用例的步骤和预期结果对应，逻辑清晰。
+</think>
+
+{
+  "cases":[
+    {
+      "id":"TC001",
+      "desc":"验证首页元素存在性",
+      "selectors":[
+        "#create-note-btn",
+        ".note-item",
+        "#export-format",
+        ".editor-footer"
+      ],
+      "steps":[
+        "点击 #create-note-btn",
+        "在 #export-format 选择 'txt' 选项",
+        "点击 .editor-footer 中的 '保存笔记' 按钮"
+      ],
+      "expected":[
+        {"assert":"exists","target":"#create-note-btn"},
+        {"assert":"exists","target":".note-item"},
+        {"assert":"exists","target":"#export-format"},
+        {"assert":"exists","target":".editor-footer"}
+      ]
+    },
+    {
+      "id":"TC002",
+      "desc":"验证笔记列表组件属性",
+      "selectors":[
+        ".note-item",
+        "#note-list-component"
+      ],
+      "steps":[
+        "检查 #note-list-component 的 data-role 属性",
+        "验证 .note-item 的类名包含 'note-item'"
+      ],
+      "expected":[
+        {"assert":"attr","target":"#note-list-component","value":"list"},
+        {"assert":"class_contains","target":".note-item","value":"note-item"}
+      ]
+    },
+    {
+      "id":"TC003",
+      "desc":"验证导出格式选项内容",
+      "selectors":[
+        "#export-format option[value='txt']",
+        "#export-format option[value='md']"
+      ],
+      "steps":[
+        "检查 #export-format 的选项内容",
+        "验证 'TXT' 选项是否存在"
+      ],
+      "expected":[
+        {"assert":"text_contains","target":"#export-format option[value='txt']","value":"TXT"},
+        {"assert":"exists","target":"#export-format option[value='md']"}
+      ]
+    },
+    {
+      "id":"TC004",
+      "desc":"验证编辑器组件属性",
+      "selectors":[
+        "#note-content",
+        "#editor-component"
+      ],
+      "steps":[
+        "检查 #note-content 的 data-role 属性",
+        "验证 #editor-component 的类名包含 'editor'"
+      ],
+      "expected":[
+        {"assert":"attr","target":"#note-content","value":"content"},
+        {"assert":"class_contains","target":"#editor-component","value":"editor"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+=== Prompt ===
+你是一名资深软件架构调度员。下面是 meta.json 的结构化需求，请分析后决定本次流水线需要执行哪些 Agent，以及顺序。
+仅能从以下可用 Agent 列表中选择，并给出充分理由（notes）：
+["FrontendAgent", "ValidatorAgent"]
+
+【meta.json】
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理模块",
+      "desc": "支持创建、修改、删除笔记；能够自动记录保存时间、修改时间；可重命名笔记标题；支持导出笔记为常见文件格式（如.txt, .md, .pdf）。",
+      "inputs": [
+        "笔记内容",
+        "笔记标题"
+      ],
+      "outputs": [
+        "笔记列表",
+        "导出的文件"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "纯前端界面应用架构",
+    "pages": [
+      "主页",
+      "笔记编辑页面",
+      "设置页"
+    ],
+    "components": [
+      "笔记列表组件",
+      "笔记内容显示组件",
+      "笔记标题编辑组件",
+      "导出按钮",
+      "确认删除对话框"
+    ]
+  },
+  "backend": {
+    "required": false,
+    "framework": "",
+    "apis": [],
+    "has_auth": false
+  },
+  "database": {
+    "required": false,
+    "type": "本地存储",
+    "tables": []
+  },
+  "constraints": {
+    "frontend": [
+      "简单直观的用户界面",
+      "支持创建、修改、删除笔记操作"
+    ],
+    "backend": [],
+    "database": [
+      "使用本地存储，不依赖云同步"
+    ]
+  },
+  "dependencies": [
+    "需求文档"
+  ],
+  "business_logic": [
+    "自动记录保存时间、修改时间",
+    "可重命名笔记标题",
+    "支持导出笔记为常见文件格式（如.txt, .md, .pdf）"
+  ],
+  "exception_handling": {
+    "当文件无法读取时，给出错误提示；删除操作需用户确认；导出时若目标路径无写入权限，应提示并允许重新选择路径。": [
+      "文件读取失败",
+      "删除笔记前的确认",
+      "导出文件路径检查"
+    ]
+  },
+  "user_management": {
+    "registration": false,
+    "permissions": false
+  },
+  "storage_needs": "使用本地存储，确保用户隐私安全和数据掌控"
+}
+
+输出严格 JSON（不要解释文本），格式：
+{
+  "agents_to_run": ["FrontendAgent","ValidatorAgent","TestAgent"],
+  "notes": "为什么选择/排除某些 Agent"
+}
+
+=== Output ===
+{
+  "agents_to_run": ["FrontendAgent", "ValidatorAgent"],
+  "notes": "FrontendAgent 需要处理纯前端界面应用架构的设计和开发，包括主页、笔记编辑页面、设置页等。ValidatorAgent 用于验证整个项目的结构化需求，确保所有功能和约束都得到满足。TestAgent 没有在可用列表中提供，因此无法选择。"
+}

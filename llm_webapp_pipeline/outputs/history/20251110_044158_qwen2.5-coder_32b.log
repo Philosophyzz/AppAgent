@@ -1,0 +1,86 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理模块: 负责创建、修改、删除和管理个人笔记内容。
+
+【页面组件建议】
+[
+  "笔记列表组件",
+  "笔记编辑器组件",
+  "时间戳组件",
+  "文件导出组件"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 确保所有外部文件（如 CSS、JS）正确引用，且路径正确：
+   - 如 <script src="app.js"></script> 和 <link rel="stylesheet" href="style.css" />。
+3. 所有交互元素必须添加唯一 id 和 data-role 属性。
+4. 禁止使用内联事件（如 onclick），不包含 JS 逻辑。
+5. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+【其他要求】
+1. 引用外部资源时，请确保文件路径正确，且能够被访问。
+2. 检查 HTML 是否缺少必要的元素或文件引用。
+
+=== Output ===
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <ul>
+                <li><a href="#notes-list">笔记列表</a></li>
+                <li><a href="#note-editor">编辑笔记</a></li>
+                <li><a href="#" id="export-notes" data-role="file-export">导出笔记</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="notes-list" aria-labelledby="list-title">
+            <h2 id="list-title">笔记列表</h2>
+            <ul id="note-items" data-role="notes-list">
+                <!-- 笔记项将通过 JavaScript 动态生成 -->
+            </ul>
+        </section>
+
+        <section id="note-editor" aria-labelledby="editor-title">
+            <h2 id="editor-title">笔记编辑器</h2>
+            <form id="note-form" data-role="note-form">
+                <label for="note-title">标题:</label>
+                <input type="text" id="note-title" name="title" required>
+                
+                <label for="note-content">内容:</label>
+                <textarea id="note-content" name="content" rows="10" required></textarea>
+
+                <button type="submit" id="save-note" data-role="save-note">保存笔记</button>
+            </form>
+        </section>
+
+        <aside id="timestamp" aria-labelledby="time-title">
+            <h3 id="time-title">时间戳</h3>
+            <p id="current-time" data-role="timestamp"></p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Note-App. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+```

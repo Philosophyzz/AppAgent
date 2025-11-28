@@ -1,0 +1,324 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header" data-role="header">
+    <h1 id="app-title">Note-App</h1>
+    <button id="export-button" data-role="export-trigger">导出笔记</button>
+  </header>
+
+  <main class="app-content">
+    <aside class="note-list-container" id="note-list-container" data-role="note-list">
+      <h2>笔记列表</h2>
+      <ul id="note-list" data-role="note-list-items"></ul>
+    </aside>
+
+    <section class="editor-container" id="editor-container" data-role="editor">
+      <input type="text" id="note-title" data-role="note-title" placeholder="输入笔记标题" />
+      <div class="timestamp" id="timestamps" data-role="timestamps">
+        <span id="created-time" data-role="created-time"></span>
+        <span id="modified-time" data-role="modified-time"></span>
+      </div>
+      <div id="editor" data-role="editor-content" contenteditable="true"></div>
+    </section>
+  </main>
+
+  <div class="export-menu" id="export-options" data-role="export-menu">
+    <h3>选择导出格式</h3>
+    <ul>
+      <li><button id="export-txt" data-role="export-txt">导出为 .txt</button></li>
+      <li><button id="export-md" data-role="export-md">导出为 .md</button></li>
+      <li><button id="export-pdf" data-role="export-pdf">导出为 .pdf</button></li>
+    </ul>
+  </div>
+
+  <div class="modal" id="error-modal" data-role="error-modal">
+    <div class="modal-content">
+      <span id="modal-close" data-role="modal-close">&times;</span>
+      <h2 id="modal-title" data-role="modal-title">错误提示</h2>
+      <p id="modal-message" data-role="modal-message"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+=== Output ===
+```css
+:root {
+  --bg: #f9f9f9;
+  --accent: #6c7ae0;
+  --text: #333;
+  --border: #ddd;
+  --shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-header {
+  padding: 1.5rem 2rem;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  flex: 1 1 100%;
+}
+
+.app-header button {
+  padding: 0.6rem 1.2rem;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.app-header button:hover {
+  background: #5a67d8;
+}
+
+.app-header button:active {
+  transform: scale(0.98);
+}
+
+.app-content {
+  display: flex;
+  flex: 1;
+  padding: 2rem;
+  gap: 2rem;
+  background: #f0f0f0;
+}
+
+.note-list-container {
+  flex: 1 1 250px;
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  min-width: 220px;
+}
+
+.note-list-container h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.note-list-container ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.note-list-container ul li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.note-list-container ul li:last-child {
+  border-bottom: none;
+}
+
+.editor-container {
+  flex: 2 1 400px;
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  position: relative;
+  min-width: 300px;
+}
+
+.editor-container input[type="text"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 1.25rem;
+  outline: none;
+}
+
+.editor-container input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(108, 122, 224, 0.2);
+}
+
+.timestamp {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+#editor {
+  width: 100%;
+  min-height: 300px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem;
+  outline: none;
+  background: #fffaf5;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.export-menu {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.export-menu.active {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.export-menu h3 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.export-menu button {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: #e6e6e6;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.export-menu button:hover {
+  background: #d9d9d9;
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.modal.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  max-width: 90%;
+  width: 400px;
+  position: relative;
+  box-shadow: var(--shadow);
+}
+
+.modal-content h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.modal-content p {
+  margin: 0;
+  font-size: 1rem;
+  color: #555;
+}
+
+.modal-content #modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #999;
+  transition: color 0.2s;
+}
+
+.modal-content #modal-close:hover {
+  color: #333;
+}
+
+@media (max-width: 600px) {
+  .app-content {
+    flex-direction: column;
+    padding: 1rem;
+  }
+
+  .note-list-container, .editor-container {
+    flex: 1 1 100%;
+    min-width: 100%;
+  }
+
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .app-header button {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+}
+
+button:hover, button:active, input:focus, #editor:focus {
+  outline: none;
+}
+```

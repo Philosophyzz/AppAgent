@@ -1,0 +1,37 @@
+[
+  {
+    "test_case": "app_name",
+    "result": false,
+    "status": "Failed"
+  },
+  {
+    "test_case": "modules",
+    "result": false,
+    "status": "Failed"
+  },
+  {
+    "test_case": "frontend",
+    "result": true,
+    "status": "Passed"
+  },
+  {
+    "test_case": "backend",
+    "result": false,
+    "status": "Failed"
+  },
+  {
+    "test_case": "database",
+    "result": false,
+    "status": "Failed"
+  },
+  {
+    "test_case": "constraints",
+    "result": false,
+    "status": "Failed"
+  },
+  {
+    "test_case": "dependencies",
+    "result": false,
+    "status": "Failed"
+  }
+]

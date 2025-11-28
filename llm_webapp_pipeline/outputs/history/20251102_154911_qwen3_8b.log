@@ -1,0 +1,307 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="create-note-btn" data-role="create">新建笔记</button>
+            <button id="export-all-btn" data-role="export">导出所有笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav>
+            <button data-page="note-list">笔记列表</button>
+            <button data-page="note-edit">编辑笔记</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section>
+                <h2>我的笔记</h2>
+                <div id="note-list" class="note-list">
+                    <!-- 笔记项将动态渲染 -->
+                    <div class="note-item" data-id="note-1">
+                        <div class="note-header">
+                            <span class="note-title" data-role="rename">示例笔记</span>
+                            <span class="note-meta">最后修改：2023-10-05</span>
+                        </div>
+                        <div class="note-actions">
+                            <button data-role="edit" data-note-id="note-1">编辑</button>
+                            <button data-role="delete" data-note-id="note-1">删除</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit">
+            <section>
+                <h2>编辑笔记</h2>
+                <div class="editor">
+                    <textarea id="note-content" data-role="edit" placeholder="在此输入笔记内容..."></textarea>
+                </div>
+                <div class="action-bar">
+                    <button id="save-note-btn" data-role="save">保存笔记</button>
+                    <button id="export-note-btn" data
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，根据他们提供的HTML结构。首先，我要仔细阅读用户的需求，确保不遗漏任何要点。
+
+用户的目标有六个要点：通用风格、柔和色系、响应式布局、CSS变量、统一按钮和输入框样式，以及不输出解释或Markdown，只输出CSS。我需要逐一满足这些要求。
+
+首先，通用风格意味着不能依赖具体应用场景，所以样式应该适用于大多数页面元素，比如按钮、输入框、容器等。柔和色系的话，可能需要使用浅色背景和柔和的 accent 颜色，比如淡蓝或浅紫。然后，响应式布局需要在宽度小于600px时堆叠元素，可能需要使用媒体查询来调整布局，比如将aside变成块级元素并放在main旁边，或者在小屏幕上堆叠。
+
+接下来是CSS变量，用户要求使用--bg、--accent、--text来定义主题。我需要在:root中定义这些变量，并在样式中使用它们，这样方便主题切换。比如背景色用--bg，按钮的accent颜色用--accent，文字颜色用--text。
+
+然后，统一按钮、输入框和区域容器的风格。按钮需要有悬停和激活状态，输入框和textarea要有统一的边框和聚焦效果，区域容器可能需要有内边距和阴影效果。
+
+响应式布局方面，当屏幕宽度小于600px时，aside应该堆叠在main旁边，或者调整为垂直排列。可能需要使用flex布局，设置main和aside的flex-direction为column，在小屏幕上调整。
+
+现在，我需要检查用户提供的HTML结构。header、aside、main的结构，以及内部的按钮、导航、文本区域等元素。确保所有元素都应用了统一的样式。
+
+可能需要为按钮设置padding、圆角、背景色和hover效果。输入框和textarea需要有边框、内边距，以及聚焦时的边框变化。区域容器可能需要有背景色、内边距和阴影。
+
+在媒体查询中，当屏幕宽度小于600px时，调整aside的位置，可能使用flex-wrap或者改变布局方式，让aside和main堆叠。同时，导航按钮可能需要调整为块级元素，或者改变排列方式。
+
+还要注意字体和间距的统一，使用rem或em单位，确保可读性和响应性。颜色方面，使用定义的CSS变量，确保整体风格一致。
+
+最后，确保不输出任何解释或注释，只输出CSS代码。需要检查是否有遗漏的元素，比如按钮的active状态，输入框的placeholder样式，以及各个容器的布局。
+
+现在，把这些思考整合成一个符合用户要求的CSS代码，确保所有要点都被覆盖，并且结构清晰，样式统一。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #1a202c;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+nav button:hover {
+    background-color: #5a5fcf;
+}
+
+aside {
+    width: 200px;
+    background-color: #ffffff;
+    padding: 1rem;
+    box-shadow: 2px 0 4px rgba(0,0,0,0.1);
+}
+
+aside nav button {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 0.75rem;
+    border-radius: 4px;
+    background-color: var(--bg);
+    color: var(--text);
+    border: 1px solid #e0e0e0;
+    transition: all 0.2s;
+}
+
+aside nav button:hover {
+    background-color: #f0f4fa;
+    border-color: var(--accent);
+}
+
+main {
+    flex: 1;
+    padding: 1rem;
+    overflow: auto;
+}
+
+.page {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.page:target {
+    display: block;
+}
+
+section {
+    margin-bottom: 2rem;
+}
+
+.note-list {
+    display: grid;
+    gap: 1rem;
+}
+
+.note-item {
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.note-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: #f0f4fa;
+}
+
+.note-title {
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.note-title:hover {
+    color: var(--accent);
+}
+
+.note-meta {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.note-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.5rem 1rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+.note-actions button {
+    margin-left: 0.5rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    background-color: transparent;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.note-actions button:hover {
+    background-color: #f0f4fa;
+}
+
+.editor textarea {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    resize: vertical;
+    min-height: 200px;
+    background-color: #f9fbff;
+    color: var(--text);
+    transition: border-color 0.2s;
+}
+
+.editor textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+.action-bar {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+}
+
+.action-bar button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.action-bar button:hover {
+    background-color: #5a5fcf;
+}
+
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
+        order: 1;
+        margin-top: 1rem;
+    }
+
+    main {
+        margin-top: 0;
+    }
+
+    nav button {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

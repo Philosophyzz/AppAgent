@@ -1,0 +1,247 @@
+=== Prompt ===
+将下述“代码功能解读”转化为“测试设计文档”（JSON），覆盖正向/逆向/边界场景。
+
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "操作",
+      "actions": [
+        {
+          "name": "创建新笔记",
+          "trigger": "#new-note-btn[data-role=create]",
+          "effect": "触发新建笔记功能"
+        },
+        {
+          "name": "导出笔记",
+          "trigger": "#export-btn[data-role=export]",
+          "effect": "触发导出笔记功能"
+        }
+      ]
+    },
+    {
+      "name": "导航",
+      "actions": [
+        {
+          "name": "切换笔记列表页",
+          "trigger": "#list-page-btn[data-page=note-list]",
+          "effect": "切换到笔记列表页面"
+        },
+        {
+          "name": "切换编辑页",
+          "trigger": "#edit-page-btn[data-page=note-edit]",
+          "effect": "切换到编辑笔记页面"
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "pages": [
+      "note-list",
+      "note-edit"
+    ],
+    "components": [
+      "header",
+      "nav",
+      "aside",
+      "button",
+      "toast"
+    ]
+  }
+}
+
+输出：
+{
+  "test_units": [
+    {
+      "module": "<string>",
+      "scenarios": [
+        {
+          "name": "<string>",
+          "preconditions": ["<string>"],
+          "steps": ["<点击 #id>", "<输入 ...>"],
+          "expected": ["<元素存在>", "<文本包含>"]
+        }
+      ]
+    }
+  ]
+}
+仅输出 JSON。
+
+=== Output ===
+<think>
+好的，我现在需要把用户提供的“代码功能解读”转化为“测试设计文档”（JSON），并且要覆盖正向、逆向和边界场景。首先，我要仔细理解用户给的输入结构，然后根据这个结构来设计测试用例。
+
+首先，用户提供的输入是一个包含应用名称、模块、操作、UI组件的JSON结构。应用名称是Note-App，有两个模块：操作和导航。每个模块下有不同的动作，比如创建新笔记、导出笔记、切换页面等。UI部分有页面和组件的列表。
+
+用户要求输出的测试设计文档需要包含test_units数组，每个test_unit对应一个模块，里面包含多个场景。每个场景需要有名称、前提条件、步骤、预期结果。同时要覆盖正向、逆向和边界场景。
+
+首先，我需要确定每个模块中的操作对应的测试场景。比如“操作”模块下的“创建新笔记”和“导出笔记”，以及“导航”模块下的切换页面操作。每个操作需要设计不同的测试场景。
+
+对于“创建新笔记”这个动作，正向场景应该是点击按钮后成功创建笔记，可能需要检查是否有提示信息或者页面切换。逆向场景可能是按钮不可点击或者点击后没有反应，比如网络错误。边界场景可能是在输入内容为空的情况下创建，或者输入非常大的内容。
+
+同样，“导出笔记”功能，正向是成功导出，逆向可能是导出失败，比如文件无法保存，边界可能是在没有笔记的情况下尝试导出。
+
+对于导航模块中的切换页面，正向是点击按钮后正确切换页面，逆向可能是无法切换，边界可能是在没有笔记的情况下切换到编辑页。
+
+接下来，我需要为每个操作设计三个场景：正向、逆向、边界。同时，每个场景需要有前提条件、步骤和预期结果。例如，创建新笔记的正向场景的前提是用户处于笔记列表页，步骤是点击按钮并填写内容，预期是出现编辑页并显示内容。
+
+需要注意的是，每个测试场景的步骤和预期结果要具体，比如步骤中的点击特定的按钮，输入内容，然后预期的元素是否存在，或者文本是否包含某些信息。同时，要确保覆盖所有模块中的操作。
+
+可能还需要考虑UI组件的测试，比如header、nav等是否在正确页面显示，但用户提供的输入中UI部分可能更多是组件列表，所以可能需要在测试场景中涉及这些组件的显示状态。
+
+现在，我需要将这些思考转化为结构化的JSON，确保每个模块的test_unit包含多个场景，每个场景对应不同的测试情况。同时，要检查是否所有操作都被覆盖，并且每个场景都有正确的前提条件、步骤和预期结果。
+
+最后，确保输出的JSON格式正确，没有语法错误，并且只包含所需的字段，不添加额外信息。同时，用户要求仅输出JSON，所以不需要任何其他文本。
+</think>
+
+{
+  "test_units": [
+    {
+      "module": "操作",
+      "scenarios": [
+        {
+          "name": "正向_创建新笔记",
+          "preconditions": [
+            "用户处于笔记列表页",
+            "网络连接正常",
+            "用户具有创建笔记权限"
+          ],
+          "steps": [
+            "<点击 #new-note-btn[data-role=create]>",
+            "<输入 '测试内容' 到编辑框>"
+          ],
+          "expected": [
+            "<元素存在 #note-editor[content='测试内容']>",
+            "<文本包含 '笔记已保存' 的 toast>"
+          ]
+        },
+        {
+          "name": "逆向_创建新笔记失败",
+          "preconditions": [
+            "用户处于笔记列表页",
+            "网络连接中断"
+          ],
+          "steps": [
+            "<点击 #new-note-btn[data-role=create]>"
+          ],
+          "expected": [
+            "<元素存在 #toast[message='网络错误']>",
+            "<未切换到编辑页>"
+          ]
+        },
+        {
+          "name": "边界_创建空内容笔记",
+          "preconditions": [
+            "用户处于笔记列表页",
+            "输入框允许空值"
+          ],
+          "steps": [
+            "<点击 #new-note-btn[data-role=create]>",
+            "<输入 空字符串 到编辑框>"
+          ],
+          "expected": [
+            "<元素存在 #note-editor[content='']>",
+            "<文本包含 '保存空笔记' 的 toast>"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "操作",
+      "scenarios": [
+        {
+          "name": "正向_导出笔记",
+          "preconditions": [
+            "用户处于编辑页",
+            "存在至少一个已保存笔记",
+            "系统支持文件导出"
+          ],
+          "steps": [
+            "<点击 #export-btn[data-role=export]>",
+            "<选择 'JSON' 格式"
+          ],
+          "expected": [
+            "<元素存在 #download-dialog[file='note_export.json']>",
+            "<文本包含 '导出成功' 的 toast>"
+          ]
+        },
+        {
+          "name": "逆向_导出失败",
+          "preconditions": [
+            "用户处于编辑页",
+            "系统禁用文件导出功能"
+          ],
+          "steps": [
+            "<点击 #export-btn[data-role=export]>"
+          ],
+          "expected": [
+            "<元素存在 #toast[message='导出功能不可用']>",
+            "<未显示下载对话框>"
+          ]
+        },
+        {
+          ""name": "边界_无笔记导出",
+          "preconditions": [
+            "用户处于编辑页",
+            "当前无任何笔记数据"
+          ],
+          "steps": [
+            "<点击 #export-btn[data-role=export]>"
+          ],
+          "expected": [
+            "<元素存在 #toast[message='无笔记可导出']>",
+            "<未显示下载对话框>"
+          ]
+        }
+      ]
+    },
+    {
+      "module": "导航",
+      "scenarios": [
+        {
+          "name": "正向_切换笔记列表页",
+          "preconditions": [
+            "用户处于编辑页",
+            "应用处于运行状态"
+          ],
+          "steps": [
+            "<点击 #list-page-btn[data-page=note-list]>"
+          ],
+          "expected": [
+            "<元素存在 #note-list-page>",
+            "<消失 #note-editor>"
+          ]
+        },
+        {
+          "name": "逆向_切换页面失败",
+          "preconditions": [
+            "用户处于编辑页",
+            "页面切换功能被禁用"
+          ],
+          "steps": [
+            "<点击 #list-page-btn[data-page=note-list]>"
+          ],
+          "expected": [
+            "<元素存在 #toast[message='页面切换失败']>",
+            "<仍处于编辑页>"
+          ]
+        },
+        {
+          "name": "边界_无笔记时切换编辑页",
+          "preconditions": [
+            "用户处于笔记列表页",
+            "当前无任何笔记数据"
+          ],
+          "steps": [
+            "<点击 #edit-page-btn[data-page=note-edit]>"
+          ],
+          "expected": [
+            "<元素存在 #note-editor>",
+            "<文本包含 '新建笔记' 的提示"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题，支持导出笔记为常见文件格式（.txt、.md、.pdf）
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页"
+]
+
+【页面组件建议】
+[
+  "笔记列表",
+  "编辑框",
+  "保存按钮",
+  "导出按钮",
+  "确认对话框"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+【生成规则】
+1. 全局使用 <header> <aside> <main> <footer> 语义结构。
+2. 所有交互元素必须带唯一 id 和 data-role。
+3. 动态内容区域必须预留空容器，例如：
+   <div id="note-list" data-role="list"></div>
+4. 页面分为多个视图，通过 data-page 分区。
+5. 引用 style.css 和 app.js，但不包含行内 CSS/JS。
+
+输出完整 HTML，无注释、无解释。
+
+=== Output ===
+<think>
+好的，我现在需要处理用户的请求，生成一个符合要求的语义化HTML结构。首先，用户希望为Note-App应用创建前端架构，包含笔记管理和编辑功能。我得仔细分析用户提供的所有信息，确保不遗漏任何细节。
+
+首先，用户指定了两个页面：笔记列表页和笔记编辑页。页面结构需要包含header、aside、main和footer。顶部的header要显示应用标题和常用操作按钮。左侧的aside用于导航或列表，可能用于页面切换。主体main部分需要包含主要功能区块，每个模块对应一个section，并且要根据模块的输入输出结构添加相应的元素。
+
+接下来，用户提到的组件包括笔记列表、编辑框、保存按钮、导出按钮和确认对话框。每个交互元素必须有唯一的id和data-role属性。例如，创建、修改、删除、导出等操作需要对应的data-role值。同时，动态内容区域需要预留空容器，比如id为note-list的div。
+
+需要注意的是，用户要求禁止使用内联事件，所以所有交互元素不能有onclick属性，而是通过data-role来标识操作类型。另外，如果有多个页面，main部分需要使用data-page属性来区分不同的视图。例如，笔记列表页和编辑页分别对应不同的data-page值。
+
+用户还提到要引用外部的CSS和JS文件，所以需要正确添加link和script标签，但不包含行内样式或脚本。同时，输出必须是纯HTML，不包含任何注释或Markdown格式。
+
+现在，我需要考虑如何组织这些元素。首先，header部分应该包含应用标题和操作按钮，比如创建笔记按钮。aside可能包含导航链接，切换不同的页面，比如笔记列表和编辑页。main部分需要根据不同的页面显示对应的内容，使用div.page来区分。每个页面内的section需要对应不同的模块，比如笔记列表页的section可能包含笔记列表和导出按钮，而编辑页的section包含编辑框、保存和导出按钮。
+
+对于每个交互元素，必须确保唯一的id。例如，创建按钮的id可以是create-note-btn，导出按钮的id是export-note-btn，确认对话框的id是confirm-dialog。同时，data-role属性需要正确对应操作类型，比如创建类的data-role="create"，导出类的data-role="export"等。
+
+动态内容区域如笔记列表需要预留容器，比如id为note-list的div，用于后续动态加载内容。编辑框可能需要一个textarea或div，但用户提到的是编辑框，所以可能使用textarea，但根据语义化结构，可能需要更合适的标签，不过用户没有特别说明，所以按照常见做法处理。
+
+还要注意，用户要求每个页面在main中用div.page包裹，并设置data-page属性。例如，笔记列表页的data-page="note-list"，编辑页的data-page="note-edit"。
+
+最后，确保所有元素符合语义化结构，使用正确的HTML标签，如header、aside、main、footer，以及section、div等。同时，检查所有id是否唯一，data-role是否正确应用，并且没有内联事件处理。
+
+可能遇到的挑战是如何合理布局aside和main中的内容，确保结构清晰，同时满足用户的所有要求。需要仔细检查每个部分是否符合生成规则，比如动态内容区域是否预留，页面切换是否通过data-page属性处理，以及所有交互元素是否正确标记。
+
+总结步骤：
+1. 创建基本的HTML结构，包含header、aside、main、footer。
+2. 在header中添加应用标题和常用按钮，如创建笔记。
+3. 在aside中添加导航链接，切换不同页面。
+4. 在main中为每个页面创建div.page，并设置对应的data-page属性。
+5. 在每个页面的section中添加对应的组件，如笔记列表页包含笔记列表和导出按钮，编辑页包含编辑框、保存和导出按钮。
+6. 为每个交互元素分配唯一的id和正确的data-role。
+7. 确保动态内容区域有预留的容器。
+8. 添加外部CSS和JS的引用。
+9. 最后检查是否符合所有生成规则，特别是语义结构、唯一id、data-role和无内联事件。
+
+现在需要将这些步骤转化为具体的HTML代码，确保每个部分都正确无误。
+</think>
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <button id="create-note-btn" data-role="create">创建笔记</button>
+    </header>
+    <aside>
+        <nav>
+            <button id="note-list-tab" data-page="note-list">笔记列表</button>
+            <button id="note-edit-tab" data-page="note-edit">编辑笔记</button>
+        </nav>
+    </aside>
+    <main>
+        <div class="page" data-page="note-list">
+            <section>
+                <div id="note-list" data-role="list"></div>
+                <button id="export-all-btn" data-role="export">导出所有笔记</button>
+            </section>
+        </div>
+        <div class="page" data-page="note-edit">
+            <section>
+                <textarea id="note-editor" data-role="edit" placeholder="在此输入笔记内容..."></textarea>
+                <button id="save-note-btn" data-role="save">保存笔记</button>
+                <button id="export-note-btn" data
+```

@@ -1,0 +1,287 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>通用Web应用模板</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <div id="headerContainer">
+            <h1 data-role="app-title">应用标题</h1>
+            <div id="searchArea">
+                <input type="text" id="searchInput" data-role="search" placeholder="搜索...">
+                <button id="searchBtn" data-role="search">搜索</button>
+            </div>
+        </div>
+    </header>
+
+    <div id="pageContainer">
+        <aside id="sidebar">
+            <nav>
+                <button id="filterBtn" data-role="filter">筛选</button>
+                <div id="filterOptions">
+                    <select id="filterSelect" data-role="filter"></select>
+                </div>
+            </nav>
+        </aside>
+
+        <main>
+            <section id="contentArea">
+                <div id="listArea"></div>
+                <div id="paginationArea">
+                    <button id="prevPageBtn" data-role="pagination">上一页</button>
+                    <span id="pageInfo"></span>
+                    <button id="nextPageBtn" data-role="pagination">下一页</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer id="footerArea">
+        <p data-role="copyright">© 2023 通用应用</p>
+    </footer>
+
+    <div id="modal" data-role="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="modalClose" data-role="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+</body>
+</html>
+
+=== Output ===
+<think>
+嗯，用户让我生成一个现代化、通用的CSS样式，基于提供的HTML结构。首先，我需要仔细分析他们的需求。目标有几点：通用风格、柔和色系、简洁布局、支持hover/active状态、响应式布局（宽度小于600px时堆叠）、使用CSS变量定义主题，并且为按钮、输入框、区域容器统一风格。
+
+首先，我得确定CSS变量。用户提到了--bg、--accent、--text，所以应该在根元素定义这些变量，方便主题切换。比如，背景色可能是浅灰色，强调色用蓝色，文字颜色深灰。然后，这些变量需要在各个部分应用。
+
+接下来是整体布局。HTML结构有header、pageContainer、footer，以及一个modal。响应式方面，当宽度小于600px时，sidebar应该堆叠在main旁边，可能需要flex布局，设置flex-direction: column，或者在媒体查询中调整。
+
+然后，各个元素的样式。header里的容器应该居中，可能用flex布局，justify-content和align-items设为center。搜索区域的输入框和按钮需要统一风格，比如圆角、内边距、边框颜色。按钮的hover和active状态要变化，比如背景色变深，文字颜色变浅。
+
+Sidebar的导航部分，按钮和下拉菜单的样式也要统一。main部分的内容区域和分页按钮，需要保持一致的间距和样式。分页按钮的hover效果也要考虑。
+
+Modal的样式需要覆盖背景，居中显示，可能用position: fixed，top和left为50%，然后transform调整位置。关闭按钮的样式要明显，可能用红色和白色，悬停时颜色变化。
+
+响应式方面，当屏幕宽度小于600px时，sidebar应该隐藏或者堆叠。可能需要设置pageContainer为flex，flex-direction: column，这样sidebar和main会堆叠。或者在媒体查询中调整sidebar的位置，比如设置margin-left为0，或者隐藏sidebar，让main占据全部宽度。
+
+还要注意各部分的间距，使用margin和padding保持一致性。字体大小、行高、圆角等细节要统一，确保整体视觉一致。
+
+可能需要检查每个元素是否应用了正确的数据属性，比如data-role，确保样式正确应用。比如，按钮、输入框、选择框等都要有统一的边框、内边距、圆角，以及hover效果。
+
+最后，确保没有使用任何特定于应用场景的样式，保持通用性。避免使用图片，只用CSS实现效果。测试不同屏幕尺寸下的布局，确保响应式正确。
+
+现在，把这些思考转化为具体的CSS代码，使用变量，设置各个部分的样式，包括响应式媒体查询，hover和active状态，以及统一的按钮、输入框样式。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce9;
+    --text: #2d3748;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background: #ffffff;
+    padding: 1rem 1.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+#headerContainer {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1[data-role="app-title"] {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+#searchArea {
+    display: flex;
+    gap: 0.5rem;
+}
+
+input[data-role="search"], select[data-role="filter"] {
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 0.3rem;
+    font-size: 1rem;
+    flex: 1;
+}
+
+button[data-role="search"], button[data-role="filter"], button[data-role="pagination"] {
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 0.3rem;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+button[data-role="search"]:hover, button[data-role="filter"]:hover, button[data-role="pagination"]:hover {
+    background-color: #5a5fcf;
+}
+
+button[data-role="search"]:active, button[data-role="filter"]:active, button[data-role="pagination"]:active {
+    transform: scale(0.98);
+}
+
+#pageContainer {
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    gap: 1rem;
+    padding: 1rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+aside#sidebar {
+    width: 200px;
+    background: #ffffff;
+    padding: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+select[data-role="filter"] {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 0.3rem;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#contentArea {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+#listArea {
+    flex: 1;
+    padding: 1rem;
+    background: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+#paginationArea {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+#paginationArea button {
+    padding: 0.5rem 1rem;
+    border: 1px solid #ccc;
+    background: #ffffff;
+    border-radius: 0.3rem;
+    transition: all 0.2s;
+}
+
+#paginationArea button:hover {
+    background-color: #f0f0f0;
+}
+
+footer {
+    background: #ffffff;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+#modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #ffffff;
+    padding: 1.5rem;
+    border-radius: 0.5rem;
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+}
+
+#modalClose {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #999;
+}
+
+#modalClose:hover {
+    color: #cc0000;
+}
+
+@media (max-width: 600px) {
+    #pageContainer {
+        flex-direction: column;
+    }
+
+    aside#sidebar {
+        width: 100%;
+        margin: 0;
+    }
+}

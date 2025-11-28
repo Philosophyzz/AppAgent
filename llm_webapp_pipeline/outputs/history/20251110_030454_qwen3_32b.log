@@ -1,0 +1,62 @@
+=== Prompt ===
+你是一名资深前端工程师，基于纯浏览器端，无框架。
+请根据以下需求生成 JavaScript 文件，实现完整交互：
+
+【需求】
+{"app_name": "Note-App", "modules": [{"name": "笔记创建/编辑", "desc": "允许用户创建新笔记，编辑现有笔记内容", "inputs": ["笔记标题", "笔记内容"], "outputs": ["已保存的笔记文件", "更新时间戳"]}, {"name": "笔记管理", "desc": "支持删除、重命名笔记标题、查看笔记列表", "inputs": ["笔记ID", "新标题", "删除确认"], "outputs": ["更新后的笔记列表", "操作结果"]}, {"name": "文件导出", "desc": "将笔记内容导出为.txt/.md/.pdf格式", "inputs": ["笔记内容", "导出格式", "导出路径"], "outputs": ["导出的文件", "导出状态"]}], "frontend": {"framework": "纯前端界面", "pages": ["主界面（笔记列表）", "笔记编辑界面", "导出设置界面"], "components": ["笔记列表组件", "编辑器组件", "文件导出选择器"]}, "backend": {"required": false, "framework": "", "apis": [], "has_auth": false}, "database": {"required": false, "type": "本地存储", "tables": []}, "constraints": {"frontend": ["纯前端实现", "离线可用"], "backend": [], "database": ["本地存储"]}, "dependencies": ["需求文档"]}
+
+【HTML】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1 data-role="app-title">Note-App</h1>
+    <button id="create-note-btn" data-role="create-note">新建笔记</button>
+  </header>
+
+  <main class="app-content">
+    <aside id="note-list" data-role="note-list">
+      <h2>笔记列表</h2>
+      <ul data-role="note-list-container"></ul>
+    </aside>
+
+    <section id="editor-container" data-role="editor-container">
+      <div id="editor" data-role="editor">
+        <input type="text" id="note-title" data-role="note-title" placeholder="输入标题" />
+        <textarea id="note-content" data-role="note-content" placeholder="开始输入内容..."></textarea>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <button id="export-toggle" data-role="export-toggle">导出笔记</button>
+    <div id="export-selector" data-role="export-selector" class="hidden">
+      <button id="export-txt" data-role="export-txt">导出为 .txt</button>
+      <button id="export-md" data-role="export-md">导出为 .md</button>
+      <button id="export-pdf" data-role="export-pdf">导出为 PDF</button>
+    </div>
+    <p>© 2023 Note-App</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+【规则】
+1. 自动扫描 HTML 中所有带 id 的元素，并在 JS 中缓存到全局变量。
+2. 根据 data-role 自动为按钮、输入框、列表生成事件处理。
+3. 所有数据保存在 localStorage，使用 JSON.stringify/parse。
+4. 必须实现以下功能：
+   - 创建 / 更新 / 删除数据对象
+   - 页面切换逻辑，通过 CSS 控制 display:none 展示
+   - 渲染（如 note-list）使用函数 renderXxx()
+   - 导出文件功能必须使用 Blob API
+5. 输出 **纯 JavaScript** 代码，不能有 Markdown、注释或解释。
+
+=== Output ===

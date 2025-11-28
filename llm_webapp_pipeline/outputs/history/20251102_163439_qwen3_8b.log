@@ -1,0 +1,197 @@
+=== Prompt ===
+将下述“代码功能解读”转化为“测试设计文档”（JSON），覆盖正向/逆向/边界场景。
+
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "actions": [
+        {
+          "name": "新建笔记",
+          "trigger": "#create-note-btn[data-role='create']",
+          "effect": "切换至编辑页面并初始化空白笔记"
+        },
+        {
+          "name": "保存笔记",
+          "trigger": "#save[data-role='save']",
+          "effect": "将笔记内容持久化存储至localStorage"
+        },
+        {
+          "name": "取消编辑",
+          "trigger": "#cancel[data-role='cancel']",
+          "effect": "关闭编辑页面并返回列表视图"
+        },
+        {
+          "name": "删除确认",
+          "trigger": "[data-role='delete']",
+          "effect": "触发删除确认对话框"
+        },
+        {
+          "name": "确认删除",
+          "trigger": "#confirm-yes[data-role='confirm-delete']",
+          "effect": "从本地存储中移除指定笔记"
+        },
+        {
+          "name": "导出笔记",
+          "trigger": "#export[data-role='export']",
+          "effect": "根据选择格式将笔记内容导出为文件"
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "pages": [
+      "note-list",
+      "note-edit"
+    ],
+    "components": [
+      "note-item",
+      "editor",
+      "export-options",
+      "delete-confirmation"
+    ]
+  }
+}
+
+输出：
+{
+  "test_units": [
+    {
+      "module": "<string>",
+      "scenarios": [
+        {
+          "name": "<string>",
+          "preconditions": ["<string>"],
+          "steps": ["<点击 #id>", "<输入 ...>"],
+          "expected": ["<元素存在>", "<文本包含>"]
+        }
+      ]
+    }
+  ]
+}
+仅输出 JSON。
+
+=== Output ===
+<think>
+好的，我现在需要把用户提供的“代码功能解读”转化为“测试设计文档”（JSON），并且要覆盖正向、逆向和边界场景。首先，我得仔细理解用户给的输入结构，然后根据每个动作设计对应的测试用例。
+
+首先看用户提供的输入，包括app_name是Note-App，模块是笔记管理，里面有几个动作，比如新建笔记、保存笔记、取消编辑等等。每个动作都有触发器和效果。然后还有UI的页面和组件。
+
+接下来，我需要将这些动作转化为测试用例。每个动作可能对应多个测试场景，比如正向、逆向和边界情况。例如，新建笔记的正向场景可能是成功创建并进入编辑页面，逆向可能是在不输入内容的情况下保存，或者取消编辑。边界情况可能是在输入最大长度的内容，或者在删除时处理空列表的情况。
+
+首先，我需要确定每个动作对应的测试场景。例如，“新建笔记”触发器是点击按钮，效果是切换到编辑页面。正向场景应该是点击按钮后进入编辑页面，检查是否显示编辑页面。逆向可能是在没有点击的情况下尝试保存，或者取消编辑。边界可能是在输入最大字符数后保存。
+
+然后，每个测试用例需要包含场景名称、前提条件、步骤和预期结果。例如，新建笔记的正向场景：前提是没有打开编辑页面，步骤是点击新建按钮，预期是进入编辑页面，元素存在。
+
+对于保存笔记，正向应该是填写内容后保存，检查是否存储到localStorage。逆向可能是在不输入内容的情况下保存，预期提示错误或者不保存。边界可能是在输入最大字符数保存，或者保存空内容。
+
+取消编辑的正向场景是点击取消，返回列表视图。逆向可能是在取消时是否有提示，或者数据是否被保存。边界可能是在编辑过程中取消，是否清空输入。
+
+删除确认的正向是点击删除按钮，出现确认对话框。逆向可能是在没有选择笔记时点击删除，或者取消删除。边界可能是在删除最后一个笔记时的情况。
+
+确认删除的正向是点击确认，笔记被移除。逆向可能是在取消确认时，笔记不被删除。边界可能是在删除后列表是否更新，或者空列表的处理。
+
+导出笔记的正向是选择格式并导出，检查文件是否生成。逆向可能是在没有选择格式时导出，或者导出失败。边界可能是在导出大文件时的处理。
+
+需要注意每个动作可能有多个场景，比如保存笔记可能有正向、逆向、边界。同时，要确保覆盖所有提到的动作，并且每个测试用例的步骤和预期结果明确。
+
+现在，我需要将这些思考转化为JSON结构，确保每个模块的测试用例都包含不同的场景，并且符合用户要求的格式。同时，要检查是否所有动作都被覆盖，没有遗漏。
+</think>
+
+{
+  "test_units": [
+    {
+      "module": "笔记管理",
+      "scenarios": [
+        {
+          "name": "正向_新建笔记",
+          "preconditions": ["用户处于笔记列表视图"],
+          "steps": ["<点击 #create-note-btn[data-role='create']>", "<输入 '测试内容'到 editor>"],
+          "expected": ["<元素存在 note-edit>", "<文本包含 '测试内容'>"]
+        },
+        {
+          "name": "逆向_取消编辑",
+          "preconditions": ["用户处于编辑页面且已输入内容"],
+          "steps": ["<点击 #cancel[data-role='cancel']>", "<检查 editor>"],
+          "expected": ["<元素存在 note-list>", "<文本不包含 '测试内容'>"]
+        },
+        {
+          "name": "边界_最大输入长度",
+          "preconditions": ["用户处于编辑页面"],
+          "steps": ["<输入 1000000 字符到 editor>", "<点击 #save[data-role='save']>", "<检查 localStorage>"],
+          "expected": ["<文本包含 '1000000 字符'>", "<存储项长度等于 1000000>"]
+        }
+      ]
+    },
+    {
+      "module": "笔记管理",
+      "scenarios": [
+        {
+          "name": "正向_保存笔记",
+          "preconditions": ["用户处于编辑页面且已输入内容"],
+          "steps": ["<点击 #save[data-role='save']>", "<检查 note-list>"],
+          "expected": ["<元素存在 note-list>", "<文本包含 '测试内容'>"]
+        },
+        {
+          "失败_保存空内容",
+          "preconditions": ["用户处于编辑页面"],
+          "steps": ["<点击 #save[data-role='save']>", "<检查 editor>"],
+          "expected": ["<元素存在 note-list>", "<文本不包含 '测试内容'>"]
+        },
+        {
+          "边界_保存特殊字符",
+          "preconditions": ["用户处于编辑页面且输入特殊字符"],
+          "steps": ["<点击 #save[data-role='save']>", "<检查 localStorage>"],
+          "expected": ["<文本包含 '特殊字符'>", "<存储项包含 '特殊字符'>"]
+        }
+      ]
+    },
+    {
+      "module": "笔记管理",
+      "scenarios": [
+        {
+          "name": "正向_删除确认",
+          "preconditions": ["用户处于笔记列表视图且至少有一条笔记"],
+          "steps": ["<点击 [data-role='delete']>", "<检查 delete-confirmation>"],
+          "expected": ["<元素存在 delete-confirmation>", "<文本包含 '确认删除'>"]
+        },
+        {
+          "逆向_取消删除",
+          "preconditions": ["用户处于删除确认对话框"],
+          "steps": ["<点击 #confirm-no[data-role='confirm-delete']>", "<检查 note-list>"],
+          "expected": ["<元素存在 note-list>", "<文本包含 '未删除'>"]
+        },
+        {
+          "边界_删除最后一个笔记",
+          "preconditions": ["用户处于笔记列表视图且仅有一条笔记"],
+          "steps": ["<点击 [data-role='delete']>", "<点击 #confirm-yes[data-role='confirm-delete']>", "<检查 note-list>"],
+          "expected": ["<元素不存在 note-item>", "<文本包含 '列表为空'>"]
+        }
+      ]
+    },
+    {
+      "module": "笔记管理",
+      "scenarios": [
+        {
+          "name": "正向_导出笔记",
+          "preconditions": ["用户处于编辑页面且已输入内容"],
+          "steps": ["<点击 #export[data-role='export']>", "<选择 'PDF'格式", "<点击 '导出'>"],
+          "expected": ["<文件生成 'note.pdf'>", "<文本包含 '导出成功'>"]
+        },
+        {
+          "失败_未选择格式",
+          "preconditions": ["用户处于导出选项页面"],
+          "steps": ["<点击 '导出'>"],
+          "expected": ["<弹窗提示 '请选择导出格式'>"]
+        },
+        {
+          "边界_导出超大文件",
+          "preconditions": ["用户处于编辑页面且输入极大内容"],
+          "steps": ["<点击 #export[data-role='export']>", "<选择 'TXT'格式", "<点击 '导出'>"],
+          "expected": ["<文件生成 'note.txt'>", "<文本包含 '导出成功'>"]
+        }
+      ]
+    }
+  ]
+}

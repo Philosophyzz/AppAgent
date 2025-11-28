@@ -1,0 +1,250 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header role="banner">
+    <h1>Note-App</h1>
+  </header>
+
+  <main role="main">
+    <section id="note-list-section" class="page">
+      <header role="region">
+        <h2>笔记列表</h2>
+      </header>
+      <aside role="complementary">
+        <button id="new-note-btn" data-role="button">新建笔记</button>
+      </aside>
+      <div id="notes-container" data-role="notes-container"></div>
+    </section>
+
+    <section id="note-editor-section" class="page" hidden>
+      <header role="region">
+        <h2>编辑笔记</h2>
+      </header>
+      <div role="region">
+        <input type="text" id="note-title-input" data-role="title-input" placeholder="请输入笔记标题"/>
+        <div id="timestamp-display" data-role="timestamp-display"></div>
+        <textarea id="note-content-textarea" data-role="content-textarea" placeholder="请输入笔记内容"></textarea>
+        <div role="toolbar">
+          <button id="save-note-btn" data-role="button">保存</button>
+          <button id="delete-note-btn" data-role="button">删除</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="export-section" class="page" hidden>
+      <header role="region">
+        <h2>导出笔记</h2>
+      </header>
+      <div role="region">
+        <button id="export-txt-btn" data-role="button">导出为 .txt</button>
+        <button id="export-md-btn" data-role="button">导出为 .md</button>
+        <button id="export-pdf-btn" data-role="button">导出为 .pdf</button>
+      </div>
+    </section>
+
+    <section id="confirmation-section" class="page" hidden>
+      <header role="region">
+        <h2>确认操作</h2>
+      </header>
+      <div role="region">
+        <p id="confirmation-message" data-role="confirmation-message"></p>
+        <div role="toolbar">
+          <button id="confirm-btn" data-role="button">确认</button>
+          <butt
+
+=== Output ===
+```css
+:root {
+  --bg: #f9f9f9;
+  --accent: #e0e0e0;
+  --text: #333;
+  --text-light: #666;
+  --border: #ddd;
+  --hover-bg: #e8e8e8;
+  --button-bg: #ffffff;
+  --button-hover: #f0f0f0;
+  --button-active: #d0d0d0;
+  --input-bg: #ffffff;
+  --input-border: #ccc;
+  --input-focus: #a0a0a0;
+  --shadow: rgba(0, 0, 0, 0.05);
+  --success: #4caf50;
+  --error: #f44336;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 0;
+  margin: 0;
+}
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+header h1,
+header h2 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.page > header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+aside {
+  margin-bottom: 1.5rem;
+  text-align: right;
+}
+
+button {
+  background-color: var(--button-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.6rem 1rem;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+button:hover {
+  background-color: var(--button-hover);
+  box-shadow: 0 1px 3px var(--shadow);
+}
+
+button:active {
+  background-color: var(--button-active);
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  background-color: var(--input-bg);
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+  resize: vertical;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  border-color: var(--input-focus);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(160, 160, 160, 0.2);
+}
+
+#notes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.note-card {
+  background-color: var(--button-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem;
+  transition: box-shadow 0.2s ease;
+}
+
+.note-card:hover {
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+.note-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.note-card p {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#timestamp-display {
+  font-size: 0.8rem;
+  color: var(--text-light);
+  margin: 0.5rem 0;
+}
+
+div[role="toolbar"] {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+div[role="toolbar"] button {
+  flex: 1;
+  min-width: 100px;
+}
+
+section {
+  display: none;
+}
+
+section[hidden] {
+  display: none;
+}
+
+section:target {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .page {
+    padding: 0.75rem;
+  }
+
+  #notes-container {
+    grid-template-columns: 1fr;
+  }
+
+  div[role="toolbar"] {
+    flex-direction: column;
+  }
+
+  div[role="toolbar"] button {
+    width: 100%;
+  }
+}
+```

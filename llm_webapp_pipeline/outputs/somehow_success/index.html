@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1 id="appTitle">Note-App</h1>
+        <button id="createBtn" data-role="create">新建笔记</button>
+        <div id="searchBar" data-role="search">
+            <input type="text" id="searchInput" placeholder="搜索笔记...">
+        </div>
+    </header>
+    <main>
+        <div id="dataArea" data-role="list"></div>
+        <button id="exportBtn" data-role="export">导出笔记</button>
+    </main>
+    <footer>
+        <p data-role="footer">© 2023 Note-App</p>
+    </footer>
+</body>
+</html>

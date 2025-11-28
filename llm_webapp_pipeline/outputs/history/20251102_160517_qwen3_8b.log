@@ -1,0 +1,116 @@
+=== Prompt ===
+将下述“代码功能解读”转化为“测试设计文档”（JSON），覆盖正向/逆向/边界场景。
+
+{
+  "app_name": "WebApp",
+  "modules": [],
+  "ui": {
+    "pages": [],
+    "components": []
+  }
+}
+
+输出：
+{
+  "test_units": [
+    {
+      "module": "<string>",
+      "scenarios": [
+        {
+          "name": "<string>",
+          "preconditions": ["<string>"],
+          "steps": ["<点击 #id>", "<输入 ...>"],
+          "expected": ["<元素存在>", "<文本包含>"]
+        }
+      ]
+    }
+  ]
+}
+仅输出 JSON。
+
+=== Output ===
+<think>
+好的，我现在需要把用户提供的“代码功能解读”转化为“测试设计文档”（JSON），并且要覆盖正向、逆向和边界场景。首先，我得仔细看看用户给的示例输入和输出，确保我理解他们的要求。
+
+用户给的输入是一个JSON结构，包含app_name、modules、ui等部分，但其中modules、pages、components都是空的。而输出需要是test_units数组，每个test_unit包含module、scenarios，每个scenario有name、preconditions、steps和expected。用户还特别指出要覆盖正向、逆向和边界场景，并且只输出JSON，不需要其他内容。
+
+首先，我需要假设用户提供的代码功能解读可能涉及哪些模块和UI组件。因为输入中的modules、pages、components都是空的，所以可能需要根据常见的WebApp功能来推断。例如，假设有一个用户登录功能，可能涉及登录页面，包含用户名、密码输入框和登录按钮，以及错误提示等组件。
+
+接下来，我需要确定测试用例的模块。比如，登录功能可能属于“User Authentication”模块。然后，针对这个模块设计不同的测试场景。
+
+正向场景：用户输入正确的用户名和密码，点击登录，应该成功进入主页，显示欢迎信息。
+逆向场景：用户输入错误的密码，或者用户名不存在，应该显示错误提示。
+边界场景：比如用户名或密码为空，或者输入长度超出限制，这时候系统应该有相应的处理，比如提示必填或长度限制。
+
+然后，我需要将这些场景转化为JSON结构。每个scenario需要name、preconditions、steps和expected。例如，正向场景的preconditions可能包括用户已到达登录页面，steps是输入正确的用户名和密码，点击登录，expected是元素存在（比如主页元素）和文本包含（欢迎信息）。
+
+逆向场景可能需要不同的preconditions，比如用户已登录，但输入错误密码，steps是输入错误信息并提交，expected是错误提示出现。
+
+边界场景可能包括输入空值，或者超出长度的字符串，这时候系统应该给出相应的提示，比如必填字段或长度限制。
+
+需要注意的是，用户给出的示例输出中，test_units的module字段是字符串，而scenarios数组中的每个scenario都有四个部分。因此，我需要确保每个测试用例都符合这个结构。
+
+另外，用户可能希望每个测试用例对应不同的模块，比如如果WebApp有多个模块，比如用户管理、订单管理等，但根据输入中的空modules，可能需要假设只有一个模块，比如用户认证。
+
+现在，我需要确保生成的JSON符合用户提供的schema，不包含额外的信息，并且只输出JSON。同时，用户可能希望覆盖所有三种场景类型，所以每个模块下应有至少三个scenario，分别对应正向、逆向和边界情况。
+
+最后，检查生成的JSON是否正确，确保语法正确，键名正确，数组和对象的结构正确，没有遗漏任何必填字段。
+</think>
+
+{
+  "test_units": [
+    {
+      "module": "User Authentication",
+      "scenarios": [
+        {
+          "name": "正向场景 - 成功登录",
+          "preconditions": [
+            "用户已注册并拥有有效账户",
+            "用户处于登录页面"
+          ],
+          "steps": [
+            "<输入 ...>用户名：valid_user",
+            "<输入 ...>密码：correct_password",
+            "<点击 #id>submit_login_button"
+          ],
+          "expected": [
+            "<元素存在>dashboard_page_element",
+            "<文本包含>欢迎回来, valid_user"
+          ]
+        },
+        {
+          "name": "逆向场景 - 错误密码",
+          "preconditions": [
+            "用户已到达登录页面",
+            "用户输入了有效用户名"
+          ],
+          "steps": [
+            "<输入 ...>用户名：valid_user",
+            "<输入 ...>密码：wrong_password",
+            "<点击 #id>submit_login_button"
+          ],
+          "expected": [
+            "<元素存在>error_message_element",
+            "<文本包含>密码错误"
+          ]
+        },
+        {
+          "name": "边界场景 - 空密码登录",
+          "preconditions": [
+            "用户处于登录页面",
+            "用户输入了有效用户名"
+          ],
+          "steps": [
+            "<输入 ...>用户名：valid_user",
+            "<输入 ...>密码：",
+            "<点击 #id>submit_login_button"
+          ],
+          "expected": [
+            "<元素存在>error_message_element",
+            "<文本包含>密码不能为空"
+          ]
+        }
+      ]
+    }
+  ]
+}

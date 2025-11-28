@@ -1,0 +1,118 @@
+=== Prompt ===
+你是一名经验丰富的前端架构工程师，请根据以下系统 meta 信息，
+生成完整的语义化 HTML5 骨架文件，用于多页面或单页应用的结构留白设计。
+
+【系统名称】
+Note-App
+
+【系统描述】
+Note-App 是一个单用户本地笔记管理应用，专注于提供轻量、易用、离线可访问的笔记记录与管理功能。用户可在本地创建、编辑、保存和导出笔记，系统自动记录创建和修改时间，支持多种文件格式导出（.txt、.md、.pdf），并确保数据隐私安全。
+
+【模块信息】
+- 笔记创建与编辑模块: 允许用户创建新笔记并进行编辑，包括标题和内容的修改。
+- 笔记管理模块: 支持对已有笔记的查看、修改、删除操作。
+- 导出模块: 将笔记内容导出为指定格式（.txt、.md、.pdf）文件。
+- 加载与显示模块: 从本地存储加载已有笔记并展示给用户。
+
+【页面】
+- 首页
+- 笔记编辑页
+- 导出设置页
+
+【前端组件】
+[
+  "笔记列表组件",
+  "笔记编辑器组件",
+  "导出设置组件",
+  "确认对话框组件"
+]
+
+【约束条件】
+[
+  "基于浏览器运行，无需服务器支持",
+  "界面需简洁直观，符合本地应用风格"
+]
+
+【设计目标】
+1. 输出纯 HTML5 文档（<!DOCTYPE html> 开头，含 <head> 与 <body>）。
+2. 每个页面或模块应对应一个 <section> 或 <div class="page"> 块。
+3. 每个模块需具备语义化区域（如 header、main、footer、aside）。
+4. 每个交互元素（按钮、输入框、表格等）必须有唯一 id 和 data-role 属性。
+5. 引用外部资源：
+   <link rel="stylesheet" href="style.css" />
+   <script src="app.js"></script>
+6. 不得包含任何 JS 逻辑、解释性文字、Markdown 或注释。
+7. 若 meta 中有 database 或 backend 信息，请保留数据展示/录入留白（如表格或表单）。
+
+=== Output ===
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Note-App</h1>
+  </header>
+
+  <main>
+    <!-- 首页 -->
+    <section id="home-page" class="page">
+      <header>
+        <h2>笔记列表</h2>
+      </header>
+      <aside>
+        <button id="create-note-btn" data-role="button">新建笔记</button>
+      </aside>
+      <div id="notes-list" data-role="notes-list">
+        <!-- 笔记列表项将由 JS 动态填充 -->
+      </div>
+      <footer>
+        <p>本地存储，离线可用</p>
+      </footer>
+    </section>
+
+    <!-- 笔记编辑页 -->
+    <section id="edit-page" class="page" style="display:none;">
+      <header>
+        <h2>编辑笔记</h2>
+      </header>
+      <div id="note-editor" data-role="note-editor">
+        <input type="text" id="note-title" placeholder="笔记标题" data-role="input-title" />
+        <textarea id="note-content" placeholder="请输入笔记内容..." data-role="input-content"></textarea>
+        <button id="save-note-btn" data-role="button">保存</button>
+        <button id="cancel-edit-btn" data-role="button">取消</button>
+      </div>
+      <footer>
+        <p>创建于: <span id="created-time"></span> | 最后修改: <span id="modified-time"></span></p>
+      </footer>
+    </section>
+
+    <!-- 导出设置页 -->
+    <section id="export-page" class="page" style="display:none;">
+      <header>
+        <h2>导出笔记</h2>
+      </header>
+      <div id="export-settings" data-role="export-settings">
+        <label for="export-format">导出格式:</label>
+        <select id="export-format" data-role="select-format">
+          <option value="txt">.txt</option>
+          <option value="md">.md</option>
+          <option value="pdf">.pdf</option>
+        </select>
+        <button id="export-btn" data-role="button">导出</button>
+      </div>
+      <footer>
+        <p>导出文件将保存在本地设备</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+```

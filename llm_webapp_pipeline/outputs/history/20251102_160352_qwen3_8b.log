@@ -1,0 +1,259 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <button id="create-note-btn" data-role="create">新建笔记</button>
+    </header>
+
+    <aside>
+        <nav>
+            <button id="page-list-btn" data-page="note-list">笔记列表</button>
+            <button id="page-edit-btn" data-page="note-edit">编辑笔记</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section" data-role="note-list">
+                <div id="note-list-container">
+                    <!-- 笔记项将在此动态渲染 -->
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit">
+            <section id="note-edit-section" data-role="note-edit">
+                <textarea id="edit-input" data-role="edit" placeholder="在此输入笔记内容..."></textarea>
+                <div id="timestamp-display" data-role="timestamp">最后修改时间: 2023-04-01 12:00</div>
+                <button id="export-btn" data-role="export">导出为PDF</button>
+                <button id="save-btn" data-role="save">保存笔记</button>
+                <button id="delete-btn" data-role="delete">删除笔记</button>
+                <div id="confirm-dialog" data-role="confirm">
+                    <p>确定要删除此笔记吗？</p>
+                    <button id="confirm-yes">确认</button>
+                    <button id="confirm-no">取消</button>
+                </div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，基于他们提供的HTML结构。首先，我要仔细分析用户的需求，确保每个点都覆盖到。
+
+用户的目标有六个要点：通用风格、柔和色系、响应式布局、CSS变量、统一按钮和输入框样式，以及不输出解释。我得确保每个要求都满足，同时保持代码简洁。
+
+首先，通用风格。这意味着样式应该适用于各种应用场景，不能太特定于某个功能。比如，按钮、输入框、区域容器需要统一的样式，所以我要定义通用的类，比如.button、.input等，或者使用属性选择器来统一。
+
+柔和色系，可能需要使用类似浅灰、淡蓝、柔和的蓝色作为主色，搭配浅背景。CSS变量--bg、--accent、--text应该定义这些颜色。比如，--bg可能是#f5f7fa，--accent是#6c63ff，--text是#333。这样用户可以轻松调整主题。
+
+响应式布局方面，当宽度小于600px时，需要堆叠元素。比如，header和aside在小屏幕下可能需要堆叠，或者调整布局。使用媒体查询，当max-width: 600px时，改变flex-direction为column，或者调整元素的位置。
+
+hover和active状态需要考虑，比如按钮悬停时颜色变化，输入框获得焦点时的边框和阴影。这些可以通过:hover和:active伪类实现。
+
+CSS变量部分，需要在:root中定义--bg、--accent、--text，然后在各个元素中使用这些变量，比如背景颜色、文本颜色等。这样用户可以统一修改主题色。
+
+按钮、输入框、区域容器的统一风格。按钮可能有圆角、内阴影、悬停效果；输入框要有边框、内阴影、焦点状态；区域容器可能有阴影、边距、内边距等。
+
+接下来，我需要检查HTML结构，看看如何应用这些样式。比如，header、aside、main的布局，可能使用flexbox。header可能固定在顶部，aside作为侧边栏，main作为主要内容区域。在响应式设计中，当屏幕小的时候，aside可能需要折叠或者堆叠在main上方。
+
+对于按钮，HTML中有很多按钮元素，比如新建笔记、导航按钮、保存、删除等。需要统一它们的样式，使用.button类，或者直接给每个按钮应用相同的样式。可能需要考虑不同的按钮类型，比如导出按钮可能有不同颜色，但用户要求统一，所以可能使用相同的accent颜色。
+
+输入框部分，textarea和input需要统一的样式，比如圆角、边框颜色、内阴影，以及焦点时的变化。可能需要使用input, textarea选择器，或者给它们添加一个通用类。
+
+区域容器，比如.note-list-container，可能需要有阴影、边距、内边距，以及响应式调整。比如，在小屏幕上，可能需要调整宽度为100%。
+
+然后，考虑响应式布局。当屏幕宽度小于600px时，aside可能需要隐藏或者堆叠。比如，使用媒体查询，改变aside的flex-direction为column，或者将其定位在main上方。同时，可能需要调整按钮的布局，确保在小屏幕上能正确显示。
+
+测试各个部分是否符合要求，比如hover效果是否在按钮和输入框上生效，颜色变量是否正确应用，响应式布局在小屏幕下的表现是否正确。此外，确保没有使用任何框架或库，纯CSS实现。
+
+最后，检查是否有遗漏的部分，比如确认对话框的样式，可能需要使用绝对定位，或者调整其显示方式。同时，确保所有元素的布局在不同屏幕尺寸下都能良好显示，没有溢出或错位。
+
+现在，把这些思考转化为具体的CSS代码，确保结构清晰，变量正确应用，响应式处理得当，样式统一。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c63ff;
+    --text: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #fff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+}
+
+button:hover {
+    background-color: #5a51e0;
+    box-shadow: 0 2px 6px rgba(90, 81, 224, 0.3);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+aside {
+    background-color: #fff;
+    padding: 1rem;
+    width: 220px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-right: 1px solid #ddd;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.page {
+    display: none;
+    flex: 1;
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+section {
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+textarea, input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: all 0.2s ease;
+}
+
+textarea:focus, input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+}
+
+#timestamp-display {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+button[data-role="export"], button[data-role="save"], button[data-role="delete"] {
+    margin-top: 1rem;
+}
+
+.confirm-dialog {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    width: 90%;
+    max-width: 300px;
+}
+
+.confirm-dialog p {
+    font-size: 1rem;
+    text-align: center;
+}
+
+.confirm-dialog button {
+    flex: 1;
+    margin: 0.25rem 0;
+}
+
+@media (max-width: 600px) {
+    header, aside, main {
+        width: 100%;
+    }
+
+    aside {
+        position: relative;
+        top: 0;
+        left: 0;
+        right: 0;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    main {
+        margin-top: 1rem;
+    }
+
+    .page {
+        flex-direction: column;
+    }
+}

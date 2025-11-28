@@ -1,0 +1,266 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Note-App</h1>
+  </header>
+
+  <main>
+    <section id="note-list-page" class="page">
+      <aside>
+        <button id="new-note-btn" data-role="action">新建笔记</button>
+      </aside>
+      <div id="notes-container" data-role="list">
+        <!-- 笔记项将通过 JS 动态插入 -->
+      </div>
+    </section>
+
+    <section id="note-editor-page" class="page" style="display:none;">
+      <header>
+        <input type="text" id="note-title-input" data-role="input-title" placeholder="输入笔记标题" />
+      </header>
+      <main>
+        <textarea id="note-content-input" data-role="input-content" placeholder="在此输入笔记内容"></textarea>
+      </main>
+      <footer>
+        <button id="save-note-btn" data-role="action">保存</button>
+        <button id="delete-note-btn" data-role="action">删除</button>
+        <button id="export-note-btn" data-role="action">导出</button>
+      </footer>
+    </section>
+
+    <section id="export-dialog" class="page" style="display:none;">
+      <div data-role="dialog">
+        <h2>导出笔记</h2>
+        <div>
+          <label><input type="radio" name="export-format" value="txt" data-role="export-format" /> .txt</label>
+          <label><input type="radio" name="export-format" value="md" data-role="export-format" /> .md</label>
+          <label><input type="radio" name="export-format" value="pdf" data-role="export-format" /> .pdf</label>
+        </div>
+        <button id="confirm-export-btn" data-role="action">确认导出</button>
+        <button id="cancel-export-btn" data-role="action">取消</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Note-App - 本地笔记管理工具</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+=== Output ===
+```css
+:root {
+  --bg: #f9f9f9;
+  --accent: #6a7c9c;
+  --text: #333;
+  --border: #ddd;
+  --hover-bg: #eef2f7;
+  --button-bg: #5a6fc5;
+  --button-hover: #4a5db0;
+  --input-bg: #fff;
+  --shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  padding: 1rem 1.5rem;
+  background-color: var(--accent);
+  color: white;
+  box-shadow: var(--shadow);
+}
+
+main {
+  flex: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#note-list-page {
+  flex: 1;
+}
+
+#note-editor-page,
+#export-dialog {
+  flex: 1;
+}
+
+aside {
+  display: flex;
+  justify-content: flex-start;
+}
+
+button {
+  background-color: var(--button-bg);
+  color: white;
+  border: none;
+  padding: 0.75rem 1.25rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  box-shadow: var(--shadow);
+}
+
+button:hover {
+  background-color: var(--button-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+[data-role="action"] {
+  flex-shrink: 0;
+}
+
+input[type="text"],
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(106, 124, 156, 0.2);
+}
+
+#notes-container {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.note-item {
+  background-color: var(--input-bg);
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: var(--shadow);
+  transition: background-color 0.2s ease;
+}
+
+.note-item:hover {
+  background-color: var(--hover-bg);
+}
+
+.note-title {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+
+.note-content {
+  font-size: 0.9rem;
+  color: #555;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+footer {
+  padding: 1rem 0;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+[data-role="dialog"] {
+  background-color: var(--input-bg);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  max-width: 400px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+[data-role="dialog"] h2 {
+  margin-bottom: 0.5rem;
+}
+
+[data-role="dialog"] label {
+  display: block;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+[data-role="dialog"] input[type="radio"] {
+  margin-right: 0.5rem;
+}
+
+@media (max-width: 600px) {
+  main {
+    padding: 1rem;
+  }
+
+  #notes-container {
+    grid-template-columns: 1fr;
+  }
+
+  .page {
+    gap: 0.75rem;
+  }
+
+  button {
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+
+  footer {
+    font-size: 0.9rem;
+  }
+}
+```

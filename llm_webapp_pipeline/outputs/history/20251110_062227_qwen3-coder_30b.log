@@ -1,0 +1,247 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header role="banner">
+    <h1>Note-App</h1>
+  </header>
+
+  <main role="main">
+    <div class="page" id="note-list-page">
+      <section aria-labelledby="note-list-title">
+        <h2 id="note-list-title">笔记列表</h2>
+        <div id="note-list-container" data-role="note-list"></div>
+        <button id="new-note-btn" data-role="create-note">新建笔记</button>
+      </section>
+    </div>
+
+    <div class="page" id="editor-page">
+      <section aria-labelledby="editor-title">
+        <h2 id="editor-title">编辑笔记</h2>
+        <form id="note-editor-form" data-role="note-editor">
+          <input type="text" id="note-title-input" placeholder="输入笔记标题" data-role="note-title" />
+          <textarea id="note-content-input" placeholder="输入笔记内容" data-role="note-content"></textarea>
+          <div id="timestamp-display" data-role="timestamp-display"></div>
+          <button type="submit" id="save-note-btn" data-role="save-note">保存</button>
+          <button type="button" id="delete-note-btn" data-role="delete-note">删除</button>
+        </form>
+      </section>
+    </div>
+
+    <div class="page" id="export-page">
+      <section aria-labelledby="export-title">
+        <h2 id="export-title">导出笔记</h2>
+        <div id="export-settings" data-role="export-settings">
+          <label for="export-format-select">导出格式：</label>
+          <select id="export-format-select" data-role="export-format">
+            <option value="txt">文本 (.txt)</option>
+            <option value="md">Markdown (.md)</option>
+            <option value="pdf">PDF (.pdf)</option>
+          </select>
+          <button id="export-btn" data-role="export-note">导出</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="confirmation-page">
+      <section aria-labelledby="confirmation-t
+
+=== Output ===
+```css
+:root {
+  --bg: #f9f9f9;
+  --accent: #e0e0e0;
+  --text: #333;
+  --text-light: #666;
+  --border: #ddd;
+  --button-bg: #ffffff;
+  --button-hover: #f0f0f0;
+  --button-text: #333;
+  --input-bg: #ffffff;
+  --input-border: #ccc;
+  --shadow: rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 1rem;
+}
+
+header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+h1 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+section {
+  background-color: var(--button-bg);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 6px var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: var(--text);
+}
+
+#note-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.note-item {
+  background-color: var(--accent);
+  border-radius: 6px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.note-item:hover {
+  background-color: #d0d0d0;
+}
+
+button {
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.6rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+button:hover {
+  background-color: var(--button-hover);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--input-border);
+  border-radius: 4px;
+  background-color: var(--input-bg);
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+#timestamp-display {
+  font-size: 0.9rem;
+  color: var(--text-light);
+  margin-bottom: 1rem;
+}
+
+#export-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#export-settings label {
+  font-weight: 500;
+}
+
+#export-settings select {
+  padding: 0.75rem;
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0.5rem;
+  }
+
+  section {
+    padding: 1rem;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  .note-item {
+    padding: 0.75rem;
+  }
+
+  button {
+    width: 100%;
+    margin-right: 0;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  #export-settings {
+    align-items: stretch;
+  }
+
+  #export-settings select {
+    width: 100%;
+  }
+}
+```

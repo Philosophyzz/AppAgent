@@ -1,0 +1,113 @@
+=== Prompt ===
+你是一名资深前端开发专家，请为一个通用型 Web 应用生成完整 HTML5 页面，
+其作用是作为 JS 功能逻辑的结构模板。
+
+【生成原则】
+1. 页面应有清晰的区域结构：
+   - header（顶栏）
+   - aside（可选侧栏）
+   - main（主要内容区）
+   - footer（可选底栏）
+2. 为所有潜在交互组件（如按钮、输入框、列表、弹窗）添加唯一 id。
+3. 对功能性元素添加 data-role 属性（例如 data-role="save" / "delete" / "filter"），
+   但不要写明具体业务逻辑。
+4. 若需要 JS 填充数据，请留空容器，如 <div id="listArea"></div>。
+5. 禁止内联事件（如 onclick），不包含任何 <script> 块。
+6. HTML 语义化结构明确，但行为逻辑留白。
+7. 页面引用：
+   - CSS：<link rel="stylesheet" href="style.css" />
+   - JS：<script src="app.js"></script>
+8. 输出纯 HTML，不含 markdown、注释或解释性文字。
+
+请生成完整 HTML。
+
+=== Output ===
+<think>
+嗯，用户让我生成一个通用型Web应用的HTML5页面结构，作为JS功能逻辑的模板。首先，我需要仔细分析他的需求，确保每个生成的元素都符合他的要求。
+
+首先，用户强调页面要有清晰的区域结构：header、aside（可选）、main、footer（可选）。这意味着我需要确保HTML结构使用正确的语义标签，比如<header>、<aside>、<main>和<footer>。同时，要考虑到aside和footer是可选的，所以可能需要根据情况是否包含它们。不过用户可能希望有一个完整的结构，所以可能还是包含这些部分，但允许在实际应用中隐藏或移除。
+
+接下来，所有潜在的交互组件需要添加唯一的id。比如按钮、输入框、列表、弹窗等。我需要为每个可能的交互元素分配唯一的id，这样JS可以方便地操作它们。例如，一个保存按钮可能有id="saveBtn"，一个输入框可能有id="searchInput"。
+
+然后，功能性元素需要添加data-role属性，比如data-role="save"、"delete"、"filter"等。但不要写明具体的业务逻辑。这意味着我需要为每个可能的交互元素指定这些属性，但不涉及具体的处理逻辑，只标记其角色。例如，一个删除按钮可能有data-role="delete"。
+
+如果需要JS填充数据，要留空容器，比如<div id="listArea"></div>。这可能意味着在main区域中有一个区域用于动态加载内容，比如列表或表格。
+
+禁止内联事件，比如onclick，也不包含任何<script>块。所以所有事件处理必须通过JS来绑定，比如在app.js中添加事件监听器。
+
+HTML语义化结构要明确，但行为逻辑留白。这意味着结构要正确，但具体的交互逻辑由JS处理，HTML本身不包含任何逻辑。
+
+页面引用CSS和JS文件，所以需要包含<link>和<script>标签，分别指向style.css和app.js。
+
+现在，我需要构建一个完整的HTML页面，包含所有这些元素。首先，结构部分，使用<header>、<main>、<footer>，可能还有<aside>。比如，顶栏可能有导航，侧栏可能有功能选项，主内容区有表单和列表，底部有版权信息。
+
+交互组件方面，比如表单中的输入框、按钮，列表区域，弹窗的容器。每个都要有唯一的id和data-role属性。例如，搜索输入框id="searchInput"，data-role="filter"；保存按钮id="saveBtn"，data-role="save"；删除按钮id="deleteBtn"，data-role="delete"；弹窗容器id="popup"，data-role="modal"。
+
+数据填充的容器比如<div id="listArea"></div>，用于动态加载数据。
+
+确保没有内联事件，所以所有按钮和元素的点击事件需要在JS中绑定。例如，在app.js中添加事件监听器，如document.getElementById('saveBtn').addEventListener('click', ...).
+
+最后，检查是否符合所有生成原则：结构清晰，唯一id，data-role属性，留空容器，无内联脚本，正确的引用，纯HTML输出。
+
+可能还需要考虑响应式设计，但用户没有特别提到，所以可能不需要。不过，使用语义化标签和适当的结构已经足够。
+
+现在，将这些元素组合成一个完整的HTML文件，确保每个部分都符合要求，并且没有遗漏任何细节。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>通用Web应用模板</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header id="appHeader" data-role="header">
+        <div class="container">
+            <h1>应用标题</h1>
+            <nav id="navBar" data-role="navigation">
+                <button id="menuBtn" data-role="menu">菜单</button>
+            </nav>
+        </div>
+    </header>
+
+    <aside id="appAside" data-role="sidebar">
+        <div class="container">
+            <section id="settingsPanel" data-role="settings">
+                <h2>设置</h2>
+                <input type="text" id="themeInput" data-role="theme" placeholder="主题">
+                <button id="saveThemeBtn" data-role="save">保存主题</button>
+            </section>
+        </div>
+    </aside>
+
+    <main id="appMain" data-role="content">
+        <div class="container">
+            <section id="formSection" data-role="form">
+                <h2>表单区域</h2>
+                <input type="text" id="searchInput" data-role="filter" placeholder="搜索...">
+                <button id="addBtn" data-role="create">新增</button>
+                <div id="listArea" data-role="list"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="appFooter" data-role="footer">
+        <div class="container">
+            <p>版权所有 © 2023</p>
+        </div>
+    </footer>
+
+    <div id="popup" data-role="modal" class="modal">
+        <div class="modal-content">
+            <span id="closePopup" data-role="close">&times;</span>
+            <p id="popupMessage" data-role="message"></p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+```

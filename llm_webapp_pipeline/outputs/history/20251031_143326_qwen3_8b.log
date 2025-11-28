@@ -1,0 +1,423 @@
+=== Prompt ===
+你是一名视觉设计师。
+
+【任务】
+为以下 HTML 生成风格统一的 CSS：
+
+HTML 内容：
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            background-color: #2d2d2d;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #3a3a3a;
+        }
+        main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        aside {
+            width: 240px;
+            background-color: #2d2d2d;
+            padding: 15px;
+            border-right: 1px solid #3a3a3a;
+        }
+        aside h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        aside ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        aside ul li {
+            margin: 8px 0;
+        }
+        aside ul li button {
+            width: 100%;
+            padding: 8px;
+            background-color: #3a3a3a;
+            border: 1px solid #444;
+            color: #d4d4d4;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        aside ul li button:hover {
+            background-color: #4a4a4a;
+        }
+        #editorArea {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        #toolbar {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background-color: #2d2d2d;
+            border-bottom: 1px solid #3a3a3a;
+        }
+        #toolbar button {
+            padding: 8px 12px;
+            background-color: #3a3a3a;
+            border: 1px solid #444;
+            color: #d4d4d4;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        #toolbar button:hover {
+            background-color: #4a4a4a;
+        }
+        #editor {
+            flex: 1;
+            padding: 15px;
+            background-color: #1e1e1e;
+            border: 1px solid #3a3a3a;
+            font-size: 14px;
+            outline: none;
+        }
+        #timestamp {
+            margin-top: 10px;
+            padding: 8px;
+            background-color: #2d2d2d;
+            border: 1px solid #444;
+            font-size: 12px;
+        }
+        #printArea {
+            display: none;
+            padding: 15px;
+            background-color: #1e1e1e;
+            border: 1px solid #3a3a3a;
+        }
+        #exportSettings {
+            margin-top: 10px;
+        }
+        #exportSettings div {
+            margin-bottom: 10px;
+        }
+        #exportSettings label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        #exportSettings select, #exportSettings input[type="text"] {
+            padding: 6px;
+            background-color: #2d2d2d;
+            border: 1px solid #444;
+            color: #d4d4d4;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <div>
+            <button id="newNoteBtn">新建笔记</button>
+            <button id="saveBtn">保存</button>
+            <button id="exportBtn">导出</button>
+        </div>
+    </header>
+    <main>
+        <aside>
+            <h2>笔记列表</h2>
+            <ul id="noteList">
+                <li><button data-title="笔记1">笔记1</button></li>
+                <li><button data-title="笔记2">笔记2</button></li>
+            </ul>
+        </aside>
+        <div id="editorArea">
+            <div id="toolbar">
+                <button id="boldBtn">加粗</button>
+                <button id="italicBtn">斜体</button>
+                <button id="underlineBtn">下划线</button>
+                <button id="exportFormatBtn">导出格式</button>
+        
+
+【要求】
+1️⃣ 定义 :root 主题变量 (--bg、--panel、--accent、--text)；
+2️⃣ 整体暗色风格、柔和阴影、圆角；
+3️⃣ 使用 Flex/Grid 布局；
+4️⃣ 按钮样式 .btn .primary .danger 等；
+5️⃣ 响应式布局 @media (max-width: 600px)；
+6️⃣ 打印模式 @media print 仅保留 #printArea；
+7️⃣ 输出纯 CSS 代码。
+
+=== Output ===
+<think>
+好的，我现在需要帮用户为他们的HTML生成统一的CSS。首先，我得仔细看看用户的要求和提供的HTML结构。用户希望使用主题变量、暗色风格、柔和阴影、圆角，以及Flex/Grid布局，还有按钮样式和响应式设计，包括打印模式。
+
+首先，用户要求定义:root中的主题变量，比如--bg、--panel、--accent、--text。我需要确定这些变量的值。暗色主题的话，背景色可能用#1e1e1e，面板颜色可能稍浅一点，比如#2d2d2d，accent颜色可能用蓝色或者紫色，比如#6c63ff，而文本颜色是浅灰色，比如#d4d4d4。然后，我需要将这些变量应用到各个部分，比如body的背景色使用--bg，aside和header的背景色用--panel，按钮的accent颜色用--accent。
+
+接下来是整体暗色风格，柔和阴影和圆角。我需要确保所有元素都有适当的圆角，比如按钮、卡片等。阴影可能用轻微的drop-shadow，但要注意不要过于明显，保持柔和。比如，在按钮或卡片上添加box-shadow，但颜色要浅，比如#3a3a3a的透明度。
+
+然后是布局，用户要求使用Flex或Grid。现有的HTML结构是flex布局，所以可能需要保持flex，但可能需要调整某些部分。比如，main部分是flex，aside固定宽度，editorArea占据剩余空间。可能需要检查是否有需要调整的地方，比如响应式布局在小屏幕上，可能需要调整aside的宽度或者隐藏。
+
+按钮样式部分，用户提到要定义.btn、.primary、.danger等类。现有的按钮样式可能需要统一，比如使用.btn类作为基础，然后.primary和.danger作为变体。比如，.btn有默认的背景色，而.primary使用--accent颜色，danger可能是红色，但用户可能希望保持暗色主题，所以可能用更亮的红色，比如#ff4d4d。不过用户可能希望保持整体暗色，所以可能需要调整。
+
+响应式布局，当屏幕宽度小于600px时，可能需要调整aside的宽度，或者切换为堆叠布局。比如，aside可能隐藏或者变成全屏，但用户可能希望保持侧边栏，所以可能需要调整宽度，比如设置max-width或者flex-shrink:0，或者使用媒体查询改变布局。
+
+打印模式下，只保留#printArea。所以需要在@media print中隐藏其他元素，除了#prinArea。这可以通过设置display: none;，但需要确保#prinArea在打印时显示。
+
+现在，我需要将现有的CSS转换为使用变量，并应用这些样式。例如，body的background-color改为var(--bg)，header和aside的背景色改为var(--panel)。按钮的背景色可能用var(--accent)或者不同的颜色，根据按钮类型。
+
+检查现有的CSS代码，用户已经有一些样式，比如按钮的hover效果，可能需要统一到.btn类中。比如，现有的按钮样式可能可以提取为.btn类，然后.primary和.danger作为子类。
+
+另外，用户可能希望按钮有圆角，所以添加border-radius: 8px;，阴影可能用box-shadow: 0 2px 4px rgba(0,0,0,0.2);，但需要柔和。
+
+响应式布局方面，当屏幕宽度小于600px时，可能需要调整aside的宽度，比如设置为100%，或者隐藏，但用户可能希望保持侧边栏，所以可能需要调整flex布局，比如让aside和editorArea堆叠，或者改变宽度。
+
+打印样式需要确保只有#prinArea显示，其他元素隐藏，可能使用@media print { body { display: none; } #printArea { display: block; } }，但需要确保所有其他元素在打印时隐藏。
+
+现在，我需要将所有这些整合成一个纯CSS文件，确保变量正确应用，布局符合要求，按钮样式统一，响应式和打印样式正确。
+
+可能需要注意的地方：变量是否正确应用，所有颜色是否使用变量，阴影和圆角是否一致，按钮样式是否统一，响应式媒体查询是否正确，以及打印样式是否只显示需要的部分。
+
+最后，检查是否有遗漏的部分，比如现有的#editorArea的样式是否需要调整，或者是否有其他元素需要应用变量和样式。
+</think>
+
+```css
+:root {
+    --bg: #1e1e1e;
+    --panel: #2d2d2d;
+    --accent: #6c63ff;
+    --text: #d4d4d4;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+header {
+    background-color: var(--panel);
+    padding: 10px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #3a3a3a;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    border-radius: 8px 8px 0 0;
+}
+
+main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+aside {
+    width: 240px;
+    background-color: var(--panel);
+    padding: 15px;
+    border-right: 1px solid #3a3a3a;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+aside h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+aside ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+aside ul li {
+    margin: 8px 0;
+}
+
+aside ul li button {
+    width: 100%;
+    padding: 8px;
+    background-color: #3a3a3a;
+    border: 1px solid #444;
+    color: var(--text);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+aside ul li button:hover {
+    background-color: #4a4a4a;
+}
+
+#editorArea {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#toolbar {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background-color: var(--panel);
+    border-bottom: 1px solid #3a3a3a;
+    border-radius: 0 8px 0 0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+
+#toolbar button {
+    padding: 8px 12px;
+    background-color: #3a3a3a;
+    border: 1px solid #444;
+    color: var(--text);
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+#toolbar button:hover {
+    background-color: #4a4a4a;
+}
+
+#editor {
+    flex: 1;
+    padding: 15px;
+    background-color: var(--bg);
+    border: 1px solid #3a3a3a;
+    font-size: 14px;
+    outline: none;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+#timestamp {
+    margin-top: 10px;
+    padding: 8px;
+    background-color: var(--panel);
+    border: 1px solid #444;
+    font-size: 12px;
+    border-radius: 4px;
+}
+
+#printArea {
+    padding: 15px;
+    background-color: var(--bg);
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+#exportSettings {
+    margin-top: 10px;
+}
+
+#exportSettings div {
+    margin-bottom: 10px;
+}
+
+#exportSettings label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+#exportSettings select, #exportSettings input[type="text"] {
+    padding: 6px;
+    background-color: var(--panel);
+    border: 1px solid #444;
+    color: var(--text);
+    width: 100%;
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.btn.primary {
+    background-color: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+}
+
+.btn.primary:hover {
+    background-color: #5a53b8;
+    border-color: #5a53b8;
+}
+
+.btn.danger {
+    background-color: #ff4d4d;
+    color: #fff;
+    border: 1px solid #ff4d4d;
+}
+
+.btn.danger:hover {
+    background-color: #e60000;
+    border-color: #e60000;
+}
+
+/* 响应式布局 */
+@media (max-width: 600px) {
+    main {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    #editorArea {
+        flex-direction: column;
+    }
+
+    #toolbar {
+        flex-direction: column;
+        gap: 5px;
+        padding: 10px 15px;
+    }
+}
+
+/* 打印样式 */
+@media print {
+    body {
+        display: none;
+    }
+
+    #printArea {
+        display: block;
+        margin: 20px;
+        border: 1px solid #444;
+        padding: 15px;
+        background-color: #fff;
+        box-shadow: none;
+    }
+}
+```

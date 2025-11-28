@@ -1,0 +1,224 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header data-role="header">
+        <h1>Note-App</h1>
+        <nav data-role="toolbar">
+            <button id="note-create-button" data-role="create">新建笔记</button>
+            <button id="note-export-button" data-role="export">导出笔记</button>
+        </nav>
+    </header>
+
+    <aside data-role="navigation">
+        <nav data-role="page-switcher">
+            <button id="note-list-page" data-page="note-list" data-role="switch-page">笔记列表</button>
+            <button id="note-edit-page" data-page="note-edit" data-role="switch-page">编辑笔记</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section data-role="note-list">
+                <div class="note-list-header">
+                    <h2>我的笔记</h2>
+                    <time id="note-last-edit-time" data-role="timestamp"></time>
+                </div>
+                <div id="note-list-container" data-role="list-container">
+                    <!-- 笔记项将在此动态渲染 -->
+                </div>
+                <div id="note-delete-confirmation" data-role="confirm">
+                    <p>确定要删除此笔记吗？</p>
+                    <button id="confirm-delete-button" data-role="confirm-action">确认删除</button>
+                    <button id="cancel-delete-button" data
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，基于他们提供的HTML结构。首先，我要仔细理解用户的需求。他们希望样式不依赖具体应用场景，使用柔和色系和简洁布局，支持hover/active状态和响应式布局，宽度小于600px时堆叠。还要用CSS变量定义主题，统一按钮、输入框、区域容器的风格，不输出解释或Markdown，只给CSS代码。
+
+首先，我得考虑CSS变量的定义。用户提到使用--bg、--accent、--text，所以应该在:root里定义这些变量，方便主题切换。柔和色系的话，可能选浅灰背景，比如#f5f5f5，accent颜色用淡蓝或者浅紫，比如#87CEFA，文本颜色用深灰#333。
+
+接下来是布局。整体结构分为header、aside和main，需要响应式设计。当屏幕宽度小于600px时，aside应该堆叠在header旁边，或者变成侧边栏折叠？不过用户说堆叠，可能是指侧边栏在移动端变成垂直排列？或者整个布局变成单列？需要确保在小屏幕上，aside和main能正确排列，可能用flex布局，flex-direction: column，在小屏幕时调整。
+
+然后是各个组件的样式。header部分要有导航栏，按钮需要统一风格，使用变量定义背景色、边框、hover效果。按钮的active状态也要考虑，比如背景色加深。输入框和区域容器要统一，比如圆角、内边距、边框颜色等。
+
+对于响应式，媒体查询设置max-width: 600px时，可能调整aside的位置，比如flex-direction: column，或者让aside在main旁边，但可能需要调整宽度。或者在小屏幕时，aside和main都放在同一行，但宽度调整？或者让aside在main上方？需要具体看HTML结构，但用户没有给出完整HTML，所以可能需要假设。
+
+按钮的样式需要统一，使用变量，hover和active状态变化。输入框和区域容器可能需要padding、border-radius、border颜色等。区域容器可能指div之类的，需要设置内边距、背景色等。
+
+还要注意各个元素的间距，使用rem或em单位，确保可扩展性。可能使用flex布局来对齐元素，比如header里的h1和nav可能需要flex布局，或者使用margin调整间距。
+
+现在开始写CSS。首先定义变量，然后设置body的背景色，字体等。然后是各个部分的样式，比如header、aside、main，以及里面的按钮、输入框等。响应式部分用媒体查询处理宽度小于600px的情况，调整布局，比如让aside和main堆叠，或者调整flex方向。
+
+需要检查是否有遗漏的部分，比如确认删除按钮的样式是否和其它按钮一致，确保所有按钮使用相同的类或者数据属性来应用样式。可能需要为按钮添加通用的类，比如button，或者根据data-role来设置样式？不过用户可能希望用CSS变量来统一，所以可能需要为所有按钮设置相同的样式，不管它们的data-role是什么。
+
+可能需要注意元素的层级和定位，比如在小屏幕上调整aside的位置，可能需要设置aside的宽度为100%，或者调整flex的顺序。或者在小屏幕时，让aside和main都变成单列布局。
+
+最后，确保所有样式都符合用户的要求，没有多余解释，只输出CSS代码。可能需要测试一下代码是否覆盖了所有提到的点，比如hover/active状态，响应式布局，统一的按钮、输入框等样式。
+</think>
+
+:root {
+    --bg: #f5f5f5;
+    --accent: #87CEFA;
+    --text: #333;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: #fff;
+    flex: 1;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+nav[data-role="toolbar"] {
+    display: flex;
+    gap: 1rem;
+}
+
+button {
+    padding: 0.75rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+button:hover {
+    background-color: #74b9ff;
+}
+
+button:active {
+    background-color: #57a6d6;
+}
+
+aside {
+    width: 220px;
+    background-color: #fff;
+    padding: 1rem;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    flex: 0 0 220px;
+}
+
+aside nav[data-role="page-switcher"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+main {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.page {
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+[data-role="note-list-header"] {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+[data-role="note-list-header"] h2 {
+    font-size: 1.25rem;
+    margin-right: 1rem;
+}
+
+[data-role="timestamp"] {
+    font-size: 0.9rem;
+    color: #888;
+}
+
+[data-role="list-container"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+[data-role="confirm"] {
+    background-color: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-top: 1rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+}
+
+input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(135,206,250,0.3);
+}
+
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+    
+    aside {
+        flex: 1;
+        margin: 1rem 0;
+    }
+    
+    main {
+        margin: 0;
+    }
+}

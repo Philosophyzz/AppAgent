@@ -1,0 +1,182 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="new-note-btn" data-role="create">新建笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav aria-label="页面导航">
+            <button id="list-page-btn" data-page="笔记列表页">笔记列表</button>
+            <button id="edit-page-btn" data-page="笔记编辑页">编辑笔记</button>
+            <button id="export-page-btn" data
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，基于他们提供的HTML结构。首先，我要仔细分析用户的需求。用户是Web视觉设计专家，所以需要确保样式专业且符合现代设计趋势。
+
+首先，用户希望通用风格，不依赖具体应用场景。这意味着我不能假设任何特定的内容或功能，要保持样式灵活。接下来是柔和色系和简洁布局。我应该选择中性色，比如浅灰色背景，搭配柔和的accent颜色，比如淡蓝色或绿色，这样看起来不刺眼，适合各种内容。
+
+响应式布局是关键，特别是当宽度小于600px时要堆叠元素。这意味着需要使用媒体查询，调整布局，比如将aside侧边栏在小屏幕上变成垂直排列。同时，按钮、输入框和区域容器要统一风格，这可能涉及到使用CSS变量来定义主题色，比如--bg、--accent、--text，方便后续调整。
+
+接下来，我需要考虑如何应用这些变量。比如，背景色使用--bg，文字颜色使用--text，按钮的背景色是--accent，悬停时可能需要更亮的色调。同时，输入框和按钮的边框和焦点状态也要统一，保持一致性。
+
+然后，结构部分。header部分应该有居中的标题和导航按钮，nav里的按钮需要有hover效果，可能还要考虑active状态。aside里的导航按钮同样需要统一的样式，可能使用flex布局来排列，响应式时调整为垂直。
+
+对于按钮的样式，要确保悬停和激活状态有反馈，比如背景色变化或阴影。输入框需要圆角，边框和焦点状态的高亮。区域容器可能是指内容区域，需要内边距和背景色，可能使用flex布局来排列内容。
+
+响应式部分，当屏幕宽度小于600px时，aside应该堆叠在header下方，可能使用媒体查询调整flex方向或者position属性。同时，按钮的排列方式也要调整，比如从水平变为垂直。
+
+还要注意整体布局的间距和对齐，使用flex或grid布局，确保元素之间的间距一致。字体选择现代的无衬线字体，如Segoe UI或Helvetica，保持简洁。
+
+最后，检查是否所有元素都应用了变量，比如按钮、输入框、区域容器，确保统一风格。避免使用任何特定于应用场景的样式，保持通用性。同时，确保代码没有注释或Markdown，只输出CSS。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #1a202c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+nav button:hover {
+    background-color: #5a5fcf;
+    transform: translateY(-1px);
+}
+
+aside {
+    width: 200px;
+    background-color: #ffffff;
+    padding: 1rem;
+    box-shadow: 2px 0 4px rgba(0,0,0,0.05);
+}
+
+aside nav button {
+    display: block;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    text-align: left;
+    padding-left: 1.2rem;
+    font-size: 0.95rem;
+}
+
+main {
+    flex: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    resize: vertical;
+    transition: all 0.2s ease;
+}
+
+input[type="text"]:focus, textarea:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(108, 108, 230, 0.3);
+}
+
+button[type="submit"] {
+    padding: 0.75rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+button[type="submit"]:hover {
+    background-color: #5a5fcf;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    aside {
+        position: relative;
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    main {
+        padding: 0.5rem;
+    }
+
+    aside nav {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

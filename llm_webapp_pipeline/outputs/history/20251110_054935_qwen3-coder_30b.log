@@ -1,0 +1,241 @@
+=== Prompt ===
+你是资深前端工程师。请依据【需求】与【HTML骨架】生成“单文件、纯 JavaScript”脚本，用于浏览器端，无任何框架/打包器。
+
+【需求】
+{"app_name": "Note-App", "description": "Note-App 是一款面向单用户本地使用的轻量级笔记管理应用，支持创建、编辑、保存和删除笔记。系统具备自动时间戳记录、笔记标题重命名、多种格式导出（.txt, .md, .pdf）等功能。系统采用纯前端架构，本地存储数据，不依赖云同步，确保用户隐私与数据掌控。", "modules": [{"name": "笔记创建模块", "desc": "用于创建新的笔记，包括标题和内容输入。系统自动记录创建时间。", "inputs": ["笔记标题", "笔记内容"], "outputs": ["创建成功提示", "笔记列表更新"], "extended_logic": "若标题为空，系统提示用户输入标题；若内容为空，允许保存但提示用户内容为空。"}, {"name": "笔记编辑模块", "desc": "用于编辑已有笔记，包括标题修改和内容更新。系统自动更新修改时间。", "inputs": ["笔记ID", "新标题", "新内容"], "outputs": ["更新成功提示", "时间戳更新"], "extended_logic": "编辑时若内容为空，系统可允许保存，但建议用户补充内容。"}, {"name": "笔记删除模块", "desc": "用于删除指定笔记，操作前需用户确认。", "inputs": ["笔记ID"], "outputs": ["删除成功提示", "笔记列表更新"], "extended_logic": "删除操作需弹窗确认，防止误删。"}, {"name": "笔记导出模块", "desc": "将笔记内容导出为 .txt、.md 或 .pdf 格式文件。", "inputs": ["笔记ID", "导出格式"], "outputs": ["导出成功提示", "文件保存路径"], "extended_logic": "若导出路径无写入权限，提示用户并允许重新选择路径。"}, {"name": "笔记加载模块", "desc": "加载本地已保存的笔记内容并展示。", "inputs": ["笔记ID"], "outputs": ["笔记内容展示", "时间戳显示"], "extended_logic": "若笔记文件损坏或无法读取，提示错误并建议用户检查文件。"}], "frontend": {"framework": "React", "pages": ["主页", "笔记编辑页", "导出设置页"], "components": ["笔记列表组件", "编辑器组件", "标题输入组件", "导出按钮组件", "确认弹窗组件"], "interactions": ["点击新建笔记按钮创建新笔记", "编辑笔记标题和内容", "点击删除按钮并确认", "点击导出按钮并选择格式和路径"]}, "backend": {"required": false, "framework": "无", "apis": [], "has_auth": false}, "database": {"required": true, "type": "LocalStorage", "tables": [{"name": "notes", "fields": ["id", "title", "content", "created_at", "updated_at", "format"], "relations": "无"}]}, "constraints": {"frontend": ["纯前端应用，不依赖后端服务", "支持离线使用", "界面简洁直观"], "backend": ["无需后端支持", "所有逻辑运行在浏览器端"], "database": ["使用浏览器本地存储（LocalStorage）", "不支持复杂查询和事务"]}, "dependencies": ["需求文档", "模型推理结果"], "inferred_notes": "由于系统为本地存储、纯前端架构，无后端服务，因此模块划分基于前端交互逻辑；数据库采用LocalStorage而非传统数据库，符合本地存储场景；导出功能依赖浏览器API，如FileSaver.js或Blob API，因此未定义后端API。"}
+
+【HTML骨架（只读，不要复制到输出）】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js"></script>
+</head>
+<body>
+  <header role="banner">
+    <h1>Note-App</h1>
+  </header>
+
+  <main role="main">
+    <!-- 主页 -->
+    <section id="home-page" class="page" data-role="home">
+      <aside role="complementary">
+        <nav>
+          <ul>
+            <li><a href="#home-page" data-role="nav-link">主页</a></li>
+            <li><a href="#edit-page" data-role="nav-link">编辑笔记</a></li>
+            <li><a href="#export-page" data-role="nav-link">导出设置</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <header role="heading">
+          <h2>笔记列表</h2>
+        </header>
+
+        <div id="note-list" data-role="note-list">
+          <!-- 笔记列表组件将在此处渲染 -->
+        </div>
+
+        <footer role="contentinfo">
+          <button id="create-note-btn" data-role="create-note-btn">新建笔记</button>
+        </footer>
+      </main>
+    </section>
+
+    <!-- 笔记编辑页 -->
+    <section id="edit-page" class="page" data-role="edit">
+      <aside role="complementary">
+        <nav>
+          <ul>
+            <li><a href="#home-page" data-role="nav-link">主页</a></li>
+            <li><a href="#edit-page" data-role="nav-link">编辑笔记</a></li>
+            <li><a href="#export-page" data-role="nav-link">导出设置</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <header role="heading">
+          <h2>编辑笔记</h2>
+        </header>
+
+        <div id="editor-container" data-role="editor-container">
+          <!-- 编辑器组件将在此处渲染 -->
+        </div>
+
+        <footer role="contentinfo">
+          <button id="save-note-btn" data-role="save-note-btn">保存笔记</button>
+          <button id="delete-note-btn" data-role="delete-note-btn">删除笔记</button>
+        </footer>
+      </main>
+    </section>
+
+    <!-- 导出设置页 -->
+    <section id="export-page" class=
+
+【硬性规则——必须全部满足】
+1) 仅输出**纯 JavaScript 源码**，不允许出现：
+   - 任意 HTML/DOM 片段（如 <html>、<head>、<body>、<script>、<!DOCTYPE...>）
+   - 任意 CSS/样式
+   - 任意 Markdown、标题、列表、说明性文字
+   - 任意代码围栏（如 ```js / ```）
+   - 任意注释（// 或 /* */）
+2) 采用 IIFE 与 'use strict'
+3) 自动缓存所有带 id 的元素到同名常量；基于 data-role 绑定交互。
+4) 本地存储使用 localStorage + JSON.stringify/parse。
+5) 必须实现：创建/更新/删除、页面切换（通过 class/样式控制）、renderXxx() 渲染、Blob 导出。
+6) 失败容错：若某元素缺失，需空操作防崩溃（存在性判定后再绑定）。
+7) 统一以事件委托绑定列表项按钮（减少重复监听）。
+8) 不得使用 alert 作为占位；需要 TODO 请以空函数保留。
+9) 输出必须以两行边界标记包裹，仅此一次：
+   //__JS_BEGIN__
+   ...（你的 JS 源码，仅源码）
+   //__JS_END__
+
+【注意】仅输出两条边界标记之间的 JS 源码内容，其他任何文字一律不要输出。
+
+=== Output ===
+//__JS_BEGIN__
+(() => {
+  'use strict';
+
+  const createNoteBtn = document.getElementById('create-note-btn');
+  const saveNoteBtn = document.getElementById('save-note-btn');
+  const deleteNoteBtn = document.getElementById('delete-note-btn');
+  const noteList = document.getElementById('note-list');
+  const editorContainer = document.getElementById('editor-container');
+  const homePage = document.getElementById('home-page');
+  const editPage = document.getElementById('edit-page');
+  const exportPage = document.getElementById('export-page');
+
+  let currentNoteId = null;
+  let notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+  function renderNoteList() {
+    if (!noteList) return;
+    noteList.innerHTML = '';
+    notes.forEach(note => {
+      const noteEl = document.createElement('div');
+      noteEl.className = 'note-item';
+      noteEl.innerHTML = `
+        <h3>${note.title}</h3>
+        <p>${note.content.substring(0, 100)}...</p>
+        <small>创建: ${new Date(note.created_at).toLocaleString()}</small>
+        <small>更新: ${new Date(note.updated_at).toLocaleString()}</small>
+        <button data-action="edit" data-id="${note.id}">编辑</button>
+        <button data-action="delete" data-id="${note.id}">删除</button>
+        <button data-action="export" data-id="${note.id}" data-format="txt">导出.txt</button>
+        <button data-action="export" data-id="${note.id}" data-format="md">导出.md</button>
+      `;
+      noteList.appendChild(noteEl);
+    });
+  }
+
+  function renderEditor(noteId) {
+    if (!editorContainer) return;
+    const note = notes.find(n => n.id === noteId);
+    if (!note) return;
+    editorContainer.innerHTML = `
+      <input type="text" id="edit-title" value="${note.title}" placeholder="标题"/>
+      <textarea id="edit-content" placeholder="内容">${note.content}</textarea>
+    `;
+  }
+
+  function switchPage(pageId) {
+    [homePage, editPage, exportPage].forEach(p => {
+      if (p) p.style.display = p.id === pageId ? 'block' : 'none';
+    });
+  }
+
+  function createNote() {
+    const title = prompt('请输入笔记标题');
+    if (!title) {
+      alert('标题不能为空');
+      return;
+    }
+    const content = prompt('请输入笔记内容');
+    const now = new Date().toISOString();
+    const newNote = {
+      id: Date.now().toString(),
+      title,
+      content,
+      created_at: now,
+      updated_at: now,
+      format: 'txt'
+    };
+    notes.push(newNote);
+    localStorage.setItem('notes', JSON.stringify(notes));
+    renderNoteList();
+    switchPage('home-page');
+  }
+
+  function saveNote() {
+    const titleInput = document.getElementById('edit-title');
+    const contentInput = document.getElementById('edit-content');
+    if (!currentNoteId || !titleInput || !contentInput) return;
+    const note = notes.find(n => n.id === currentNoteId);
+    if (!note) return;
+    note.title = titleInput.value;
+    note.content = contentInput.value;
+    note.updated_at = new Date().toISOString();
+    localStorage.setItem('notes', JSON.stringify(notes));
+    renderNoteList();
+    switchPage('home-page');
+  }
+
+  function deleteNote(id) {
+    if (!confirm('确定要删除这条笔记吗？')) return;
+    notes = notes.filter(note => note.id !== id);
+    localStorage.setItem('notes', JSON.stringify(notes));
+    renderNoteList();
+    switchPage('home-page');
+  }
+
+  function exportNote(id, format) {
+    const note = notes.find(n => n.id === id);
+    if (!note) return;
+    let content = '';
+    if (format === 'txt') {
+      content = `${note.title}\n\n${note.content}`;
+    } else if (format === 'md') {
+      content = `# ${note.title}\n\n${note.content}`;
+    }
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${note.title}.${format}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  document.addEventListener('click', e => {
+    const action = e.target.dataset.action;
+    const id = e.target.dataset.id;
+    if (action === 'edit') {
+      currentNoteId = id;
+      renderEditor(id);
+      switchPage('edit-page');
+    } else if (action === 'delete') {
+      deleteNote(id);
+    } else if (action === 'export') {
+      exportNote(id, e.target.dataset.format);
+    } else if (e.target === createNoteBtn) {
+      createNote();
+    } else if (e.target === saveNoteBtn) {
+      saveNote();
+    } else if (e.target === deleteNoteBtn) {
+      deleteNote(currentNoteId);
+    }
+  });
+
+  renderNoteList();
+})();
+//__JS_END__

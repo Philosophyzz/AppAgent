@@ -1,0 +1,308 @@
+=== Prompt ===
+你是一名专业前端工程师。你需要根据 HTML + CSS 生成 JavaScript 交互逻辑骨架。
+
+【需求（来自 meta.json，仅用于理解，不应硬编码业务词汇）】
+{'app_name': 'Note-App', 'modules': [{'name': '笔记管理', 'desc': '支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题', 'inputs': ['笔记内容', '标题', '文件路径'], 'outputs': ['保存的笔记数据', '错误提示信息', '导出文件']}, {'name': '导出模块', 'desc': '支持将笔记导出为常见文件格式（如 .txt 、.md 、.pdf ）', 'inputs': ['笔记数据', '导出格式', '目标路径'], 'outputs': ['导出文件', '错误提示信息']}, {'name': '时间戳记录', 'desc': '自动记录笔记的保存时间与修改时间', 'inputs': ['笔记数据'], 'outputs': ['带时间戳的笔记数据']}], 'frontend': {'framework': 'Electron / Qt / PyQt / Tkinter', 'pages': ['笔记列表页', '笔记编辑页', '导出设置页'], 'components': ['笔记列表', '编辑框', '保存按钮', '导出按钮', '时间戳显示']}, 'backend': {'framework': '', 'apis': ['创建笔记API', '修改笔记API', '删除笔记API', '导出笔记API', '加载笔记API'], 'has_auth': False}, 'database': {'required': False, 'type': '本地文件系统（JSON 或 SQLite）', 'tables': []}, 'constraints': {'frontend': ['基于Electron / Qt / PyQt / Tkinter框架开发'], 'backend': [], 'database': ['使用本地文件系统存储', '支持JSON或SQLite格式']}, 'dependencies': ['需求文档', 'config.json']}
+
+【HTML 代码】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="new-note-btn" data-role="create">新建笔记</button>
+            <button id="export-btn" data-role="export">导出笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav id="page-nav">
+            <button data-page="note-list" id="list-page-btn">笔记列表</button>
+            <button data-page="note-edit" id="edit-page-btn">编辑笔记</button>
+            <button data
+
+【CSS 代码】
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #2d3748;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #ffffff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+nav button {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+nav button:hover {
+    background-color: #5a67d8;
+    transform: translateY(-1px);
+}
+
+nav button:active {
+    background-color: #4b55d4;
+}
+
+aside {
+    background-color: #ffffff;
+    padding: 1rem;
+    width: 200px;
+    border-right: 1px solid #e2e8f0;
+}
+
+aside nav button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 0.375rem;
+    background-color: transparent;
+    color: var(--text);
+    transition: all 0.2s ease;
+}
+
+aside nav button:hover {
+    background-color: #f1f5f9;
+}
+
+main {
+    flex: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.area-container {
+    background-color: #ffffff;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+input[type="text"], input[type="file"] {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 1rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 0.375rem;
+    margin-bottom: 1rem;
+    transition: all 0.2s ease;
+}
+
+input[type="text"]:focus, input[type="file"]:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(108, 108, 230, 0.2);
+}
+
+@media (max-width: 600px) {
+    aside {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    aside nav button {
+        width: 100%;
+        margin-bottom: 0.75rem;
+    }
+    
+    main {
+        padding: 0.5rem;
+    }
+}
+
+🎯 生成目标（必须遵守）
+1. 扫描所有带 id 的元素 → 自动生成 const 变量，如:
+      const saveBtn = document.getElementById("saveBtn");
+2. 扫描所有带 data-role 的元素 → 自动生成事件绑定，如:
+      saveBtn.addEventListener("click", handleSave);
+3. 扫描所有 CSS class → 推断 UI 状态，如:
+      .active, .hidden, .error, .selected, .toast
+   → 自动生成配套 classList 操作方法
+4. 自动补充 UI 方法占位，如:
+      function refreshList() { }
+      function updateEditor(data) { }
+5. 如果不存在 toast UI → 自动生成 showToast()
+6. 所有 handler（事件函数）必须生成空壳:
+      function handleSave(e) { /* TODO */ }
+7. 输出纯 JS，仅代码，不包含 Markdown、不包含解释、不包含 <think> 内容。
+
+⚠️ 不允许出现：
+- 具体业务字段（如 "笔记", "标题"）
+- alert() / prompt() 等低级交互
+- 写死 DOM 结构或文案
+
+✅ 最终输出：完整 JavaScript 文件内容。
+
+=== Output ===
+<think>
+好的，我现在需要根据用户提供的HTML和CSS代码，生成对应的JavaScript交互逻辑骨架。首先，我要仔细阅读用户的需求和提供的代码，确保理解所有的要求。
+
+首先，用户的需求是生成一个Note-App的前端部分，使用Electron/Qt/PyQt/Tkinter等框架。不过，用户现在只需要处理前端部分，也就是HTML和CSS，生成对应的JavaScript代码。根据用户的要求，我需要扫描所有带id的元素，生成对应的const变量，然后为带data-role的元素绑定事件处理函数。同时，还要处理CSS类，推断UI状态，生成对应的classList操作方法，并补充UI方法占位符。如果没有toast UI，需要生成showToast函数。所有事件处理函数必须生成空壳。
+
+接下来，我需要仔细检查用户提供的HTML和CSS代码，找出所有带id的元素，以及data-role属性的元素。然后，根据这些元素生成相应的变量和事件绑定。
+
+首先看HTML部分，用户提供的HTML代码中，有以下元素：
+
+- header中的按钮：id="new-note-btn"，data-role="create"
+- header中的按钮：id="export-btn"，data-role="export"
+- aside中的按钮：id="list-page-btn"和id="edit-page-btn"，这些按钮的data-page属性可能用于页面切换，但用户没有给出完整的HTML，所以可能需要处理。
+- main部分可能有其他元素，比如编辑框、保存按钮、导出按钮等，但用户提供的HTML代码不完整，可能需要假设存在这些元素。
+
+不过，用户提供的HTML代码在aside部分被截断，可能还有其他按钮。但根据现有的代码，我需要处理现有的元素。
+
+接下来，我需要扫描所有带id的元素。例如，现有的id有：
+
+- new-note-btn
+- export-btn
+- list-page-btn
+- edit-page-btn
+
+可能还有其他元素，比如保存按钮、导出按钮等，但用户提供的HTML中没有显示。不过，用户提到前端有三个页面：笔记列表页、笔记编辑页、导出设置页，可能需要处理页面切换相关的按钮。但根据现有的HTML代码，可能需要处理这些按钮的点击事件。
+
+然后，所有带data-role的元素，比如new-note-btn的data-role是create，export-btn的data-role是export。可能还有其他元素，比如保存按钮、导出按钮等，但用户提供的HTML中没有显示，所以可能需要根据需求文档中的模块来推断。
+
+接下来，用户提到需要生成事件绑定，例如，对于每个带data-role的元素，绑定对应的事件处理函数。比如，data-role="create"的按钮绑定handleCreate，data-role="export"的按钮绑定handleExport。
+
+然后，处理CSS类，比如用户提供的CSS中有.active、.hidden、.error等类，需要生成对应的classList操作方法，比如toggleActive、hideElement等。
+
+此外，用户提到如果没有toast UI，则生成showToast函数。在CSS中，用户可能没有使用.toast类，所以需要生成这个函数。
+
+然后，补充UI方法占位符，如refreshList、updateEditor等。
+
+现在，我需要将这些步骤转化为具体的代码。
+
+首先，生成所有带id的元素的const变量：
+
+const newNoteBtn = document.getElementById("new-note-btn");
+const exportBtn = document.getElementById("export-btn");
+const listPageBtn = document.getElementById("list-page-btn");
+const editPageBtn = document.getElementById("edit-page-btn");
+
+然后，处理带data-role的元素，绑定事件处理函数：
+
+newNoteBtn.addEventListener("click", handleCreate);
+exportBtn.addEventListener("click", handleExport);
+
+可能还有其他按钮，比如保存按钮、导出按钮等，但用户提供的HTML中没有显示，所以可能需要根据需求文档中的模块来推断。例如，在笔记编辑页可能有保存按钮，导出按钮等，但用户提供的HTML可能不完整，所以可能需要假设这些按钮存在，并生成对应的事件处理函数。
+
+接下来，处理CSS类，比如用户提供的CSS中有.active、.hidden、.error等类，需要生成对应的函数，如toggleActive、hideElement等。
+
+然后，补充UI方法占位符，如refreshList、updateEditor等。
+
+最后，生成showToast函数，因为用户没有提到toast UI，所以需要生成。
+
+现在，我需要将这些内容组织成一个完整的JavaScript文件，确保所有要求都被满足，并且不包含任何具体的业务字段，如“笔记”、“标题”等，也不使用alert或prompt。
+
+需要注意，用户提供的HTML代码中，aside部分的按钮可能没有完整的data-page属性，所以可能需要处理这些按钮的点击事件，用于页面切换，但用户提供的代码可能不完整，所以可能需要假设这些按钮的data-page属性用于切换页面，因此生成对应的事件处理函数，比如handlePageChange。
+
+此外，用户提到的前端组件包括笔记列表、编辑框、保存按钮、导出按钮、时间戳显示，所以可能需要处理这些元素的事件，比如保存按钮的点击事件绑定handleSave，导出按钮绑定handleExport，时间戳显示可能需要更新，所以生成updateTimestamp函数。
+
+现在，我需要综合所有这些元素，生成对应的代码。
+
+可能的步骤：
+
+1. 生成所有带id的元素的const变量。
+2. 绑定带data-role的元素的事件处理函数。
+3. 生成CSS类相关的函数。
+4. 补充UI方法占位符。
+5. 生成showToast函数。
+6. 生成所有事件处理函数的空壳。
+
+现在，我需要检查用户提供的HTML是否还有其他元素。例如，在main部分可能有编辑框、保存按钮等，但用户提供的HTML代码不完整，所以可能需要根据需求文档中的模块来推断。
+
+例如，笔记编辑页可能有保存按钮，所以生成对应的const变量，如saveBtn，并绑定handleSave事件。
+
+同样，导出按钮可能在导出设置页，所以可能需要处理导出按钮的点击事件。
+
+不过，用户提供的HTML代码中，只有两个按钮：新建笔记和导出笔记，可能还有其他按钮在其他页面，但用户提供的代码不完整，所以可能需要假设这些元素存在。
+
+综上，我需要生成所有可能的元素和事件处理函数，确保覆盖用户需求中的模块，如笔记管理、导出模块、时间戳记录等。
+
+最后，确保代码不包含任何业务词汇，如“笔记”、“标题”等，使用通用的变量名和函数名。
+</think>
+
+const newNoteBtn = document.getElementById("new-note-btn");
+const exportBtn = document.getElementById("export-btn");
+const listPageBtn = document.getElementById("list-page-btn");
+const editPageBtn = document.getElementById("edit-page-btn");
+
+newNoteBtn.addEventListener("click", handleCreate);
+exportBtn.addEventListener("click", handleExport);
+
+function toggleActive(element) {
+    element.classList.toggle("active");
+}
+
+function hideElement(element) {
+    element.classList.add("hidden");
+}
+
+function showElement(element) {
+    element.classList.remove("hidden");
+}
+
+function showToast(message) {
+    const toast = document.createElement("div");
+    toast.className = "toast";
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => {
+        toast.remove();
+    }, 3000);
+}
+
+function refreshList() { }
+function updateEditor(data) { }
+function updateTimestamp(data) { }
+function handleSave(e) { /* TODO */ }
+function handleCreate(e) { /* TODO */ }
+function handleExport(e) { /* TODO */ }
+function handlePageChange(e) { /* TODO */ }
+function handleExportFormatChange(e) { /* TODO */ }
+function handleExportPathChange(e) { /* TODO */ }

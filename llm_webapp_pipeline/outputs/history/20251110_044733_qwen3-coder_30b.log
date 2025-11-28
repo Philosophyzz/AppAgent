@@ -1,0 +1,89 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理模块: 负责笔记的创建、修改、删除、重命名、保存时间戳记录、导出等功能。
+
+【页面组件建议】
+[
+  "笔记标题输入框",
+  "笔记内容编辑器",
+  "保存按钮",
+  "删除确认弹窗",
+  "导出按钮",
+  "文件路径选择器"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 确保所有外部文件（如 CSS、JS）正确引用，且路径正确：
+   - 如 <script src="app.js"></script> 和 <link rel="stylesheet" href="style.css" />。
+3. 所有交互元素必须添加唯一 id 和 data-role 属性。
+4. 禁止使用内联事件（如 onclick），不包含 JS 逻辑。
+5. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+【其他要求】
+1. 引用外部资源时，请确保文件路径正确，且能够被访问。
+2. 检查 HTML 是否缺少必要的元素或文件引用。
+
+=== Output ===
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="note-app" data-role="app-container">
+    <header data-role="app-header">
+      <h1>笔记应用</h1>
+    </header>
+
+    <section id="note-editor" data-role="editor-section">
+      <input
+        type="text"
+        id="note-title-input"
+        data-role="title-input"
+        placeholder="输入笔记标题"
+      />
+      <textarea
+        id="note-content-editor"
+        data-role="content-editor"
+        placeholder="在此输入笔记内容"
+      ></textarea>
+      <div data-role="editor-actions">
+        <button id="save-note-btn" data-role="save-button">保存</button>
+        <button id="export-note-btn" data-role="export-button">导出</button>
+        <button id="delete-note-btn" data-role="delete-button">删除</button>
+      </div>
+    </section>
+
+    <section id="export-modal" data-role="export-modal" hidden>
+      <h2>导出笔记</h2>
+      <input
+        type="file"
+        id="file-path-selector"
+        data-role="file-path-selector"
+        accept=".txt,.md"
+      />
+      <button id="confirm-export-btn" data-role="confirm-export-button">确认导出</button>
+      <button id="cancel-export-btn" data-role="cancel-export-button">取消</button>
+    </section>
+
+    <section id="delete-confirm-modal" data-role="delete-confirm-modal" hidden>
+      <h2>确认删除</h2>
+      <p>您确定要删除此笔记吗？</p>
+      <button id="confirm-delete-btn" data-role="confirm-delete-button">确认删除</button>
+      <button id="cancel-delete-btn" data-role="cancel-delete-button">取消</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+```

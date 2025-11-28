@@ -1,0 +1,267 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <button id="btn-create-note" data-role="create">新建笔记</button>
+    </header>
+    <aside>
+        <nav>
+            <button data-page="note-list">笔记列表</button>
+            <button data-page="note-edit">笔记编辑</button>
+        </nav>
+    </aside>
+    <main>
+        <div class="page" data-page="note-list">
+            <div id="search-notes" data-role="search"></div>
+            <div id="note-list" data-role="list"></div>
+            <button id="btn-export-all" data-role="export">导出所有笔记</button>
+        </div>
+        <div class="page" data-page="note-edit">
+            <input type="text" id="note-title" data-role="edit" placeholder="标题">
+            <textarea id="note-content" data-role="edit"></textarea>
+            <button id="btn-save-note" data-role="save">保存</button>
+            <button id="btn-export-note" data-role="export">导出为PDF</button>
+            <div id="modal" data-role="modal"></div>
+        </div>
+    </main>
+    <footer>
+        &copy; Note-App
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，基于他们提供的HTML结构。首先，我得仔细分析用户的需求，确保每个要求都覆盖到。
+
+用户的目标有六个要点：通用风格、柔和色系、响应式布局、CSS变量、统一按钮和输入框样式，以及不输出解释。我需要确保这些点都被满足。
+
+首先，通用风格。这意味着样式应该适用于各种应用场景，所以不能太特定于某个功能。比如，按钮、输入框、区域容器需要有统一的外观，这样不管是在笔记列表还是编辑页面，样式都一致。
+
+柔和色系和简洁布局。我应该选择一些柔和的颜色，比如浅灰、淡蓝或者柔和的粉色。可能使用CSS变量来定义主题色，比如--bg作为背景色，--accent作为强调色，--text作为文字颜色。这样用户以后可以方便地调整主题。
+
+响应式布局方面，当宽度小于600px时，需要堆叠元素。比如，header和aside可能在小屏幕上需要调整位置，可能变成垂直排列。使用媒体查询来处理，当屏幕宽度小于600px时，调整布局。
+
+CSS变量部分，需要定义--bg、--accent、--text，并在全局应用这些变量。比如，body的背景色使用--bg，文字颜色使用--text，按钮的背景色使用--accent。
+
+按钮、输入框、区域容器的统一风格。按钮要有悬停和激活状态，输入框和textarea要有统一的边框和内边距，区域容器可能需要有阴影或边框。
+
+接下来，我需要检查HTML结构，确保每个元素都有对应的样式。比如，header里的h1和按钮，aside里的nav按钮，main里的各个页面，以及footer。
+
+对于响应式设计，当屏幕宽度小于600px时，aside可能需要折叠到左侧或者变成垂直导航。可能需要使用flex布局，调整flex-direction为column，并且设置aside的宽度为100%。
+
+按钮的样式需要统一，使用变量定义背景色，悬停时改变背景色或添加阴影。输入框和textarea要使用相同的边框颜色和圆角，可能设置padding。
+
+区域容器可能指的是页面区域，比如.note-list和.note-edit，这些可能需要有边框、内边距，以及阴影效果，使其在视觉上区分开来。
+
+还要注意各个元素的间距，使用margin和padding来保持简洁。比如，按钮之间有适当的间距，输入框和textarea的间距。
+
+可能需要为modal元素设置样式，比如固定定位，背景半透明，居中显示。
+
+测试一下媒体查询是否正确应用，确保在小屏幕上布局正确。比如，aside在小屏幕上可能需要固定在左侧，或者变成垂直排列。
+
+最后，确保没有使用任何解释或注释，只输出CSS代码。检查所有选择器是否正确对应HTML结构，比如data-role属性可能需要选择器，但用户可能希望用类名或ID，但根据结构，可能用属性选择器或者类名。不过用户提供的HTML中，元素有data-role属性，但可能更倾向于使用类名，比如data-role="search"可能对应类名search，但用户可能希望直接使用属性选择器。不过根据用户的要求，可能不需要特别处理data-role，而是用类名或ID。
+
+可能需要为每个data-role的元素设置样式，比如data-role="search"的div，设置为搜索框的样式，但用户可能希望更通用的样式，比如所有输入框和按钮统一风格。
+
+综上，我需要编写一个CSS文件，使用变量定义颜色，设置通用样式，处理响应式布局，确保按钮、输入框、区域容器统一，同时支持hover和active状态。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #1a202c;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    padding: 1rem 1.5rem;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+button {
+    padding: 0.5rem 1rem;
+    font-size: 1rem;
+    border: none;
+    border-radius: 0.375rem;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #5b5fc1;
+    box-shadow: 0 4px 6px rgba(91, 95, 193, 0.2);
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+aside {
+    background-color: #ffffff;
+    width: 220px;
+    border-right: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column;
+}
+
+aside nav {
+    padding: 1rem;
+    flex: 1;
+}
+
+aside nav button {
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: transparent;
+    border: 1px solid #e2e8f0;
+    color: var(--text);
+    transition: all 0.2s ease;
+}
+
+aside nav button:hover {
+    background-color: #f1f5f9;
+    border-color: var(--accent);
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.page {
+    display: none;
+    flex: 1;
+    padding: 1rem;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.page.show {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+[data-role="search"] {
+    padding: 0.5rem 1rem;
+    background-color: #f1f5f9;
+    border-radius: 0.375rem;
+    margin-bottom: 1rem;
+}
+
+input[data-role="edit"], textarea[data-role="edit"] {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cbd5e0;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    resize: vertical;
+}
+
+button[data-role="export"], button[data-role="save"] {
+    margin-top: 1rem;
+    background-color: var(--accent);
+}
+
+#modal {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+footer {
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: #475569;
+    border-top: 1px solid #e2e8f0;
+}
+
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+    
+    aside {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        width: 100%;
+        z-index: 1000;
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+    }
+    
+    main {
+        margin-left: 0;
+        padding: 1rem;
+    }
+    
+    aside nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    aside nav button {
+        margin: 0.5rem 0;
+        width: 100%;
+        text-align: left;
+    }
+}

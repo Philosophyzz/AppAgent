@@ -1,0 +1,38 @@
+{
+  "name": "llm_webapp_pipeline",
+  "version": "1.0.0",
+  "description": "LLM-driven WebApp pipeline with automatic testing",
+  "main": "jest.config.js",
+  "type": "module",
+  "scripts": {
+    "test": "jest --runInBand --verbose"
+  },
+  "devDependencies": {
+    "@babel/preset-env": "^7.28.5",
+    "babel-jest": "^30.2.0",
+    "jest": "^30.2.0",
+    "jest-environment-jsdom": "^30.2.0",
+    "jsdom": "^27.1.0"
+  },
+  "babel": {
+    "presets": [
+      "@babel/preset-env"
+    ]
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "transform": {
+      "^.+\\.js$": "babel-jest"
+    },
+    "moduleFileExtensions": [
+      "js",
+      "jsx"
+    ],
+    "roots": [
+      "<rootDir>/outputs/tests",
+      "<rootDir>"
+    ]
+  },
+  "author": "",
+  "license": "ISC"
+}

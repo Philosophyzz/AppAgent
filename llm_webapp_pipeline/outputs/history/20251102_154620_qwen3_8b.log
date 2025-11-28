@@ -1,0 +1,112 @@
+=== Prompt ===
+你是一名资深软件架构调度员。下面是 meta.json 的结构化需求，请分析后决定本次流水线需要执行哪些 Agent，以及顺序。
+仅能从以下可用 Agent 列表中选择，并给出充分理由（notes）：
+["FrontendAgent", "ValidatorAgent", "TestGenAgent"]
+
+【meta.json】
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "desc": "支持创建、修改、删除笔记，能够自动记录保存时间、修改时间，可重命名笔记标题",
+      "inputs": [
+        "笔记内容",
+        "标题",
+        "保存时间",
+        "修改时间"
+      ],
+      "outputs": [
+        "保存的笔记数据",
+        "错误提示信息",
+        "导出文件"
+      ]
+    },
+    {
+      "name": "导出功能",
+      "desc": "支持将笔记导出为常见文件格式（.txt、.md、.pdf）",
+      "inputs": [
+        "笔记内容",
+        "目标路径",
+        "文件格式"
+      ],
+      "outputs": [
+        "导出的文件"
+      ]
+    },
+    {
+      "name": "异常处理模块",
+      "desc": "处理文件无法读取、删除操作确认、导出路径无写入权限等异常情况",
+      "inputs": [
+        "错误类型",
+        "用户操作"
+      ],
+      "outputs": [
+        "错误提示信息",
+        "用户确认结果"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "Electron/Qt/PyQt/Tkinter",
+    "pages": [
+      "笔记列表页",
+      "笔记编辑页",
+      "导出设置页"
+    ],
+    "components": [
+      "笔记列表",
+      "编辑框",
+      "保存按钮",
+      "导出选项",
+      "时间戳显示"
+    ]
+  },
+  "backend": {
+    "framework": "",
+    "apis": [
+      "创建笔记API",
+      "修改笔记API",
+      "删除笔记API",
+      "导出笔记API",
+      "获取笔记列表API"
+    ],
+    "has_auth": false
+  },
+  "database": {
+    "required": true,
+    "type": "JSON或SQLite",
+    "tables": [
+      "笔记表"
+    ]
+  },
+  "constraints": {
+    "frontend": [
+      "使用Electron/Qt/PyQt/Tkinter中的一种实现前端框架"
+    ],
+    "backend": [
+      "业务逻辑层需实现笔记管理、时间戳记录、导出模块"
+    ],
+    "database": [
+      "数据存储层使用JSON或SQLite"
+    ]
+  },
+  "dependencies": [
+    "需求文档",
+    "config.json"
+  ]
+}
+
+输出严格 JSON（不要解释文本），格式：
+{
+  "agents_to_run": ["FrontendAgent","ValidatorAgent","TestGenAgent"],
+  "notes": "为什么选择/排除某些 Agent"
+}
+
+=== Output ===
+{
+
+
+  "agents_to_run": ["FrontendAgent","ValidatorAgent","TestGenAgent"],
+  "notes": "需要运行 FrontendAgent 来处理前端框架选择和页面组件实现；ValidatorAgent 需要验证业务逻辑是否符合约束条件；TestGenAgent 需要生成测试用例来确保功能正确性。"
+}

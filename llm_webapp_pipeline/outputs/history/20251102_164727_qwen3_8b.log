@@ -1,0 +1,140 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题，支持导出笔记为常见文件格式（如.txt、.md、.pdf）
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页"
+]
+
+【页面组件建议】
+[
+  "笔记列表",
+  "编辑框",
+  "保存按钮",
+  "导出选项",
+  "确认对话框"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要处理用户的请求，生成一个符合要求的语义化HTML结构。首先，用户是一名前端架构工程师，负责根据模块化需求生成HTML。应用名称是Note-App，功能模块包括笔记管理，支持创建、修改、删除笔记，自动记录时间，重命名标题，导出为常见格式。页面结构建议是笔记列表页和笔记编辑页，组件建议包括笔记列表、编辑框、保存按钮、导出选项、确认对话框。
+
+首先，我需要确保生成的HTML符合语义化的要求，使用正确的标签结构。用户提到顶部有<header>显示应用标题和常用操作按钮，左侧是<aside>用于导航或列表，主体<main>包含主要功能区块，每个模块对应<section>。每个section需要根据模块的输入输出结构添加输入框、按钮、占位div。所有交互元素必须有唯一id，并添加data-role属性。如果有多个页面，在<main>中为每页创建<div class="page" data-page="xxx">结构。禁止使用内联事件和JS逻辑，引用外部资源如CSS和JS。
+
+首先，考虑页面结构。用户提到有两个页面：笔记列表页和笔记编辑页。所以需要在main中包含两个page元素，分别对应这两个页面。每个page内部会有不同的section。
+
+对于笔记列表页，左侧aside可能包含导航链接，比如切换到笔记列表或编辑页。顶部header显示应用标题和操作按钮，比如新建笔记。主体部分的main中，笔记列表页对应的page，里面包含一个section，可能是笔记列表组件，这里需要有列表展示，可能包括每个笔记的标题、创建时间、修改时间，以及操作按钮（删除、重命名、导出）。每个操作按钮需要对应的data-role，比如删除用data-role="delete"，导出用data-role="export"。同时，可能需要一个按钮用于创建新笔记，data-role="create"。
+
+然后是笔记编辑页，对应的page元素。这里主体部分的section可能包含编辑框（textarea或contenteditable区域），保存按钮（data-role="save"），导出选项（可能是一个下拉菜单或按钮，data-role="export"），以及确认对话框的占位div，比如用于删除操作时的确认弹窗。
+
+接下来，需要为每个交互元素分配唯一的id。例如，新建笔记按钮的id可以是"create-note-btn"，删除按钮的id可能是"delete-note-btn"，导出按钮的id是"export-note-btn"，保存按钮的id是"save-note-btn"，确认对话框的id是"confirm-dialog"。
+
+在aside中，导航链接可能需要切换页面，所以每个链接的data-role可能为"page-switch"，或者通过其他方式处理，但用户没有特别要求，所以可能不需要data-role，但需要确保结构正确。
+
+需要注意，每个页面的结构要正确嵌套。例如，在笔记列表页，可能有一个section包含笔记列表，每个笔记项可能有按钮，这些按钮的data-role对应操作。而笔记编辑页的section包含编辑区域、保存按钮、导出选项等。
+
+另外，用户提到导出选项需要支持多种格式，可能需要一个下拉菜单或者多个按钮，每个对应不同的格式，但用户可能希望用一个导出按钮，data-role="export"，具体格式可能在后端处理，所以这里只需要标记导出操作。
+
+确认对话框可能是一个模态框，所以用div包裹，可能有隐藏的样式，但用户没有要求样式，所以只需要结构。
+
+最后，确保所有元素都有唯一的id，并且data-role正确。例如，保存按钮的data-role是"save"，而创建类是"create"，修改类是"edit"，删除是"delete"，导出是"export"。
+
+现在，将这些结构组合起来，确保符合HTML5语义标签，如header、aside、main、section、div等。同时，引用外部CSS和JS文件。
+
+可能的结构如下：
+
+- header包含应用标题和操作按钮
+- aside包含导航链接
+- main包含两个page元素，每个对应一个页面
+  - 第一个page是笔记列表页，包含一个section，里面有笔记列表，每个笔记项有操作按钮
+  - 第二个page是笔记编辑页，包含一个section，里面有编辑框、保存按钮、导出选项、确认对话框
+
+需要确保每个元素的id唯一，比如笔记列表页的section可能有id="note-list-section"，编辑页的section有id="note-edit-section"。每个操作按钮的id需要唯一，比如删除按钮的id可以是"delete-note-btn"，导出按钮的，保存按钮等。
+
+现在，开始编写HTML代码，确保结构正确，符合用户的所有要求，没有内联事件，正确引用CSS和JS。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="create-note-btn" data-role="create">新建笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav>
+            <button data-page="note-list" data-role="page-switch">笔记列表</button>
+            <button data-page="note-edit" data-role="page-switch">编辑笔记</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section">
+                <h2>笔记列表</h2>
+                <div id="note-list-container">
+                    <!-- 笔记项将动态插入 -->
+                </div>
+                <div id="note-actions">
+                    <button id="export-all-btn" data-role="export">导出全部笔记</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit">
+            <section id="note-edit-section">
+                <h2>编辑笔记</h2>
+                <div id="edit-content" contenteditable="true"></div>
+                <div id="edit-controls">
+                    <button id="save-note-btn" data-role="save">保存笔记</button>
+                    <button id="export-note-btn" data-role="export">导出笔记</button>
+                </div>
+                <div id="confirm-dialog" data-role="confirm">
+                    <p>确定要删除此笔记吗？</p>
+                    <button id="confirm-yes">确认</button>
+                    <button id="confirm-no">取消</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+```

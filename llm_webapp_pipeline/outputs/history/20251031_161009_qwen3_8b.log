@@ -1,0 +1,225 @@
+=== Prompt ===
+你是高级前端工程专家，请审查以下前端三件套，确保交互逻辑完整且可用。
+目标是一个 Web 应用：WebApp。
+核心功能：未说明
+
+【HTML】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <div id="headerActions">
+            <button id="btnCreate" data-role="create">新建笔记</button>
+            <button id="btnSearch" data-role="search">搜索</button>
+        </div>
+    </header>
+    <main>
+        <div id="dataArea">
+            <!-- 动态内容容器：列表/详情/表单将在此渲染 -->
+        </div>
+    </main>
+    <footer>
+        <p>© 2023 Note-App</p>
+    </footer>
+</body>
+</html>
+
+【CSS】
+:root {
+    --bg: #f5f7fa;
+    --accent: #4f46e5;
+    --text: #1e293b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: var(--accent);
+    flex: 1;
+}
+
+#headerActions {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 16px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #4338ca;
+    box-shadow: 0 2px 6px rgba(70, 70, 230, 0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+main {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+#dataArea {
+    min-height: 100px;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.9rem;
+    padding: 10px 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 10px;
+    border
+
+【JS】
+// 初始化数据
+let notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+// 事件绑定
+document.getElementById('btnCreate').addEventListener('click', () => {
+    showCreateForm();
+});
+
+document.getElementById('btnSearch').addEventListener('click', () => {
+    const keyword = prompt('请输入搜索关键词：');
+    if (keyword) {
+        const filtered = notes.filter(note => note.content.includes(keyword));
+        renderList(filtered);
+    }
+});
+
+// 显示创建表单
+function showCreateForm() {
+    const form = document.createElement('div');
+    form.innerHTML = `
+        <textarea id="noteContent" placeholder="输入笔记内容..." required></textarea>
+        <button id="btnSave">保存</button>
+    `;
+    document.getElementById('dataArea').innerHTML = '';
+    document.getElementById('dataArea').appendChild(form);
+    
+    document.getElementById('btnSave').addEventListener('click', () => {
+        const content = document.getElementById('noteContent').value.trim();
+        if (content) {
+            notes.push({ id: Date.now(), content });
+            saveNotes();
+            renderList();
+        }
+    });
+}
+
+// 渲染笔记列表
+function renderList(data = notes) {
+    const container = document.getElementById('dataArea');
+    container.innerHTML = '';
+    
+    if (data.length === 0) {
+        container.innerHTML = '<p>暂无笔记</p>';
+        return;
+    }
+    
+    data.forEach(note => {
+        const div = document.createElement('div');
+        div.className = 'note-item';
+        div.innerHTML = `
+            <div class="note-content">${note.content}</div>
+            <button class="btn-delete" data-id="${note.id}">删除</button>
+        `;
+        container.appendChild(div);
+    });
+    
+    // 绑定删除按钮事件
+    container.querySelectorAll('.btn-delete').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = parseInt(btn.dataset.id);
+            notes = notes.filter(note => note.id !== id);
+            saveNotes();
+            renderList();
+        });
+    });
+}
+
+// 保存数据到本地存储
+function saveNotes() {
+    localStorage.setItem('notes', JSON.stringify(notes));
+}
+
+// 页面加载时渲染列表
+renderList();
+
+请验证以下内容：
+1. 是否所有按钮、输入框、搜索框都在 JS 中绑定了事件；
+2. 是否实现完整的 CRUD（创建/保存/删除/导出）；
+3. 是否具备搜索、toast 提示；
+4. 是否存在逻辑错误或引用缺失；
+5. 若缺失，请补全逻辑（例如忘写导出、未绑定按钮等）。
+
+⚠️ 直接输出 JSON，格式如下：
+{
+  "html_fixed": "<修正后的HTML>",
+  "css_fixed": "<修正后的CSS>",
+  "js_fixed": "<修正后的JS>"
+}
+不要输出任何解释或思考。
+
+=== Output ===
+{
+
+
+  "html_fixed": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Note-App</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n    <script src=\"app.js\"></script>\n</head>\n<body>\n    <header>\n        <h1>Note-App</h1>\n        <div id=\"headerActions\">\n            <button id=\"btnCreate\" data-role=\"create\">新建笔记</button>\n            <button id=\"btnSearch\" data-role=\"search\">搜索</button>\n        </div>\n    </header>\n    <main>\n        <div id=\"dataArea\">\n            <!-- 动态内容容器：列表/详情/表单将在此渲染 -->\n        </div>\n    </main>\n    <footer>\n        <p>© 2023 Note-App</p>\n    </footer>\n</body>\n</html>",
+  "css_fixed": ":root {\n    --bg: #f5f7fa;\n    --accent: #4f46e5;\n    --text: #1e293b;\n}\n\n* {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 0;\n    scroll-behavior: smooth;\n}\n\nbody {\n    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n    line-height: 1.6;\n    color: var(--text);\n    background-color: var(--bg);\n    padding: 20px;\n}\n\nheader {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    margin-bottom: 20px;\n    flex-wrap: wrap;\n    gap: 15px;\n}\n\nheader h1 {\n    font-size: 1.8rem;\n    color: var(--accent);\n    flex: 1;\n}\n\n#headerActions {\n    display: flex;\n    gap: 10px;\n}\n\nbutton {\n    padding: 10px 16px;\n    font-size: 1rem;\n    border: none;\n    border-radius: 6px;\n    background-color: var(--accent);\n    color: white;\n    cursor: pointer;\n    transition: all 0.2s ease;\n}\n\nbutton:hover {\n    background-color: #4338ca;\n    box-shadow: 0 2px 6px rgba(70, 70, 230, 0.3);\n}\n\nbutton:active {\n    transform: scale(0.98);\n}\n\nmain {\n    background-color: white;\n    border-radius: 10px;\n    padding: 20px;\n    box-shadow: 0 2px 10px rgba(0,0,0,0.1);\n    margin-bottom: 30px;\n}\n\n#dataArea {\n    min-height: 100px;\n    padding: 15px;\n    border: 1px solid #e2e8f0;\n    border-radius: 8px;\n    background-color: #fff;\n}\n\n.note-item {\n    padding: 15px;\n    margin-bottom: 15px;\n    background-color: #f9fafb;\n    border-radius: 6px;\n    box-shadow: 0 1px 3px rgba(0,0,0,0.05);\n}\n\n.note-content {\n    white-space: pre-wrap;\n    word-wrap: break-word;\n}\n\n.btn-delete {\n    margin-left: 10px;\n    padding: 6px 12px;\n    font-size: 0.9rem;\n    background-color: #ef4444;\n    border: none;\n    border-radius: 4px;\n    color: white;\n    cursor: pointer;\n}\n\n.btn-delete:hover {\n    background-color: #dc2626;\n}\n\nfooter {\n    text-align: center;\n    color: #64748b;\n    font-size: 0.9rem;\n    padding: 10px 0;\n    border-top: 1px solid #e2e8f0;\n}\n\ninput[type=\"text\"] {\n    width: 100%;\n    padding: 12px 14px;\n    margin-top: 10px;\n    border: 1px solid #ccc;\n    border-radius: 6px;\n    font-size: 1rem;\n}\n\n.toast {\n    position: fixed;\n    top: 20px;\n    right: 20px;\n    padding: 15px 25px;\n    background-color: #2563eb;\n    color: white;\n    border-radius: 6px;\n    font-size: 1rem;\n    display: none;\n    animation: slideDown 0.3s ease-out;\n}\n\n@keyframes slideDown {\n    from { transform: translateY(-100%); opacity: 0; }\n    to { transform: translateY(0); opacity: 1; }\n}",
+  "js_fixed": "// 初始化数据\nlet notes = JSON.parse(localStorage.getItem('notes')) || [];\n\n// 事件绑定\ndocument.getElementById('btnCreate').addEventListener('click', () => {\n    showCreateForm();\n});\n\ndocument.getElementById('btnSearch').addEventListener('click', () => {\n    const keyword = prompt('请输入搜索关键词：');\n    if (keyword) {\n        const filtered = notes.filter(note => note.content.includes(keyword));\n        renderList(filtered);\n    }\n});\n\n// 显示创建表单\nfunction showCreateForm() {\n    const form = document.createElement('div');\n    form.innerHTML = `\\n        <textarea id=\"noteContent\" placeholder=\"输入笔记内容...\" required></textarea>\\n        <button id=\"btnSave\">保存</button>\\n    `;\n    document.getElementById('dataArea').innerHTML = '';\n    document.getElementById('dataArea').appendChild(form);\n    \n    document.getElementById('btnSave').addEventListener('click', () => {\n        const content = document.getElementById('noteContent').value.trim();\n        if (content) {\n            notes.push({ id: Date.now(), content });\n            saveNotes();\n            renderList();\n            showSuccessToast('笔记保存成功');\n        }\n    });\n}\n\n// 渲染笔记列表\nfunction renderList(data = notes) {\n    const container = document.getElementById('dataArea');\n    container.innerHTML = '';\n    \n    if (data.length === 0) {\n        container.innerHTML = '<p>暂无笔记</p>';\n        return;\n    }\n    \n    data.forEach(note => {\n        const div = document.createElement('div');\n        div.className = 'note-item';\n        div.innerHTML = `\\n            <div class=\"note-content\">${note.content}</div>\\n            <button class=\"btn-delete\" data-id=\"${note.id}\">删除</button>\\n        `;\n        container.appendChild(div);\n    });\n    \n    // 绑定删除按钮事件\n    container.querySelectorAll('.btn-delete').forEach(btn => {\n        btn.addEventListener('click', () => {\n            const id = parseInt(btn.dataset.id);\n            notes = notes.filter(note => note.id !== id);\n            saveNotes();\n            renderList();\n            showSuccessToast('笔记删除成功');\n        });\n    });\n}\n\n// 保存数据到本地存储\nfunction saveNotes() {\n    localStorage.setItem('notes', JSON.stringify(notes));\n}\n\n// 显示成功提示\nfunction showSuccessToast(message) {\n    const toast = document.createElement('div');\n    toast.className = 'toast';\n    toast.textContent = message;\n    document.body.appendChild(toast);\n    \n    setTimeout(() => {\n        toast.style.display = 'none';\n        setTimeout(() => {\n            toast.remove();\n        }, 300);\n    }, 1500);\n}\n\n// 页面加载时渲染列表\nrenderList();"
+}

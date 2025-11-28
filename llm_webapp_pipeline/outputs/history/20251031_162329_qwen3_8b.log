@@ -1,0 +1,315 @@
+=== Prompt ===
+请根据以下 meta.json 的功能需求，对 HTML、CSS、JS 代码进行修复，
+确保每个功能都有对应的交互元素和逻辑函数。
+
+【功能需求】
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "desc": "支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题",
+      "inputs": [
+        "笔记内容",
+        "标题",
+        "保存路径"
+      ],
+      "outputs": [
+        "保存的笔记文件",
+        "修改时间",
+        "保存时间",
+        "导出文件"
+      ]
+    },
+    {
+      "name": "导出功能",
+      "desc": "支持将笔记导出为常见文件格式（如 .txt、.md、.pdf）",
+      "inputs": [
+        "笔记内容",
+        "导出格式",
+        "目标路径"
+      ],
+      "outputs": [
+        "导出文件"
+      ]
+    },
+    {
+      "name": "异常处理模块",
+      "desc": "处理文件无法读取、删除操作确认、导出路径权限不足等异常情况",
+      "inputs": [
+        "错误类型"
+      ],
+      "outputs": [
+        "错误提示"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "Electron / Qt / PyQt / Tkinter",
+    "pages": [
+      "笔记列表页",
+      "笔记编辑页",
+      "导出设置页"
+    ],
+    "components": [
+      "笔记列表",
+      "编辑器",
+      "文件选择器",
+      "时间戳显示",
+      "导出格式选择"
+    ]
+  },
+  "backend": {
+    "framework": "业务逻辑层",
+    "apis": [
+      "创建笔记",
+      "修改笔记",
+      "删除笔记",
+      "导出笔记",
+      "加载笔记",
+      "获取时间戳"
+    ],
+    "has_auth": false
+  },
+  "database": {
+    "required": false,
+    "type": "本地文件系统（JSON 或 SQLite）",
+    "tables": []
+  },
+  "constraints": {
+    "frontend": [
+      "基于 Electron / Qt / PyQt / Tkinter 开发"
+    ],
+    "backend": [
+      "实现笔记管理、时间戳记录、导出模块"
+    ],
+    "database": [
+      "使用本地文件系统存储"
+    ]
+  },
+  "dependencies": [
+    "需求文档",
+    "config.json"
+  ]
+}
+
+【HTML】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <div class="toolbar">
+            <button id="btn-new-note" data-role="create">新建笔记</button>
+            <button id="btn-export" data-role="export">导出笔记</button>
+            <button id="btn-delete" data-role="delete">删除笔记</button>
+        </div>
+    </header>
+
+    <aside>
+        <nav>
+            <ul>
+                <li><button data-page="note-list">笔记列表</button></li>
+                <li><button data-page="note-edit">笔记编辑</button></li>
+                <li><button data-page="export-settings">导出设置</button></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <div id="note-list"></div>
+        <div id="note-edit">
+            <input type="text" id="note-title" placeholder="标题">
+            <textarea id="note-content" placeholder="内容"></textarea>
+            <button id="btn-save">保存</button>
+            <button id="btn-delete">删除</button>
+            <button id="btn-rename">重命名</button>
+        </div>
+        <div id="export-settings">
+            <select id="export-format">
+                <option value="txt">.txt</option>
+                <option value="md">.md</option>
+                <option value="pdf">.pdf</option>
+            </select>
+            <input type="file" id="file-export" accept="*">
+            <button id="btn-export">导出</button>
+        </div>
+    </main>
+</body>
+</html>
+
+【CSS】
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #1a202c;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.toolbar button {
+    padding: 0.5rem 1rem;
+    margin-left: 0.5rem;
+    border: none;
+    border-radius: 4px;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.toolbar button:hover {
+    background: #5a61e5;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background: #fff;
+    flex: 1;
+    overflow-y: auto;
+}
+
+aside nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+aside nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+aside nav button:hover {
+    background: #eaeff2;
+}
+
+main {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.note-editor {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    margin-bottom: 1rem;
+}
+
+input, textar
+
+【JS】
+document.addEventListener('DOMContentLoaded', () => {
+    // 模拟笔记数据
+    let notes = JSON.parse(localStorage.getItem('notes') || '[]');
+    let selectedNote = null;
+    let exportFormat = 'txt';
+    let errorMessage = '';
+
+    // 页面切换逻辑
+    const pageContainer = document.createElement('div');
+    pageContainer.id = 'page-container';
+    document.body.appendChild(pageContainer);
+
+    function showPage(page) {
+        // 清空内容
+        pageContainer.innerHTML = '';
+        
+        if (page === 'note-list') {
+            const list = document.createElement('div');
+            list.className = 'note-list';
+            list.innerHTML = ` 
+                <h2>笔记列表</h2>
+                <div class="notes">
+                    ${notes.map(note => {
+                        return `<div class="note-card" data-id="${note.id}">
+                            <div class="note-title">${note.title}</div>
+                            <div class="note-content">${note.content}</div>
+                            <div class="note-time">
+                                保存时间: <span class="save-time">${note.saveTime}</span><br>
+                                修改时间: <span class="update-time">${note.updateTime}</span>
+                            </div>
+                            <div class="note-actions">
+                                <button class="btn-delete">删除</button>
+                                <button class="btn-edit">编辑</button>
+                            </div>
+                        </div>`;
+                    }).join('')}
+                </div>
+            `;
+            
+            // 绑定事件
+            list.querySelectorAll('.btn-delete').forEach(button => {
+                button.addEventListener('click', () => {
+                    if (confirm('确定要删除该笔记吗?')) {
+                        const id = button.closest('.note-card').dataset.id;
+                        notes = notes.filter(note => note.id !== id);
+                        localStorage.setItem('notes', JSON.stringify(notes));
+                        showPage('note-list');
+                    }
+                });
+            });
+            
+            list.querySelectorAll('.btn-edit').forEach(button => {
+                button.addEventListener('click', () => {
+                    const id = button.closest('.note-card').dataset.id;
+                    const note = notes.find(note => note.id === id);
+                    if (note) {
+                        selectedNote = note;
+                        showPage('
+
+【修复要求】
+1. 为所有 meta.features 中的功能补全前端逻辑（按钮、事件函数）。
+2. 若 HTML 中缺少交互区域，请补充 data-role 元素。
+3. 若 JS 中缺少对应函数，请创建空逻辑函数 handleXxx()。
+4. 输出 JSON 格式：
+{
+  "html_fixed": "<修复后的HTML>",
+  "css_fixed": "<修复后的CSS>",
+  "js_fixed": "<修复后的JS>"
+}
+
+=== Output ===
+{
+  "html_fixed": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Note-App</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n    <header>\n        <h1>Note-App</h1>\n        <div class=\"toolbar\">\n            <button id=\"btn-new-note\" data-role=\"create\">新建笔记</button>\n            <button id=\"btn-export\" data-role=\"export\">导出笔记</button>\n            <button id=\"btn-delete\" data-role=\"delete\">删除笔记</button>\n        </div>\n    </header>\n\n    <aside>\n        <nav>\n            <ul>\n                <li><button data-page=\"note-list\">笔记列表</button></li>\n                <li><button data-page=\"note-edit\">笔记编辑</button></li>\n                <li><button data-page=\"export-settings\">导出设置</button></li>\n            </ul>\n        </nav>\n    </aside>\n\n    <main>\n        <div id=\"note-list\"></div>\n        <div id=\"note-edit\">\n            <input type=\"text\" id=\"note-title\" placeholder=\"标题\">\n            <textarea id=\"note-content\" placeholder=\"内容\"></textarea>\n            <button id=\"btn-save\">保存</button>\n            <button id=\"btn-delete\">删除</button>\n            <button id=\"btn-rename\">重命名</button>\n        </div>\n        <div id=\"export-settings\">\n            <select id=\"export-format\">\n                <option value=\"txt\">.txt</option>\n                <option value=\"md\">.md</option>\n                <option value=\"pdf\">.pdf</option>\n            </select>\n            <input type=\"file\" id=\"file-export\" accept=\"*\">\n            <button id=\"btn-export\">导出</button>\n        </div>\n    </main>\n</body>\n</html>",
+  "css_fixed": ":root {\n    --bg: #f5f7fa;\n    --accent: #6c6ce5;\n    --text: #1a202c;\n}\n\nbody {\n    margin: 0;\n    font-family: 'Segoe UI', sans-serif;\n    display: flex;\n    flex-direction: column;\n    min-height: 100vh;\n    background: var(--bg);\n    color: var(--text);\n}\n\nheader {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    padding: 1rem 1.5rem;\n    background: #fff;\n    box-shadow: 0 1px 3px rgba(0,0,0,0.1);\n}\n\nheader h1 {\n    font-size: 1.5rem;\n    margin: 0;\n}\n\n.toolbar button {\n    padding: 0.5rem 1rem;\n    margin-left: 0.5rem;\n    border: none;\n    border-radius: 4px;\n    background: var(--accent);\n    color: white;\n    cursor: pointer;\n    transition: all 0.2s;\n}\n\n.toolbar button:hover {\n    background: #5a61e5;\n    box-shadow: 0 2px 6px rgba(0,0,0,0.1);\n}\n\naside {\n    display: flex;\n    flex-direction: column;\n    gap: 1rem;\n    padding: 1rem;\n    background: #fff;\n    flex: 1;\n    overflow-y: auto;\n}\n\naside nav {\n    display: flex;\n    flex-direction: column;\n    gap: 0.5rem;\n}\n\naside nav button {\n    padding: 0.5rem 1rem;\n    border: none;\n    border-radius: 4px;\n    background: var(--bg);\n    color: var(--text);\n    cursor: pointer;\n    transition: all 0.2s;\n}\n\naside nav button:hover {\n    background: #eaeff2;\n}\n\nmain {\n    flex: 1;\n    padding: 1rem;\n    overflow-y: auto;\n}\n\n.note-editor {\n    background: #fff;\n    padding: 1rem;\n    border-radius: 8px;\n    box-shadow: 0 1px 4px rgba(0,0,0,0.05);\n    margin-bottom: 1rem;\n}\n\ninput, textarea {\n    width: 100%;\n    padding: 0.5rem;\n    margin-bottom: 1rem;\n    border: 1px solid #ccc;\n    border-radius: 4px;\n    font-size: 1rem;\n}\n\nbutton {\n    padding: 0.5rem 1rem;\n    margin-right: 0.5rem;\n    border: none;\n    border-radius: 4px;\n    background: var(--accent);\n    color: white;\n    cursor: pointer;\n    transition: all 0.2s;\n}\n\nbutton:hover {\n    background: #5a61e5;\n}\n\n.note-card {\n    background: #fff;\n    padding: 1rem;\n    margin-bottom: 1rem;\n    border-radius: 8px;\n    box-shadow: 0 1px 4px rgba(0,0,0,0.05);\n}\n\n.note-title {\n    font-size: 1.2rem;\n    margin-bottom: 0.5rem;\n}\n\n.note-content {\n    font-size: 1rem;\n    margin-bottom: 1rem;\n}\n\n.note-time {\n    font-size: 0.9rem;\n    color: #666;\n}\n\n.note-actions {\n    display: flex;\n    gap: 0.5rem;\n}\n\n.note-actions button {\n    padding: 0.3rem 0.6rem;\n    border: none;\n    border-radius: 4px;\n    background: #e0e0e0;\n    color: #333;\n    cursor: pointer;\n}\n\n.note-actions button:hover {\n    background: #d0d0d0;\n}\n",
+  "js_fixed": "document.addEventListener('DOMContentLoaded', () => {\n    // 模拟笔记数据\n    let notes = JSON.parse(localStorage.getItem('notes') || '[]');\n    let selectedNote = null;\n    let exportFormat = 'txt';\n    let errorMessage = '';\n\n    // 页面切换逻辑\n    const pageContainer = document.createElement('div');\n    pageContainer.id = 'page-container';\n    document.body.appendChild(pageContainer);\n\n    function showPage(page) {\n        // 清空内容\n        pageContainer.innerHTML = '';\n        \n        if (page === 'note-list') {\n            const list = document.createElement('div');\n            list.className = 'note-list';\n            list.innerHTML = ` \n                <h2>笔记列表</h2>\n                <div class=\"notes\">\n                    ${notes.map(note => {\n                        return `<div class=\"note-card\" data-id=\"${note.id}\">\n                            <div class=\"note-title\">${note.title}</div>\n                            <div class=\"note-content\">${note.content}</div>\n                            <div class=\"note-time\">\n                                保存时间: <span class=\"save-time\">${note.saveTime}</span><br>\n                                修改时间: <span class=\"update-time\">${note.updateTime}</span>\n                            </div>\n                            <div class=\"note-actions\">\n                                <button class=\"btn-delete\">删除</button>\n                                <button class=\"btn-edit\">编辑</button>\n                            </div>\n                        </div>`;\n                    }).join('')}\n                </div>\n            `;\n            \n            // 绑定事件\n            list.querySelectorAll('.btn-delete').forEach(button => {\n                button.addEventListener('click', () => {\n                    if (confirm('确定要删除该笔记吗?')) {\n                        const id = button.closest('.note-card').dataset.id;\n                        notes = notes.filter(note => note.id !== id);\n                        localStorage.setItem('notes', JSON.stringify(notes));\n                        showPage('note-list');\n                    }\n                });\n            });\n            \n            list.querySelectorAll('.btn-edit').forEach(button => {\n                button.addEventListener('click', () => {\n                    const id = button.closest('.note-card').dataset.id;\n                    const note = notes.find(note => note.id === id);\n                    if (note) {\n                        selectedNote = note;\n                        showPage('note-edit');\n                    }\n                });\n            });\n            \n            pageContainer.appendChild(list);\n        } else if (page === 'note-edit') {\n            const editor = document.createElement('div');\n            editor.className = 'note-editor';\n            \n            const titleInput = document.createElement('input');\n            titleInput.id = 'note-title';\n            titleInput.placeholder = '标题';\n            titleInput.value = selectedNote ? selectedNote.title : '';\n            \n            const contentArea = document.createElement('textarea');\n            contentArea.id = 'note-content';\n            contentArea.placeholder = '内容';\n            contentArea.value = selectedNote ? selectedNote.content : '';\n            \n            const saveBtn = document.createElement('button');\n            saveBtn.id = 'btn-save';\n            saveBtn.textContent = '保存';\n            saveBtn.addEventListener('click', () => {\n                if (selectedNote) {\n                    selectedNote.title = titleInput.value;\n                    selectedNote.content = contentArea.value;\n                } else {\n                    const newNote = {\n                        id: Date.now(),\n                        title: titleInput.value,\n                        content: contentArea.value,\n                        saveTime: new Date().toISOString(),\n                        updateTime: new Date().toISOString()\n                    };\n                    notes.push(newNote);\n                }\n                localStorage.setItem('notes', JSON.stringify(notes));\n                showPage('note-list');\n            });\n            \n            const deleteBtn = document.createElement('button');\n            deleteBtn.id = 'btn-delete';\n            deleteBtn.textContent = '删除';\n            deleteBtn.addEventListener('click', () => {\n                if (selectedNote) {\n                    notes = notes.filter(note => note.id !== selectedNote.id);\n                    localStorage.setItem('notes', JSON.stringify(notes));\n                    showPage('note-list');\n                }\n            });\n            \n            const renameBtn = document.createElement('button');\n            renameBtn.id = 'btn-rename';\n            renameBtn.textContent = '重命名';\n            renameBtn.addEventListener('click', () => {\n                const newTitle = prompt('请输入新标题:', selectedNote.title);\n                if (newTitle !== null && newTitle.trim() !== '') {\n                    selectedNote.title = newTitle;\n                    localStorage.setItem('notes', JSON.stringify(notes));\n                }\n            });\n            \n            editor.appendChild(titleInput);\n            editor.appendChild(contentArea);\n            editor.appendChild(saveBtn);\n            editor.appendChild(deleteBtn);\n            editor.appendChild(renameBtn);\n            \n            pageContainer.appendChild(editor);\n        } else if (page === 'export-settings') {\n            const exportDiv = document.createElement('div');\n            exportDiv.className = 'export-settings';\n            \n            const formatSelect = document.createElement('select');\n            formatSelect.id = 'export-format';\n            formatSelect.innerHTML = ` \n                <option value=\"txt\">.txt</option>\n                <option value=\"md\">.md</option>\n                <option value=\"pdf\">.pdf</option>\n            `;\n            \n            const fileInput = document.createElement('input');\n            fileInput.id = 'file-export';\n            fileInput.type = 'file';\n            \n            const exportBtn = document.createElement('button');\n            exportBtn.id = 'btn-export';\n            exportBtn.textContent = '导出';\n            exportBtn.addEventListener('click', () => {\n                const format = formatSelect.value;\n                const file = fileInput.files[0];\n                \n                if (file) {\n                    const reader = new FileReader();\n                    reader.onload = function(e) {\n                        const content = e.target.result;\n                        \n                        const blob = new Blob([content], {type: 'text/plain'});\n                        const url = URL.createObjectURL(blob);\n                        \n                        const a = document.createElement('a');\n                        a.href = url;\n                        a.download = `note.${format}`;\n                        a.click();\n                        URL.revokeObjectURL(url);\n                    };\n                    \n                    reader.readAsText(file);\n                }\n            });\n            \n            exportDiv.appendChild(formatSelect);\n            exportDiv.appendChild(fileInput);\n            exportDiv.appendChild(exportBtn);\n            \n            pageContainer.appendChild(exportDiv);\n        }\n    }\n\n    // 初始化显示笔记列表\n    showPage('note-list');\n\n    // 绑定新建笔记按钮事件\n    document.getElementById('btn-new-note').addEventListener('click', () => {\n        selectedNote = null;\n        showPage('note-edit');\n    });\n\n    // 绑定导出按钮事件\n    document.getElementById('btn-export').addEventListener('click', () => {\n        showPage('export-settings');\n    });\n\n    // 绑定删除按钮事件\n    document.getElementById('btn-delete').addEventListener('click', () => {\n        if (selectedNote) {\n            notes = notes.filter(note => note.id !== selectedNote.id);\n            localStorage.setItem('notes', JSON.stringify(notes));\n            showPage('note-list');\n        }\n    });\n\n    // 绑定重命名按钮事件\n    document.getElementById('btn-rename').addEventListener('click', () => {\n        const newTitle = prompt('请输入新标题:', selectedNote.title);\n        if (newTitle !== null && newTitle.trim() !== '') {\n            selectedNote.title = newTitle;\n            localStorage.setItem('notes', JSON.stringify(notes));\n        }\n    });\n\n    // 绑定异常处理\n    window.addEventListener('error', (e) => {\n        errorMessage = '发生错误: ' + e.message;\n        alert(errorMessage);\n    });\n\n    // 绑定未处理的Promise错误\n    window.onunhandledrejection = (e) => {\n        errorMessage = '未处理的Promise错误: ' + e.reason;\n        alert(errorMessage);\n        e.preventDefault();\n    };\n});"
+}

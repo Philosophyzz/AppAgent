@@ -1,0 +1,116 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+WebApp
+
+【功能模块】
+
+
+【页面结构建议】
+[]
+
+【页面组件建议】
+[]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要处理用户的请求，生成一个符合要求的语义化HTML结构。首先，用户是一名前端架构工程师，负责根据模块化需求生成HTML。用户提供的信息包括应用名称WebApp，但功能模块、页面结构建议和组件建议都是空的。这可能意味着用户还没有提供具体的模块信息，或者他们希望我根据常见结构生成一个示例。
+
+接下来，我需要仔细分析用户的生成目标。用户要求生成语义化的HTML5结构，包含顶部header、左侧aside、主体main，每个模块对应一个section，并且每个元素要有唯一的id和适当的data-role属性。同时，禁止使用内联事件和JS逻辑，只引用外部资源。
+
+由于用户没有提供具体的模块信息，我需要假设一些常见的功能模块来构建示例。例如，常见的模块可能包括仪表盘、用户管理、数据展示等。每个模块对应的section需要包含输入框、按钮和占位div，并且要符合语义化标签的使用。
+
+在构建HTML结构时，我需要确保每个部分符合语义化标签的使用规范。例如，header用于顶部导航，aside用于侧边栏，main作为主要内容区域，每个模块使用section标签。同时，每个交互元素如按钮和输入框需要添加唯一的id，并根据操作类型添加相应的data-role属性，如创建、修改、删除等。
+
+另外，用户提到如果存在多个页面，需要在main中使用div.page结构，并设置data-page属性。由于用户没有指定多个页面，我可能需要假设一个单一页面的结构，或者在示例中包含一个页面的示例。
+
+还需要注意外部资源的引用，正确添加link和script标签，指向style.css和app.js。同时，确保不使用任何内联事件处理，保持HTML的纯净。
+
+现在，我需要检查是否有遗漏的要求。例如，每个section需要根据模块的输入输出结构添加相应的元素，但因为没有具体模块信息，可能需要使用通用的输入框和按钮作为示例。同时，确保所有元素都有唯一的id，这可能需要为每个元素生成唯一的id值，比如使用模块名称和元素类型组合。
+
+最后，生成HTML时要严格遵循用户的要求，不使用Markdown，不添加注释，只输出纯HTML。需要确保结构正确，语义清晰，符合现代前端开发的最佳实践。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>WebApp</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>WebApp</h1>
+        <nav>
+            <button id="new-project" data-role="create">新建项目</button>
+            <button id="search-btn" data-role="search">搜索</button>
+        </nav>
+    </header>
+    <aside>
+        <nav id="module-nav">
+            <ul>
+                <li><button id="nav-dashboard" data-role="switch">仪表盘</button></li>
+                <li><button id="nav-users" data-role="switch">用户管理</button></li>
+                <li><button id="nav-reports" data-role="switch">报表中心</button></li>
+            </ul>
+        </nav>
+    </aside>
+    <main>
+        <section id="dashboard-section">
+            <h2>仪表盘</h2>
+            <div class="controls">
+                <input type="text" id="dashboard-filter" placeholder="输入过滤条件" />
+                <button id="dashboard-export" data-role="export">导出数据</button>
+            </div>
+            <div id="dashboard-content" class="content-area"></div>
+        </section>
+        <section id="users-section" class="hidden">
+            <h2>用户管理</h2>
+            <div class="form-group">
+                <input type="text" id="user-name" placeholder="用户名" />
+                <input type="email" id="user-email" placeholder="邮箱" />
+                <button id="user-create" data-role="create">创建用户</button>
+                <button id="user-edit" data,role="edit">修改用户</button>
+                <button id="user-delete" data-role="delete">删除用户</button>
+            </div>
+            <div id="user-list" class="content-area"></div>
+        </section>
+        <section id="reports-section" class="hidden">
+            <h2>报表中心</h2>
+            <div class="form-group">
+                <input type="date" id="report-date" />
+                <select id="report-type">
+                    <option value="daily">日报</option>
+                    <option value="weekly">周报</option>
+                </select>
+                <button id="report-export" data-role="export">导出报表</button>
+            </div>
+            <div id="report-preview" class="content-area"></div>
+        </section>
+    </main>
+    <script src="app.js"></script>
+</body>
+</html>
+```

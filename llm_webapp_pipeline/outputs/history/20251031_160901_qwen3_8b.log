@@ -1,0 +1,83 @@
+=== Prompt ===
+你是一名专业的前端架构工程师。  
+请根据以下功能需求（来自 meta.json），生成一个通用的 HTML5 页面结构。
+
+【应用名称】
+Note-App
+
+【功能需求】
+[]
+
+【界面元素建议】
+[]
+
+【数据结构概要】
+[]
+
+【生成目标】
+1. 根据功能内容（如创建、编辑、搜索、导出等）生成语义化 HTML。
+2. 页面应包含清晰的区域结构：
+   - <header> 顶部区域（展示标题与主要操作按钮）
+   - <aside> 侧边栏（可选，用于列表或导航）
+   - <main> 主体区域（展示数据或表单）
+   - <footer> 页脚（可选）
+3. 为每个交互组件（按钮、输入框、表单、列表项）添加唯一 id。
+4. 对具有业务语义的组件添加 data-role 属性，例如：
+   - data-role="create" / "save" / "delete" / "edit" / "search" / "export"
+   - data-role="list" / "detail" / "form" / "modal"
+5. 若 meta 中存在数据实体（如任务、记录、条目），请在 main 中留出容器区域：
+   <div id="dataArea"></div> 或类似结构，由 JS 动态填充。
+6. 所有动态元素（如列表、详情、表单）应为留白占位符，不包含业务内容。
+7. 禁止使用内联事件（如 onclick），不编写任何 JS 逻辑。
+8. 在 <head> 中引入外部文件：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+9. 若 meta 信息不足，请生成一个通用布局模板（header + main + footer）。
+10. 输出纯 HTML，不包含 Markdown、注释或思考性文字。
+
+=== Output ===
+<think>
+好的，我现在需要处理用户的请求，生成一个符合他们要求的HTML5页面结构。首先，用户是一名前端架构工程师，所以他们的需求可能比较专业，需要仔细分析。
+
+用户提供的meta.json里有应用名称Note-App，但功能需求、界面元素建议和数据结构概要都是空的。这意味着我需要根据这些空的信息生成一个通用的布局模板。根据生成目标，如果meta信息不足，就生成header、main和footer的基本结构。
+
+接下来，我需要确保页面结构符合语义化HTML的要求。顶部是<header>，包含标题和主要操作按钮。由于没有具体功能，但可能需要通用的按钮，比如创建和搜索。侧边栏<aside>可能可选，但用户没有提到，所以暂时不加。主体区域<main>里要有数据容器，比如<div id="dataArea">，由JS动态填充。页脚<footer>也是可选的，但用户可能希望有，所以加上去。
+
+每个交互组件需要唯一的id和data-role属性。比如创建按钮可以有id="btnCreate"和data-role="create"。搜索按钮同样处理。数据区域的容器需要明确的id，方便JS操作。
+
+在<head>里要引入外部CSS和JS文件，所以添加<link>和<script>标签。禁止内联事件，所以所有按钮的点击事件应该通过JS处理，但这里不需要写JS逻辑，只需结构。
+
+现在检查是否满足所有生成目标：语义化HTML、区域结构、唯一id、data-role属性、数据容器、动态元素占位符、无内联事件、正确引入外部文件。由于meta信息不足，生成通用模板，包含header、main、footer，以及必要的元素。
+
+最后，确保输出纯HTML，没有Markdown或注释。现在把这些组合起来，形成最终的HTML结构。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <div id="headerActions">
+            <button id="btnCreate" data-role="create">新建笔记</button>
+            <button id="btnSearch" data-role="search">搜索</button>
+        </div>
+    </header>
+    <main>
+        <div id="dataArea">
+            <!-- 动态内容容器：列表/详情/表单将在此渲染 -->
+        </div>
+    </main>
+    <footer>
+        <p>© 2023 Note-App</p>
+    </footer>
+</body>
+</html>
+```

@@ -1,0 +1,96 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题，支持导出为常见文件格式（.txt、.md、.pdf）
+- 异常处理: 处理文件无法读取、删除操作确认、导出路径无写入权限等异常情况
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页",
+  "导出设置页"
+]
+
+【页面组件建议】
+[
+  "笔记列表组件",
+  "编辑器组件",
+  "文件选择组件",
+  "提示弹窗"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要处理用户的请求，生成一个符合要求的语义化HTML结构。首先，我得仔细阅读用户提供的所有信息，确保不遗漏任何细节。
+
+用户的应用名称是Note-App，功能模块包括笔记管理、异常处理，页面结构建议有三个页面：笔记列表页、笔记编辑页、导出设置页。页面组件建议有四个：笔记列表组件、编辑器组件、文件选择组件、提示弹窗。生成目标有多个，包括语义化HTML、顶部header、左侧aside、主体main中的section，每个元素要有唯一id，data-role属性，页面切换用div.page，禁止内联事件，引用外部资源，纯HTML输出。
+
+首先，我需要确定HTML的结构。根据建议，顶部是header，左侧是aside，主体是main。main里需要包含三个页面，每个页面用div.page包裹，data-page属性对应页面名称。每个页面内的section对应功能模块，比如笔记列表页对应笔记列表组件，编辑页对应编辑器组件，导出设置页对应文件选择组件和提示弹窗。
+
+接下来，每个section需要根据模块的输入输出结构添加相应的元素。比如笔记列表页的section里要有列表，可能包括标题、创建时间、修改时间，以及操作按钮，这些按钮需要data-role属性，比如创建、删除等。同时，每个操作按钮需要唯一的id，比如#note-create-btn。
+
+对于笔记编辑页，需要编辑器组件，可能包括标题输入框、内容区域，以及保存、取消按钮，这些按钮的data-role应该是save和cancel。同时，可能有导出按钮，data-role是export。此外，导出设置页需要文件选择组件和提示弹窗，文件选择组件可能有文件类型选择，提示弹窗用于异常处理，比如路径无写入权限。
+
+需要注意所有交互元素必须有唯一id，比如每个按钮、输入框都要有id。同时，data-role属性要正确对应操作类型，比如创建、修改、删除、导出等。对于异常处理，可能需要在提示弹窗中使用，比如在导出时遇到错误，弹窗显示错误信息。
+
+还要确保不使用内联事件，所有JS逻辑在外部脚本中处理。引用外部CSS和JS文件，正确放置在head和body中。
+
+现在，我需要组织这些元素到HTML结构中。header部分要有应用标题和常用操作按钮，比如新建笔记。aside可能作为导航栏，切换不同的页面，每个页面的div.page在main中，根据data-page属性显示对应的内容。
+
+在笔记列表页的section中，可能需要一个div#note-list来容纳列表项，每个列表项有标题、时间等信息，并带有操作按钮，这些按钮的data-role设置为delete，id唯一。同时，可能有一个创建按钮，data-role为create，id如#note-create-btn。
+
+编辑页的section里，有标题输入框（id#note-title），内容编辑区域（id#note-content），保存按钮（data-role=save），取消按钮（data-role=cancel），以及导出按钮（data-role=export）。
+
+导出设置页的section中，文件选择组件可能有文件类型选择（id#export-format），提示弹窗可能有id#export-error，用于显示错误信息。
+
+需要检查每个元素是否都有唯一的id，data-role是否正确，页面切换的结构是否正确。同时，确保没有内联事件，所有JS和CSS引用正确。
+
+最后，生成完整的HTML代码，确保符合用户的所有要求，没有遗漏任何部分，并且结构清晰，语义化正确。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="new-note-btn" data-role="create">新建笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav aria-label="页面导航">
+            <button id="list-page-btn" data-page="笔记列表页">笔记列表</button>
+            <button id="edit-page-btn" data-page="笔记编辑页">编辑笔记</button>
+            <button id="export-page-btn" data
+```

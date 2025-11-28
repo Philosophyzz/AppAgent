@@ -1,0 +1,116 @@
+=== Prompt ===
+请根据以下抽取结果和配置，判断该 Web 应用的整体架构类型，
+并规划需要启动的 Agent 模块。
+
+【抽取结果】
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "desc": "支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名标题",
+      "inputs": [
+        "笔记内容",
+        "标题",
+        "文件路径"
+      ],
+      "outputs": [
+        "保存的笔记数据",
+        "错误提示",
+        "导出文件"
+      ]
+    },
+    {
+      "name": "导出模块",
+      "desc": "支持将笔记导出为常见文件格式（如 .txt 、.md 、.pdf ）",
+      "inputs": [
+        "笔记数据",
+        "目标文件路径"
+      ],
+      "outputs": [
+        "导出文件",
+        "错误提示"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "Electron / Qt / PyQt / Tkinter",
+    "pages": [
+      "主界面",
+      "导出设置页面"
+    ],
+    "components": [
+      "笔记编辑区域",
+      "标题输入框",
+      "保存/删除按钮",
+      "导出选项",
+      "时间戳显示"
+    ]
+  },
+  "backend": {
+    "framework": "业务逻辑层（笔记管理、时间戳记录、导出模块）",
+    "apis": [
+      "创建笔记API",
+      "修改笔记API",
+      "删除笔记API",
+      "导出笔记API",
+      "加载笔记API"
+    ],
+    "has_auth": false
+  },
+  "database": {
+    "required": false,
+    "type": "本地文件系统（JSON 或 SQLite）",
+    "tables": []
+  },
+  "constraints": {
+    "frontend": [
+      "基于 Electron / Qt / PyQt / Tkinter 开发"
+    ],
+    "backend": [
+      "实现笔记管理、时间戳记录、导出模块"
+    ],
+    "database": [
+      "使用本地文件系统存储（JSON 或 SQLite）"
+    ]
+  },
+  "dependencies": [
+    "需求文档",
+    "config.json"
+  ]
+}
+
+【配置(config.json)】
+{}
+
+现有Agent:FrontendAgent、ValidatorAgent(无BackendAgent、DatabaseAgent)
+
+请严格输出 JSON 格式：
+{
+  "app_name": "<应用名称>",
+  "architecture_type": "frontend_only | frontend_backend | fullstack",
+  "reasons": "<判断理由>",
+  "agents_to_run": ["FrontendAgent", "BackendAgent", "DatabaseAgent", "ValidatorAgent"],
+  "tech_stack": {
+    "frontend": "React/Vue/HTML",
+    "backend": "Flask/FastAPI/Node/None",
+    "database": "SQLite/MySQL/None"
+  },
+  "notes": "如果发现需求与配置矛盾，请说明。"
+}
+
+=== Output ===
+{
+
+
+  "app_name": "Note-App",
+  "architecture_type": "frontend_only",
+  "reasons": "应用的前端和后端逻辑都包含在同一个进程中，没有独立的后端服务或数据库。前端使用Electron/Qt/PyQt/Tkinter等框架，后端逻辑直接在前端处理，且使用本地文件系统存储数据。",
+  "agents_to_run": ["FrontendAgent", "ValidatorAgent"],
+  "tech_stack": {
+    "frontend": "Electron/Qt/PyQt/Tkinter",
+    "backend": "None",
+    "database": "None"
+  },
+  "notes": "应用没有独立的后端服务或数据库，因此不需要启动BackendAgent和DatabaseAgent。"
+}

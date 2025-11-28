@@ -1,0 +1,267 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js"></script>
+</head>
+<body>
+  <header role="banner">
+    <h1>Note-App</h1>
+  </header>
+
+  <main role="main">
+    <!-- 主页 -->
+    <section id="home-page" class="page" data-role="home">
+      <aside role="complementary">
+        <nav>
+          <ul>
+            <li><a href="#home-page" data-role="nav-link">主页</a></li>
+            <li><a href="#edit-page" data-role="nav-link">编辑笔记</a></li>
+            <li><a href="#export-page" data-role="nav-link">导出设置</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <header role="heading">
+          <h2>笔记列表</h2>
+        </header>
+
+        <div id="note-list" data-role="note-list">
+          <!-- 笔记列表组件将在此处渲染 -->
+        </div>
+
+        <footer role="contentinfo">
+          <button id="create-note-btn" data-role="create-note-btn">新建笔记</button>
+        </footer>
+      </main>
+    </section>
+
+    <!-- 笔记编辑页 -->
+    <section id="edit-page" class="page" data-role="edit">
+      <aside role="complementary">
+        <nav>
+          <ul>
+            <li><a href="#home-page" data-role="nav-link">主页</a></li>
+            <li><a href="#edit-page" data-role="nav-link">编辑笔记</a></li>
+            <li><a href="#export-page" data-role="nav-link">导出设置</a></li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main>
+        <header role="heading">
+          <h2>编辑笔记</h2>
+        </header>
+
+        <div id="editor-container" data-role="editor-container">
+          <!-- 编辑器组件将在此处渲染 -->
+        </div>
+
+        <footer role="contentinfo">
+          <button id="save-note-btn" data-role="save-note-btn">保存笔记</button>
+          <button id="delete-note-btn" data-role="delete-note-btn">删除笔记</button>
+        </footer>
+      </main>
+    </section>
+
+    <!-- 导出设置页 -->
+    <section id="export-page" class=
+
+=== Output ===
+```css
+:root {
+  --bg: #f9f9f9;
+  --accent: #e0e0e0;
+  --text: #333;
+  --text-light: #666;
+  --border: #ddd;
+  --hover-bg: #f0f0f0;
+  --button-bg: #ffffff;
+  --button-hover: #f5f5f5;
+  --button-text: #444;
+  --input-bg: #ffffff;
+  --input-border: #ccc;
+  --header-bg: #ffffff;
+  --shadow: rgba(0, 0, 0, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.page {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+header[role="banner"] {
+  background-color: var(--header-bg);
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+main[role="main"] {
+  display: flex;
+  flex: 1;
+  padding: 1.5rem;
+  gap: 1.5rem;
+}
+
+aside[role="complementary"] {
+  width: 200px;
+  background-color: var(--accent);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px var(--shadow);
+}
+
+nav ul {
+  list-style: none;
+}
+
+nav li {
+  margin-bottom: 0.75rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  display: block;
+  transition: background-color 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  background-color: var(--hover-bg);
+}
+
+main > header[role="heading"] {
+  margin-bottom: 1rem;
+}
+
+#note-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.note-item {
+  background-color: var(--button-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px var(--shadow);
+  transition: transform 0.2s ease;
+}
+
+.note-item:hover {
+  transform: translateY(-2px);
+}
+
+footer[role="contentinfo"] {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+button {
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: 1px solid var(--input-border);
+  padding: 0.625rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+button:hover,
+button:focus {
+  background-color: var(--button-hover);
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.editor-container {
+  background-color: var(--button-bg);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px var(--shadow);
+  margin-bottom: 1.5rem;
+}
+
+@media (max-width: 600px) {
+  .page {
+    flex-direction: column;
+  }
+
+  main[role="main"] {
+    padding: 1rem;
+  }
+
+  aside[role="complementary"] {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+
+  #note-list {
+    grid-template-columns: 1fr;
+  }
+
+  footer[role="contentinfo"] {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+```

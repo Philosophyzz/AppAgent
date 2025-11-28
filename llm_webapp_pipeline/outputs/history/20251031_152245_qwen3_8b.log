@@ -1,0 +1,86 @@
+=== Prompt ===
+你是一名专业的前端架构工程师。  
+请根据以下功能需求（来自 meta.json），生成一个通用的 HTML5 页面结构。
+
+【应用名称】
+Note-App
+
+【功能需求】
+[]
+
+【界面元素建议】
+[]
+
+【数据结构概要】
+[]
+
+【生成目标】
+1. 根据功能内容（如创建、编辑、搜索、导出等）生成语义化 HTML。
+2. 页面应包含清晰的区域结构：
+   - <header> 顶部区域（展示标题与主要操作按钮）
+   - <aside> 侧边栏（可选，用于列表或导航）
+   - <main> 主体区域（展示数据或表单）
+   - <footer> 页脚（可选）
+3. 为每个交互组件（按钮、输入框、表单、列表项）添加唯一 id。
+4. 对具有业务语义的组件添加 data-role 属性，例如：
+   - data-role="create" / "save" / "delete" / "edit" / "search" / "export"
+   - data-role="list" / "detail" / "form" / "modal"
+5. 若 meta 中存在数据实体（如任务、记录、条目），请在 main 中留出容器区域：
+   <div id="dataArea"></div> 或类似结构，由 JS 动态填充。
+6. 所有动态元素（如列表、详情、表单）应为留白占位符，不包含业务内容。
+7. 禁止使用内联事件（如 onclick），不编写任何 JS 逻辑。
+8. 在 <head> 中引入外部文件：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+9. 若 meta 信息不足，请生成一个通用布局模板（header + main + footer）。
+10. 输出纯 HTML，不包含 Markdown、注释或思考性文字。
+
+=== Output ===
+<think>
+好的，我现在需要处理用户的请求，生成一个符合他们要求的HTML5页面结构。首先，用户是一名前端架构工程师，所以他们的需求应该比较专业，需要仔细分析。
+
+用户提供的meta.json里有应用名称是Note-App，功能需求、界面元素建议和数据结构概要都是空的。这意味着我需要根据这些空的信息生成一个通用的布局模板。根据生成目标，如果meta信息不足，就生成header、main和footer的基本结构。
+
+接下来，我需要确保页面结构符合语义化标签，比如<header>、<main>和<footer>。用户还提到要包含清晰的区域划分，所以顶部区域是header，主体是main，可能还有侧边栏aside，但用户没有特别说明，所以可能不需要。不过，用户提到侧边栏是可选的，所以这里可能暂时不添加，除非有其他需求。
+
+然后，每个交互组件需要唯一的id和data-role属性。比如按钮、输入框等。但因为功能需求为空，可能需要预留一些常见的元素，比如创建按钮、搜索框等，但用户可能希望保持通用，所以可能只保留基本结构，不添加具体元素。
+
+用户要求动态元素如列表、详情、表单作为占位符，比如在main中留出一个容器，如<div id="dataArea"></div>。但因为数据结构概要为空，可能需要根据应用名称Note-App来推测，可能需要一个笔记列表或编辑区域。不过用户可能希望保持通用，所以可能只添加一个容器，由JS动态填充。
+
+另外，禁止使用内联事件，所以所有交互应该通过外部JS处理，比如在head中引入app.js。同时，需要引入样式表style.css。
+
+现在，我需要确保生成的HTML符合这些要求。首先，结构部分：header包含标题和操作按钮，main包含数据容器，footer可选。因为功能需求为空，可能不需要侧边栏。在header中，可能添加一个创建按钮，赋予id和data-role。main中的dataArea作为占位符。同时，在head中引入CSS和JS文件。
+
+检查是否所有动态元素都是留白，没有业务内容。比如，按钮没有onclick，而是通过data-role标识。可能需要添加一些示例元素，比如搜索框或导出按钮，但用户可能希望保持通用，所以可能只保留基本结构。
+
+最后，生成纯HTML，不包含任何注释或Markdown。确保所有标签正确，结构清晰，符合语义化。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <h1 id="appTitle">Note-App</h1>
+        <button id="createBtn" data-role="create">新建笔记</button>
+        <div id="searchBar" data-role="search">
+            <input type="text" id="searchInput" placeholder="搜索笔记...">
+        </div>
+    </header>
+    <main>
+        <div id="dataArea" data-role="list"></div>
+        <button id="exportBtn" data-role="export">导出笔记</button>
+    </main>
+    <footer>
+        <p data-role="footer">© 2023 Note-App</p>
+    </footer>
+</body>
+</html>
+```

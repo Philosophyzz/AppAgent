@@ -1,0 +1,129 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题，支持导出笔记为常见文件格式（.txt、.md、.pdf）
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页"
+]
+
+【页面组件建议】
+[
+  "笔记列表",
+  "编辑框",
+  "保存按钮",
+  "导出按钮",
+  "确认对话框"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要处理用户的请求，生成一个符合要求的语义化HTML结构。首先，用户希望为Note-App应用创建两个页面：笔记列表页和笔记编辑页。我需要确保结构符合模块化需求，并且遵循用户提供的所有指导方针。
+
+首先，用户要求顶部有<header>，显示应用标题和常用操作按钮。左侧是<aside>，用于导航或列表。主体部分是<main>，包含主要功能区块，每个模块对应一个<section>。每个section需要有输入框、按钮和占位div。所有交互元素必须有唯一id，并添加data-role属性。如果有多个页面，要在<main>中为每页创建<div class="page" data-page="xxx">结构。禁止使用内联事件和JS逻辑，引用外部资源。
+
+接下来，我需要考虑页面结构。笔记列表页和笔记编辑页应该作为两个不同的页面。在<main>中，每个页面用div.page包裹，data-page属性分别设置为"note-list"和"note-edit"。左侧的aside可能需要导航按钮，切换不同的页面，所以需要为每个页面设置对应的导航链接，可能用data-page属性来关联。
+
+然后，每个页面的结构。笔记列表页需要显示笔记列表，可能包含每个笔记的标题、修改时间等信息。每个笔记项可能需要有操作按钮，如编辑、删除，这些按钮需要data-role属性。同时，可能有创建笔记的按钮，data-role="create"。导出按钮可能在笔记编辑页，但用户提到导出功能在笔记管理模块，所以可能在笔记列表页或编辑页都有导出选项？需要确认用户的需求。用户提到导出按钮是组件建议之一，所以可能在编辑页有导出按钮，或者在列表页也有导出所有笔记的选项？不过用户可能希望导出按钮在编辑页，因为导出可能涉及内容，所以可能在编辑页有导出按钮，data-role="export"。
+
+笔记编辑页需要有编辑框（textarea或contenteditable），保存按钮（data-role="save"），导出按钮（data-role="export"），以及确认对话框的触发元素，比如删除按钮可能需要确认对话框，所以确认对话框可能是一个模态框，但用户没有要求具体实现，所以可能用一个div作为占位符，id为confirm-dialog。
+
+接下来，每个元素需要唯一的id。例如，笔记列表页的创建按钮id为create-note-btn，导出按钮可能在编辑页，id为export-note-btn。确认对话框的id为confirm-dialog。每个笔记项的删除按钮可能有id如delete-note-1，但需要确保唯一性，可能需要动态生成，但用户可能希望静态示例，所以可能用占位符。
+
+还要注意，每个section对应模块，比如笔记列表页的section可能包含笔记列表和操作按钮，而编辑页的section包含编辑框和按钮。需要确保每个模块的结构正确。
+
+现在，开始构建HTML结构。首先，文档类型声明和html标签，然后head部分包含link和script。body部分包含header、aside、main。header有h1标题和操作按钮，比如创建笔记的按钮。aside可能有导航链接，切换页面，比如链接到note-list和note-edit。main中的每个页面div，每个页面内部有section，section内部有各个组件。
+
+在笔记列表页的section中，可能有一个div.note-list来展示所有笔记，每个笔记项可能有div.note-item，包含标题、修改时间，以及编辑和删除按钮。这些按钮需要data-role属性，比如编辑按钮data-role="edit"，删除按钮data-role="delete"。同时，创建按钮在header里，data-role="create"。
+
+在笔记编辑页的section中，有编辑框（textarea或div），保存按钮data-role="save"，导出按钮data-role="export"，以及确认对话框的触发元素，比如删除按钮可能触发确认对话框，所以确认对话框的id为confirm-dialog，可能是一个隐藏的div，用id来引用。
+
+需要确保所有交互元素有唯一id，比如每个笔记项的删除按钮id为delete-note-1，delete-note-2等，但用户可能希望示例中使用占位符，所以可能用动态id，但示例中可能用静态id，如delete-note-1，但可能不够，所以可能需要更通用的方式。不过用户可能希望示例中展示结构，所以可能使用占位符。
+
+最后，引用外部资源，link和script标签正确放置在head中。
+
+现在，将这些思考转化为HTML代码，确保符合所有要求，没有内联事件，结构正确，语义化标签使用正确。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="create-note-btn" data-role="create">新建笔记</button>
+            <button id="export-all-btn" data-role="export">导出所有笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav>
+            <button data-page="note-list">笔记列表</button>
+            <button data-page="note-edit">编辑笔记</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section>
+                <h2>我的笔记</h2>
+                <div id="note-list" class="note-list">
+                    <!-- 笔记项将动态渲染 -->
+                    <div class="note-item" data-id="note-1">
+                        <div class="note-header">
+                            <span class="note-title" data-role="rename">示例笔记</span>
+                            <span class="note-meta">最后修改：2023-10-05</span>
+                        </div>
+                        <div class="note-actions">
+                            <button data-role="edit" data-note-id="note-1">编辑</button>
+                            <button data-role="delete" data-note-id="note-1">删除</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit">
+            <section>
+                <h2>编辑笔记</h2>
+                <div class="editor">
+                    <textarea id="note-content" data-role="edit" placeholder="在此输入笔记内容..."></textarea>
+                </div>
+                <div class="action-bar">
+                    <button id="save-note-btn" data-role="save">保存笔记</button>
+                    <button id="export-note-btn" data
+```

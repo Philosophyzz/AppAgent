@@ -1,0 +1,185 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题，支持导出为常见文件格式（.txt, .md, .pdf）
+
+【页面组件建议】
+[
+  "笔记列表",
+  "编辑器",
+  "文件导出选择器",
+  "确认对话框"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 确保所有外部文件（如 CSS、JS）正确引用，且路径正确：
+   - 如 <script src="app.js"></script> 和 <link rel="stylesheet" href="style.css" />。
+3. 所有交互元素必须添加唯一 id 和 data-role 属性。
+4. 禁止使用内联事件（如 onclick），不包含 JS 逻辑。
+5. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+【其他要求】
+1. 引用外部资源时，请确保文件路径正确，且能够被访问。
+2. 检查 HTML 是否缺少必要的元素或文件引用。
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个语义化的HTML结构，用于他们的Note-App应用。首先，我要仔细理解用户的需求。用户是前端架构工程师，负责根据模块化需求生成HTML。应用名称是Note-App，功能模块包括笔记管理，支持创建、修改、删除笔记，自动记录保存和修改时间，重命名标题，以及导出为常见格式。页面组件建议有四个：笔记列表、编辑器、文件导出选择器和确认对话框。
+
+首先，我需要确保生成的HTML符合语义化标准，使用正确的HTML5标签。比如，整个应用应该有一个根容器，可能用<section>或者<div>，但更合适的可能是使用<main>标签，因为这是主要内容区域。然后，各个功能模块需要对应到不同的部分。
+
+接下来是页面组件。笔记列表应该放在一个容器里，可能用<article>或者<div>，但考虑到列表的结构，可能用<ul>或者<section>。编辑器部分需要一个文本区域，可能用<textarea>，但根据用户提到的组件建议，可能需要一个更结构化的容器，比如<div id="editor">。文件导出选择器可能是一个下拉菜单或者按钮，触发导出选项，所以用<select>或者<div>带按钮。确认对话框应该是一个模态框，使用<div>带id和角色属性。
+
+然后，用户要求所有外部资源正确引用，比如CSS和JS文件。需要确保<link>和<script>标签正确，路径正确。比如，可能放在head部分，CSS在head里，JS在body底部。
+
+所有交互元素必须有唯一的id和data-role属性。比如，笔记列表的每个项目可能有id="note-1"，data-role="note-item"。确认对话框可能有id="confirm-dialog"，data-role="dialog"。
+
+禁止使用内联事件，所以不能有onclick，而是用data属性来绑定事件，比如data-action="delete"。同时，不包含JS逻辑，所以HTML中不需要写任何脚本，只是结构。
+
+检查是否有遗漏的元素或文件引用。比如，是否所有组件都被包含，是否有必要的meta标签，比如viewport，字符集等。可能还需要考虑移动端适配，但用户没特别说明，可能暂时不需要。
+
+现在，组织结构。整个HTML结构应该包括：!DOCTYPE html, html标签，head部分包含meta, title, link, script。body部分包括main，里面包含各个组件。例如：
+
+- <main>作为主内容区域
+  - <section id="note-list" data-role="note-list">作为笔记列表
+  - <div id="editor" data-role="editor">作为编辑器
+  - <div id="export-selector" data-role="export-selector">作为导出选择器
+  - <div id="confirm-dialog" data-role="dialog">作为确认对话框
+
+可能还需要导航栏或者其他元素，但用户没提到，所以可能不需要。确保每个组件都有唯一的id和正确的data-role。例如，文件导出选择器可能包含一个按钮和一个下拉菜单，或者一个选择框，所以结构可能需要更详细。
+
+另外，自动记录保存和修改时间，可能需要在HTML中包含时间显示元素，但用户可能希望这些由JS处理，所以HTML中可能需要一个元素来显示时间，比如<span id="last-edited">，但用户没特别说明，可能暂时不需要。
+
+现在，考虑各个组件的具体结构：
+
+笔记列表：可能是一个无序列表<ul>，每个列表项<li>代表一个笔记，包含标题和操作按钮。每个笔记项的id可能是note-1, note-2等，data-role="note-item"。
+
+编辑器：一个文本区域<textarea>，或者更复杂的结构，比如标题输入框、内容区域、时间显示等。但根据组件建议，可能只需要一个容器，内部包含这些元素。比如：
+
+<div id="editor" data-role="editor">
+  <input type="text" id="note-title" data-role="note-title" placeholder="标题">
+  <textarea id="note-content" data-role="note-content"></textarea>
+  <div id="time-stamps">
+    <span id="saved-at" data-role="saved-at">保存时间</span>
+    <span id="last-edited" data-role="last-edited">最后修改时间</span>
+  </div>
+</div>
+
+文件导出选择器：可能是一个按钮，点击后显示导出选项，比如<select>或者一个下拉菜单。例如：
+
+<div id="export-selector" data-role="export-selector">
+  <button data-action="export">导出为</button>
+  <select id="export-format" data-role="export-format">
+    <option value="txt">TXT</option>
+    <option value="md">MD</option>
+    <option value="pdf">PDF</option>
+  </select>
+</div>
+
+确认对话框：一个模态框，包含消息和确认/取消按钮。例如：
+
+<div id="confirm-dialog" data-role="dialog" class="dialog-hidden">
+  <div class="dialog-content">
+    <p data-role="dialog-message">确定要删除此笔记吗？</p>
+    <button data-action="confirm">确认</button>
+    <button data-action="cancel">取消</button>
+  </div>
+</div>
+
+然后，确保所有元素都有唯一的id和data-role。检查是否有遗漏的组件，比如用户提到的四个组件是否都包含。确认对话框是否需要在body中，可能放在最后。
+
+最后，确保外部资源正确引用，比如CSS和JS文件。可能需要将CSS放在head里，JS放在body底部。例如：
+
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+
+同时，检查是否所有必要的元素都存在，比如meta标签，title，viewport等。例如：
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- 各个组件 -->
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
+
+现在，把这些组合起来，确保每个部分都有正确的结构和属性。可能还需要考虑样式和脚本的路径是否正确，比如style.css和app.js是否在正确的位置。用户可能希望这些文件在项目根目录下，所以路径正确。
+
+最后，生成完整的HTML代码，确保没有注释或Markdown，只输出纯HTML。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <section id="note-list" data-role="note-list">
+      <h2>我的笔记</h2>
+      <ul>
+        <li id="note-1" data-role="note-item">
+          <div class="note-header">
+            <span data-role="note-title">笔记标题1</span>
+            <button data-action="edit">编辑</button>
+            <button data-action="delete">删除</button>
+          </div>
+          <div class="note-content" data-role="note-content">
+            这是笔记内容...
+          </div>
+          <div class="note-meta">
+            <span data-role="saved-at">2023-10-01 10:00</span>
+            <span data-role="last-edited">2023-10-01 11:30</span>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <div id="editor" data-role="editor">
+      <div class="editor-header">
+        <input type="text" id="note-title-input" data-role="note-title-input" placeholder="输入新标题" />
+        <button data-action="save">保存</button>
+        <button data-action="export">导出</button>
+      </div>
+      <textarea id="note-content-input" data-role="note-content-input" placeholder="在此输入笔记内容..."></textarea>
+    </div>
+
+    <div id="export-selector" data-role="export-selector">
+      <button data-action="export">导出为</button>
+      <select id="export-format" data-role="export-format">
+        <option value="txt">TXT</option>
+        <option value="md">MD</option>
+        <option value="pdf">PDF</option>
+      </select>
+    </div>
+
+    <div id="confirm-dialog" data-role="dialog" class="dialog-hidden">
+      <div class="dialog-content">
+        <p data-role="dialog-message">确定要删除此笔记吗？</p>
+        <button data-action="confirm">确认</button>
+        <button data-action="cancel">取消</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+```

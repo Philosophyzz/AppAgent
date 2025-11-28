@@ -1,0 +1,308 @@
+=== Prompt ===
+你是一名高级前端工程师。
+请根据以下 HTML 页面和视觉风格，为其生成配套 JavaScript。
+参考架构计划和样式结构，以确保交互逻辑与布局相匹配。
+
+【HTML结构】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header id="app-header" data-role="header">
+        <h1>Note-App</h1>
+        <div id="header-actions">
+            <button id="create-btn" data-role="create">新建笔记</button>
+            <button id="search-btn" data-role="search">搜索</button>
+            <button id="export-btn" data-rol="export">导出</button>
+        </div>
+    </header>
+
+    <main id="app-main">
+        <aside id="sidebar" data-role="sidebar">
+            <nav>
+                <button id="list-btn" data-role="list">笔记列表</button>
+                <button id="trash-btn" data-role="delete">回收站</button>
+            </nav>
+        </aside>
+
+        <div id="dataArea" data-role="container">
+            <!-- 动态内容区域：列表/详情/表单将在此渲染 -->
+            <div id="note-list" data-role="list" data-id="list-1">
+                <div class="list-item" data-id="item-1">笔记项 1</div>
+                <div class="list-item" data-id="item-2">笔记项 2</div>
+            </div>
+
+            <div id="note-form" data-role="form" data-id="form-1">
+                <input type="text" id="title-input" data-role="input" placeholder="标题">
+                <textarea id="content-input" data-role="textarea" placeholder="内容"></textarea>
+                <button id="save-btn" data-role="save">保存</button>
+                <button id="cancel-btn" data-role="cancel">取消</button>
+            </div>
+
+            <div id="note-detail" data-role="detail" data-id="detail-1">
+                <h2 data-id="detail-title">笔记详情</h2>
+                <div data-id="detail-content">详细内容区域</div>
+                <button id="edit-btn" data-role="edit">编辑</button>
+                <button id="delete-btn" data-role="delete">删除</button>
+            </div>
+        </div>
+    </main>
+
+    <footer id="app-footer" data-role="footer">
+        <p>&copy; 2023 Note-App</p>
+    </footer>
+</body>
+</html>
+
+【样式参考】
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #1a202c;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #ffffff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+#header-actions button {
+    padding: 0.5rem 1rem;
+    margin-left: 0.5rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#header-actions button:hover {
+    background-color: #5a67d8;
+    box-shadow: 0 2px 6px rgba(90,103,216,0.3);
+}
+
+main {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+aside {
+    width: 240px;
+    backg
+
+【架构计划】
+{"app_name": "Note-App", "architecture_type": "frontend_only", "reasons": "应用的后端部分被描述为业务逻辑层，但未明确实现，且数据库为本地文件系统存储，但未实际使用数据库。前端使用Electron/Qt/PyQt/Tkinter，主要功能集中在笔记管理，没有明显的后端服务或数据库交互需求。", "agents_to_run": ["FrontendAgent", "ValidatorAgent"], "tech_stack": {"frontend": "Electron/Qt/PyQt/Tkinter", "backend": "None", "database": "None"}, "notes": "后端框架未实际使用，数据库仅作为存储方式，但未涉及具体数据库操作。"}
+
+【生成规则】
+1. 为每个含 id 的元素绑定事件。
+2. 根据 data-role 自动推断逻辑。
+3. 保证逻辑闭环，无需依赖外部框架。
+4. 若页面中存在输入框或 textarea，自动处理输入事件。
+5. 若包含 data-role="list"/"form"/"detail"，需生成数据更新或渲染逻辑。
+6. 若存在 data-role="save"/"export"，生成文件保存或导出功能的占位逻辑。
+7. 输出纯 JavaScript，不包含 Markdown 或解释说明。
+
+=== Output ===
+<think>
+嗯，用户让我生成一个JavaScript代码，根据提供的HTML结构和样式参考，还有架构计划。首先，我需要仔细理解用户的需求。他们希望前端工程师根据这些信息生成配套的JavaScript，确保交互逻辑与布局匹配。
+
+首先，我要分析HTML结构。页面分为header、main、footer。main里面包含sidebar和dataArea。dataArea里有三个部分：note-list、note-form、note-detail。每个部分都有特定的data-role属性。另外，按钮有data-role属性，比如create、search、export等。
+
+接下来，样式参考中定义了变量和一些基本样式，但主要关注的是布局和颜色。架构计划提到这是一个前端应用，没有后端或数据库，所以所有逻辑都要在前端处理，不需要网络请求或数据库操作。
+
+生成规则里提到要为每个有id的元素绑定事件，根据data-role推断逻辑，确保逻辑闭环，处理输入框和textarea的输入事件，以及处理list、form、detail的数据更新。还有save和export的占位逻辑。
+
+首先，我需要为每个按钮绑定事件。比如，新建笔记按钮（create-btn）应该切换到表单视图。搜索按钮可能暂时没用，但根据规则要处理。导出按钮需要生成导出逻辑，虽然可能只是占位。
+
+然后，sidebar里的按钮，比如list-btn和trash-btn，应该切换不同的视图。比如，点击list-btn显示笔记列表，trash-btn可能显示回收站，但用户可能没有提供回收站的结构，所以可能暂时处理显示列表。
+
+dataArea里的note-list、note-form、note-detail需要根据不同的视图状态显示或隐藏。比如，初始状态可能显示列表，点击新建笔记显示表单，编辑时显示详情。
+
+处理输入框和textarea，比如在表单中，保存按钮需要获取输入内容，并可能保存到某个地方，但架构计划中没有后端，所以可能只是模拟保存，比如alert或者更新列表。
+
+导出功能需要生成一个占位逻辑，比如导出为JSON或文本文件，但用户可能只是需要代码结构，所以用Blob和下载。
+
+还要注意，每个元素都有data-role，比如按钮的data-role是create、search、export，而列表、表单、详情的data-role对应不同的视图。需要根据这些属性来绑定事件。
+
+可能的步骤：
+
+1. 为每个按钮绑定点击事件，根据data-role执行对应的操作。
+2. 管理当前视图状态，比如显示列表、表单或详情。
+3. 处理表单的保存和取消操作，可能更新列表。
+4. 导出功能生成文件下载。
+5. 确保所有元素的显示隐藏根据当前视图切换。
+
+需要注意，用户可能希望所有逻辑在前端处理，没有后端交互，所以保存操作可能只是模拟，比如更新DOM中的列表项。
+
+现在，开始编写代码：
+
+首先，初始化时显示列表视图，隐藏表单和详情。然后，为每个按钮绑定事件，比如create-btn点击时显示表单，隐藏列表。search-btn可能暂时无操作，但根据规则要处理，可能添加一个搜索功能，但用户没有提供搜索的UI，所以可能暂时忽略或添加占位逻辑。
+
+导出按钮生成一个导出函数，将当前数据保存为文件。可能需要将笔记数据收集起来，比如从列表中提取内容，然后生成一个文本文件。
+
+表单中的保存按钮需要获取输入内容，然后添加到列表中，同时隐藏表单，显示列表。取消按钮则隐藏表单，不保存。
+
+详情视图可能需要点击列表项时显示详情，或者有编辑按钮切换到编辑模式。但用户提供的HTML中，note-detail有编辑和删除按钮，所以可能需要处理点击列表项时显示详情，或者通过其他方式切换。
+
+可能需要一个状态变量来跟踪当前视图，比如'list'、'form'、'detail'。当点击不同的按钮时，更新这个状态，并显示对应的元素。
+
+例如，当点击create-btn，切换到form视图；点击list-btn，切换到list视图；点击edit-btn，切换到detail视图。
+
+但需要根据HTML结构，比如note-detail可能是在点击列表项时显示，或者通过其他按钮触发。不过用户提供的HTML中，note-detail的edit-btn可能用于切换到编辑模式，或者直接显示详情。
+
+可能需要更多的逻辑来处理这些交互。例如，点击列表项时显示详情，或者点击编辑按钮切换到编辑模式。
+
+不过，用户提供的HTML中，note-detail的edit-btn和delete-btn可能用于编辑和删除，所以需要处理这些按钮的事件。
+
+综合所有因素，编写JavaScript代码，处理这些事件，确保视图切换，表单保存，导出功能，以及可能的详情显示。
+
+现在，开始编写代码，确保每个元素的事件绑定，处理数据更新，以及视图切换。
+</think>
+
+```javascript
+document.addEventListener('DOMContentLoaded', () => {
+    const appHeader = document.getElementById('app-header');
+    const headerActions = document.getElementById('header-actions');
+    const sidebar = document.getElementById('sidebar');
+    const dataArea = document.getElementById('dataArea');
+    const noteList = document.getElementById('note-list');
+    const noteForm = document.getElementById('note-form');
+    const noteDetail = document.getElementById('note-detail');
+    const saveBtn = document.getElementById('save-btn');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const exportBtn = document.getElementById('export-btn');
+    const createBtn = document.getElementById('create-btn');
+    const listBtn = document.getElementById('list-btn');
+    const trashBtn = document.getElementById('trash-btn');
+    const editBtn = document.getElementById('edit-btn');
+    const deleteBtn = document.getElementById('delete-btn');
+    const titleInput = document.getElementById('title-input');
+    const contentInput = document.getElementById('content-input');
+
+    let currentView = 'list';
+    let notes = [];
+    let selectedNote = null;
+
+    // 初始化显示列表视图
+    function showList() {
+        currentView = 'list';
+        noteList.style.display = 'block';
+        noteForm.style.display = 'none';
+        noteDetail.style.display = 'none';
+        noteList.innerHTML = '';
+        notes.forEach((note, index) => {
+            const item = document.createElement('div');
+            item.className = 'list-item';
+            item.dataset.id = `item-${index + 1}`;
+            item.textContent = note.title;
+            item.addEventListener('click', () => showDetail(index));
+            noteList.appendChild(item);
+        });
+    }
+
+    // 显示表单视图
+    function showForm() {
+        currentView = 'form';
+        noteForm.style.display = 'block';
+        noteList.style.display = 'none';
+        noteDetail.style.display = 'none';
+        titleInput.value = '';
+        contentInput.value = '';
+    }
+
+    // 显示详情视图
+    function showDetail(index) {
+        currentView = 'detail';
+        noteDetail.style.display = 'block';
+        noteList.style.display = 'none';
+        noteForm.style.display = 'none';
+        selectedNote = notes[index];
+        document.querySelector('[data-id="detail-title"]').textContent = selectedNote.title;
+        document.querySelector('[data-id="detail-content"]').textContent = selectedNote.content;
+    }
+
+    // 保存笔记
+    function saveNote() {
+        const title = titleInput.value.trim();
+        const content = contentInput.value.trim();
+        if (title && content) {
+            const newNote = { id: Date.now(), title, content };
+            notes.push(newNote);
+            showList();
+            showForm();
+            alert('笔记保存成功');
+        } else {
+            alert('标题和内容不能为空');
+        }
+    }
+
+    // 导出笔记
+    function exportNotes() {
+        const data = JSON.stringify(notes, null, 2);
+        const blob = new Blob([data], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'notes.json';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    // 事件绑定
+    createBtn.addEventListener('click', showForm);
+    exportBtn.addEventListener('click', exportNotes);
+    listBtn.addEventListener('click', showList);
+    
+    // 表单操作
+    saveBtn.addEventListener('click', saveNote);
+    cancelBtn.addEventListener('click', showList);
+
+    // 详情操作
+    editBtn.addEventListener('click', () => {
+        titleInput.value = selectedNote.title;
+        contentInput.value = selectedNote.content;
+        noteDetail.style.display = 'none';
+        showForm();
+    });
+
+    deleteBtn.addEventListener('click', () => {
+        if (confirm('确定要删除此笔记吗？')) {
+            notes.splice(notes.indexOf(selectedNote), 1);
+            selectedNote = null;
+            showList();
+        }
+    });
+
+    // 初始化
+    showList();
+});
+```

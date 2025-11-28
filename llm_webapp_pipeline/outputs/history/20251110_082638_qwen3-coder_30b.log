@@ -1,0 +1,256 @@
+=== Prompt ===
+你是资深前端工程师。请依据【需求】与【HTML骨架】生成“单文件、纯 JavaScript”脚本，用于浏览器端，无任何框架/打包器。
+
+【需求】
+{"app_name": "Note-App", "description": "Note-App 是一款单用户本地笔记管理应用，支持创建、编辑、保存和删除笔记，具备时间戳自动记录、笔记标题重命名、多种格式导出（.txt、.md、.pdf）等功能。系统采用纯前端架构，所有数据存储于本地，确保用户隐私安全和数据掌控。", "modules": [{"name": "笔记管理模块", "desc": "负责笔记的创建、修改、删除、加载、保存等核心功能，支持自动记录时间戳、重命名标题。", "inputs": ["新建笔记", "编辑笔记内容", "修改标题", "删除笔记", "加载已有笔记"], "outputs": ["笔记内容更新成功", "笔记删除成功", "笔记加载成功", "时间戳更新"], "extended_logic": "当用户保存笔记时，系统自动更新修改时间；当用户删除笔记时，需弹出确认提示；当加载失败时，系统提示错误信息并允许重新加载。"}, {"name": "导出模块", "desc": "将笔记内容导出为 .txt、.md、.pdf 等格式文件，支持选择导出路径。", "inputs": ["选择导出格式", "指定导出路径", "确认导出操作"], "outputs": ["导出成功提示", "导出失败提示（权限不足或路径错误）", "允许用户重新选择路径"], "extended_logic": "导出前检查目标路径写入权限，若无权限则提示并允许用户重新选择路径。"}, {"name": "异常处理模块", "desc": "处理文件读取失败、删除确认、导出权限不足等异常情况。", "inputs": ["文件读取失败", "删除操作", "导出路径无写入权限"], "outputs": ["错误提示信息", "删除确认弹窗", "路径权限不足提示"], "extended_logic": "当文件损坏或无法读取时，系统应提示用户并允许其重新加载或选择其他笔记；删除操作需用户点击确认后方可执行。"}], "frontend": {"framework": "React", "pages": ["主页（笔记列表）", "编辑页（笔记内容编辑）", "导出页（导出配置）"], "components": ["笔记列表组件", "笔记编辑组件", "标题输入组件", "时间戳显示组件", "导出按钮/弹窗组件", "确认删除弹窗组件"], "interactions": ["点击笔记进入编辑", "编辑内容后自动保存", "点击导出按钮进行导出", "点击删除按钮弹出确认", "加载失败时提示错误"]}, "backend": {"required": false, "framework": "无", "apis": [], "has_auth": false}, "database": {"required": true, "type": "LocalStorage", "tables": [{"name": "notes", "fields": ["id", "title", "content", "created_at", "updated_at", "format"], "relations": "无关系"}]}, "constraints": {"frontend": ["使用纯前端技术，不依赖后端", "支持本地存储", "界面简洁直观，符合用户使用习惯"], "backend": ["无需后端服务，所有逻辑运行在浏览器中", "性能要求低，适用于轻量级应用"], "database": ["使用浏览器本地存储（LocalStorage）", "数据结构简单，不支持复杂查询"]}, "dependencies": ["需求文档", "模型推理结果"], "inferred_notes": "根据文档中描述的‘纯前端界面应用架构’和‘本地存储’，推断系统无后端服务，采用浏览器本地存储（LocalStorage）存储笔记数据。前端使用 React 构建，模块化设计，包括笔记管理、导出、异常处理三大模块。系统支持导出为 .txt、.md、.pdf 格式，所有操作均在本地完成，无需网络连接。"}
+
+【HTML骨架（只读，不要复制到输出）】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header role="banner">
+    <h1>Note-App</h1>
+  </header>
+
+  <main role="main">
+    <section id="note-list-section" class="page">
+      <header role="region">
+        <h2>笔记列表</h2>
+      </header>
+      <aside role="complementary">
+        <button id="new-note-btn" data-role="button">新建笔记</button>
+      </aside>
+      <div id="notes-container" data-role="notes-container"></div>
+    </section>
+
+    <section id="note-editor-section" class="page" hidden>
+      <header role="region">
+        <h2>编辑笔记</h2>
+      </header>
+      <div role="region">
+        <input type="text" id="note-title-input" data-role="title-input" placeholder="请输入笔记标题"/>
+        <div id="timestamp-display" data-role="timestamp-display"></div>
+        <textarea id="note-content-textarea" data-role="content-textarea" placeholder="请输入笔记内容"></textarea>
+        <div role="toolbar">
+          <button id="save-note-btn" data-role="button">保存</button>
+          <button id="delete-note-btn" data-role="button">删除</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="export-section" class="page" hidden>
+      <header role="region">
+        <h2>导出笔记</h2>
+      </header>
+      <div role="region">
+        <button id="export-txt-btn" data-role="button">导出为 .txt</button>
+        <button id="export-md-btn" data-role="button">导出为 .md</button>
+        <button id="export-pdf-btn" data-role="button">导出为 .pdf</button>
+      </div>
+    </section>
+
+    <section id="confirmation-section" class="page" hidden>
+      <header role="region">
+        <h2>确认操作</h2>
+      </header>
+      <div role="region">
+        <p id="confirmation-message" data-role="confirmation-message"></p>
+        <div role="toolbar">
+          <button id="confirm-btn" data-role="button">确认</button>
+          <butt
+
+【硬性规则——必须全部满足】
+1) 仅输出**纯 JavaScript 源码**，不允许出现：
+   - 任意 HTML/DOM 片段（如 <html>、<head>、<body>、<script>、<!DOCTYPE...>）
+   - 任意 CSS/样式
+   - 任意 Markdown、标题、列表、说明性文字
+   - 任意代码围栏（如 ```js / ```）
+   - 任意注释（// 或 /* */）
+2) 采用 IIFE 与 'use strict'
+3) 自动缓存所有带 id 的元素到同名常量；基于 data-role 绑定交互。
+4) 本地存储使用 localStorage + JSON.stringify/parse。
+5) 必须实现：创建/更新/删除、页面切换（通过 class/样式控制）、renderXxx() 渲染、Blob 导出。
+6) 失败容错：若某元素缺失，需空操作防崩溃（存在性判定后再绑定）。
+7) 统一以事件委托绑定列表项按钮（减少重复监听）。
+8) 不得使用 alert 作为占位；需要 TODO 请以空函数保留。
+9) 输出必须以两行边界标记包裹，仅此一次：
+   //__JS_BEGIN__
+   ...（你的 JS 源码，仅源码）
+   //__JS_END__
+
+【注意】仅输出两条边界标记之间的 JS 源码内容，其他任何文字一律不要输出。
+
+=== Output ===
+//__JS_BEGIN__
+(() => {
+  'use strict';
+
+  const newNoteBtn = document.getElementById('new-note-btn');
+  const saveNoteBtn = document.getElementById('save-note-btn');
+  const deleteNoteBtn = document.getElementById('delete-note-btn');
+  const exportTxtBtn = document.getElementById('export-txt-btn');
+  const exportMdBtn = document.getElementById('export-md-btn');
+  const exportPdfBtn = document.getElementById('export-pdf-btn');
+  const confirmBtn = document.getElementById('confirm-btn');
+  const noteTitleInput = document.getElementById('note-title-input');
+  const noteContentTextarea = document.getElementById('note-content-textarea');
+  const timestampDisplay = document.getElementById('timestamp-display');
+  const notesContainer = document.getElementById('notes-container');
+  const confirmationMessage = document.getElementById('confirmation-message');
+  const noteListSection = document.getElementById('note-list-section');
+  const noteEditorSection = document.getElementById('note-editor-section');
+  const exportSection = document.getElementById('export-section');
+  const confirmationSection = document.getElementById('confirmation-section');
+
+  let currentNoteId = null;
+  let notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+  function renderNotes() {
+    if (!notesContainer) return;
+    notesContainer.innerHTML = '';
+    notes.forEach(note => {
+      const noteEl = document.createElement('div');
+      noteEl.className = 'note-item';
+      noteEl.dataset.id = note.id;
+      noteEl.innerHTML = `
+        <h3>${note.title}</h3>
+        <p>${note.updated_at}</p>
+        <button class="edit-btn" data-id="${note.id}">编辑</button>
+        <button class="delete-btn" data-id="${note.id}">删除</button>
+      `;
+      notesContainer.appendChild(noteEl);
+    });
+  }
+
+  function renderEditor(note) {
+    if (!noteTitleInput || !noteContentTextarea || !timestampDisplay) return;
+    noteTitleInput.value = note.title;
+    noteContentTextarea.value = note.content;
+    timestampDisplay.textContent = `更新时间: ${note.updated_at}`;
+    currentNoteId = note.id;
+  }
+
+  function switchPage(page) {
+    noteListSection.hidden = page !== 'list';
+    noteEditorSection.hidden = page !== 'editor';
+    exportSection.hidden = page !== 'export';
+    confirmationSection.hidden = page !== 'confirmation';
+  }
+
+  function saveNote() {
+    if (!currentNoteId) return;
+    const updatedNote = notes.find(n => n.id === currentNoteId);
+    if (updatedNote) {
+      updatedNote.title = noteTitleInput.value;
+      updatedNote.content = noteContentTextarea.value;
+      updatedNote.updated_at = new Date().toLocaleString();
+      localStorage.setItem('notes', JSON.stringify(notes));
+      renderNotes();
+      switchPage('list');
+    }
+  }
+
+  function deleteNote(id) {
+    if (!id) return;
+    notes = notes.filter(note => note.id !== id);
+    localStorage.setItem('notes', JSON.stringify(notes));
+    renderNotes();
+    switchPage('list');
+  }
+
+  function exportNote(format) {
+    if (!currentNoteId) return;
+    const note = notes.find(n => n.id === currentNoteId);
+    if (!note) return;
+
+    let content = '';
+    switch (format) {
+      case 'txt':
+        content = note.content;
+        break;
+      case 'md':
+        content = `# ${note.title}\n\n${note.content}`;
+        break;
+      case 'pdf':
+        TODO();
+        return;
+      default:
+        return;
+    }
+
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${note.title}.${format}`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  function confirmAction(message, action) {
+    if (!confirmationMessage || !confirmBtn) return;
+    confirmationMessage.textContent = message;
+    confirmBtn.onclick = () => {
+      action();
+      switchPage('list');
+    };
+    switchPage('confirmation');
+  }
+
+  function createNewNote() {
+    const newNote = {
+      id: Date.now().toString(),
+      title: '未命名笔记',
+      content: '',
+      created_at: new Date().toLocaleString(),
+      updated_at: new Date().toLocaleString(),
+      format: 'txt'
+    };
+    notes.unshift(newNote);
+    localStorage.setItem('notes', JSON.stringify(notes));
+    renderNotes();
+    renderEditor(newNote);
+    switchPage('editor');
+  }
+
+  function init() {
+    renderNotes();
+    switchPage('list');
+
+    if (newNoteBtn) newNoteBtn.addEventListener('click', createNewNote);
+    if (saveNoteBtn) saveNoteBtn.addEventListener('click', saveNote);
+    if (deleteNoteBtn) deleteNoteBtn.addEventListener('click', () => {
+      if (currentNoteId) confirmAction('确定要删除此笔记吗？', () => deleteNote(currentNoteId));
+    });
+    if (exportTxtBtn) exportTxtBtn.addEventListener('click', () => exportNote('txt'));
+    if (exportMdBtn) exportMdBtn.addEventListener('click', () => exportNote('md'));
+    if (exportPdfBtn) exportPdfBtn.addEventListener('click', () => exportNote('pdf'));
+
+    if (notesContainer) {
+      notesContainer.addEventListener('click', (e) => {
+        if (e.target.classList.contains('edit-btn')) {
+          const id = e.target.dataset.id;
+          const note = notes.find(n => n.id === id);
+          if (note) {
+            renderEditor(note);
+            switchPage('editor');
+          }
+        } else if (e.target.classList.contains('delete-btn')) {
+          const id = e.target.dataset.id;
+          confirmAction('确定要删除此笔记吗？', () => deleteNote(id));
+        }
+      });
+    }
+  }
+
+  init();
+})();
+//__JS_END__

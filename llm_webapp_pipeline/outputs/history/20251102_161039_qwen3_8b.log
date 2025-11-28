@@ -1,0 +1,249 @@
+=== Prompt ===
+将下述“代码功能解读”转化为“测试设计文档”（JSON），覆盖正向/逆向/边界场景。
+
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理",
+      "actions": [
+        {
+          "name": "创建笔记",
+          "trigger": "#create-note-btn[data-role=create]",
+          "effect": "打开编辑页面并初始化新建笔记表单"
+        },
+        {
+          "name": "删除笔记",
+          "trigger": ".delete-btn",
+          "effect": "从本地存储移除指定笔记并刷新列表"
+        },
+        {
+          "name": "编辑笔记",
+          "trigger": ".edit-btn",
+          "effect": "填充编辑表单并切换到编辑页面"
+        },
+        {
+          "name": "保存笔记",
+          "trigger": "#save-note-btn[data-role=save]",
+          "effect": "更新本地存储并刷新笔记列表"
+        }
+      ]
+    },
+    {
+      "name": "页面切换",
+      "actions": [
+        {
+          "name": "切换到笔记列表",
+          "trigger": "#list-page-btn[data-page=note-list]",
+          "effect": "显示笔记列表页面并隐藏其他页面"
+        },
+        {
+          "name": "切换到编辑页面",
+          "trigger": "#edit-page-btn[data-page=note-edit]",
+          "effect": "显示编辑页面并隐藏其他页面"
+        }
+      ]
+    },
+    {
+      "name": "导出功能",
+      "actions": [
+        {
+          "name": "导出所有笔记",
+          "trigger": "#export-all-btn[data-role=export]",
+          "effect": "弹出格式选择框并触发导出操作"
+        },
+        {
+          "name": "确认导出",
+          "trigger": "#export-confirm-btn[data-role=confirm]",
+          "effect": "根据选择格式生成并下载笔记文件"
+        }
+      ]
+    }
+  ],
+  "ui": {
+    "pages": [
+      "note-list",
+      "note-edit"
+    ],
+    "components": [
+      "笔记列表容器",
+      "编辑器表单",
+      "导出选项控件",
+      "时间显示区域",
+      "页面切换导航"
+    ]
+  }
+}
+
+输出：
+{
+  "test_units": [
+    {
+      "module": "<string>",
+      "scenarios": [
+        {
+          "name": "<string>",
+          "preconditions": ["<string>"],
+          "steps": ["<点击 #id>", "<输入 ...>"],
+          "expected": ["<元素存在>", "<文本包含>"]
+        }
+      ]
+    }
+  ]
+}
+仅输出 JSON。
+
+=== Output ===
+<think>
+好的，我现在需要将用户提供的“代码功能解读”转化为“测试设计文档”（JSON），并且要覆盖正向、逆向和边界场景。首先，我得仔细理解用户提供的输入结构，然后根据每个模块和动作设计相应的测试用例。
+
+首先，用户给出的输入包括三个模块：笔记管理、页面切换和导出功能。每个模块下有几个动作，每个动作都有触发器和效果。我的任务是将这些转化为测试用例，覆盖不同场景。
+
+首先，我需要确定每个动作的正向、逆向和边界情况。例如，创建笔记的正向情况可能是成功创建，逆向可能是取消创建，边界可能是在输入最大长度时的情况。但用户提供的例子中，可能没有提到所有边界情况，所以需要根据常见情况推断。
+
+对于“创建笔记”动作，正向场景是用户点击按钮，打开编辑页面并初始化表单。测试用例应该包括点击按钮后检查页面是否显示，表单是否初始化。逆向可能是点击取消按钮，此时应该返回列表页面。边界可能是在输入非常长的内容，检查是否处理正确，或者是否允许超过最大长度。
+
+接下来是“删除笔记”，正向是删除后列表刷新，逆向可能是取消删除，或者删除时提示错误。边界可能是在删除最后一张笔记时的情况，或者尝试删除不存在的笔记。
+
+“编辑笔记”动作，正向是编辑后保存，逆向可能是取消编辑，边界可能是在编辑时输入特殊字符或空内容。
+
+“保存笔记”动作，正向是保存成功，逆向可能是保存失败（比如网络问题），边界可能是在保存时内容为空的情况。
+
+页面切换部分，正向是切换页面后显示正确内容，逆向可能是切换失败，边界可能是在快速切换时的处理。
+
+导出功能的正向是导出所有笔记，逆向是取消导出，边界可能是在选择不同格式时的处理，或者导出大文件时的性能。
+
+现在，我需要将这些情况转化为测试用例的结构。每个模块下的测试用例需要包含模块名称、场景名称、前提条件、步骤和预期结果。例如，对于创建笔记的正向场景，前提条件是用户处于笔记列表页，步骤是点击创建按钮，预期是编辑页面显示并表单初始化。
+
+同时，需要注意每个动作的触发器和效果，确保测试步骤与触发器对应，预期结果与效果一致。例如，删除笔记的触发器是.delete-btn，效果是移除笔记并刷新列表，因此测试步骤是点击删除按钮，预期是列表更新，笔记消失。
+
+还需要处理边界情况，比如输入最大长度，或者删除所有笔记后的处理。例如，在创建笔记的边界场景中，输入最大长度的内容，检查是否保存成功，或者是否被截断。
+
+另外，导出功能可能涉及格式选择，所以需要测试不同格式的导出是否正常，以及取消导出的操作是否有效。
+
+在编写JSON时，要确保结构正确，每个测试单元属于对应的模块，场景包括正向、逆向和边界情况。每个步骤和预期结果要明确，使用用户提供的触发器和效果中的元素。
+
+可能还需要考虑一些异常情况，比如网络错误或存储问题，但根据用户提供的信息，可能不需要深入，除非在边界场景中提到。
+
+最后，要确保输出的JSON格式正确，没有语法错误，并且覆盖所有模块和动作的测试用例。
+</think>
+
+{
+  "test_units": [
+    {
+      "module": "笔记管理",
+      "scenarios": [
+        {
+          "name": "正向_创建笔记",
+          "preconditions": ["用户处于笔记列表页"],
+          "steps": ["<点击 #create-note-btn[data-role=create]>"],
+          "expected": ["<元素存在> #note-edit-page", "<文本包含> 新建笔记"]
+        },
+        {
+          "name": "逆向_取消创建",
+          "preconditions": ["用户处于编辑页面"],
+          "steps": ["<点击 #cancel-create-btn>"],
+          "expected": ["<元素存在> #note-list-page", "<文本包含> 笔记列表"]
+        },
+        {
+          "name": "边界_输入超长内容",
+          "preconditions": ["用户处于编辑页面"],
+          "steps": ["<输入 ...> 100000个字符", "<点击 #save-note-btn[data-role=save]>"],
+          "expected": ["<元素存在> #note-list-page", "<文本包含> 保存成功"]
+        }
+      ]
+    },
+    {
+      "module": "笔记管理",
+      "scenarios": [
+        {
+          "name": "正向_删除笔记",
+          "preconditions": ["至少存在1条笔记", "用户处于列表页"],
+          "steps": ["<点击 .delete-btn>"],
+          "expected": ["<元素存在> #note-list-page", "<文本包含> 笔记已删除"]
+        },
+        {
+          "name": "逆向_取消删除",
+          "preconditions": ["用户处于列表页", "笔记未被选中"],
+          "steps": ["<点击 .delete-btn>", "<点击 #cancel-delete-btn>"],
+          "expected": ["<元素存在> #note-list-page", "<文本包含> 笔记未删除"]
+        },
+        {
+          "name": "边界_删除最后一张笔记",
+          "preconditions": ["仅存在1条笔记", "用户处于列表页"],
+          "steps": ["<点击 .delete-btn>"],
+          "expected": ["<元素存在> #note-list-page", "<文本包含> 笔记已删除"]
+        }
+      ]
+    },
+    {
+      "module": "笔记管理",
+      "scenarios": [
+        {
+          "name": "正向_保存笔记",
+          "preconditions": ["用户处于编辑页面", "表单已填写内容"],
+          "steps": ["<点击 #save-note-btn[data-role=save]>"],
+          "expected": ["<元素存在> #note-list-page", "<文本包含> 保存成功"]
+        },
+        {
+          "name": "逆向_保存失败",
+          "preconditions": ["用户处于编辑页面", "表单未填写内容"],
+          "steps": ["<点击 #save-note-btn[data-role=save]>"],
+          "expected": ["<元素存在> #note-edit-page", "<文本包含> 请输入内容"]
+        },
+        {
+          "name": "边界_空内容保存",
+          "preconditions": ["用户处于编辑页面", "表单输入空内容"],
+          "steps": ["<点击 #save-note-btn[data-role=save]>"],
+          "expected": ["<元素存在> #note-edit-page", "<文本包含> 不能为空"]
+        }
+      ]
+    },
+    {
+      "module": "页面切换",
+      "scenarios": [
+        {
+          "name": "正向_切换到笔记列表",
+          "preconditions": ["用户处于编辑页面"],
+          "steps": ["<点击 #list-page-btn[data-page=note-list]>"],
+          "expected": ["<元素存在> #note-list-page", "<文本包含> 笔记列表"]
+        },
+        {
+          "name": "逆向_切换失败",
+          "preconditions": ["页面加载失败", "用户处于编辑页面"],
+          "steps": ["<点击 #list-page-btn[data-page=note-list]>"],
+          "expected": ["<元素存在> #note-edit-page", "<文本包含> 页面加载失败"]
+        },
+        {
+          "name": "边界_快速切换",
+          "preconditions": ["用户处于编辑页面"],
+          "steps": ["<点击 #list-page-btn[data-page=note-list]>", "<点击 #edit-page-btn[data-page=note-edit]>"],
+          "expected": ["<元素存在> #note-edit-page", "<文本包含> 编辑页面"]
+        }
+      ]
+    },
+    {
+      "module": "导出功能",
+      "scenarios": [
+        {
+          "name": "正向_导出所有笔记",
+          "preconditions": ["至少存在1条笔记", "用户处于列表页"],
+          "steps": ["<点击 #export-all-btn[data-role=export]>"],
+          "expected": ["<元素存在> #export-format-dialog", "<文本包含> 选择导出格式"]
+        },
+        {
+          "name": "逆向_取消导出",
+          "preconditions": ["导出选项对话框已弹出"],
+          "steps": ["<点击 #export-cancel-btn>"],
+          "expected": ["<元素存在> #note-list-page", "<文本包含> 导出已取消"]
+        },
+        {
+          "name": "边界_选择特殊格式",
+          "preconditions": ["用户处于列表页", "导出选项对话框已弹出"],
+          "steps": ["<选择格式> markdown", "<点击 #export-confirm-btn[data-role=confirm]>"],
+          "expected": ["<元素存在> #download-link", "<文本包含> 下载markdown文件"]
+        }
+      ]
+    }
+  ]
+}

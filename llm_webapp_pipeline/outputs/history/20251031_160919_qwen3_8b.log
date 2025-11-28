@@ -1,0 +1,189 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <div id="headerActions">
+            <button id="btnCreate" data-role="create">新建笔记</button>
+            <button id="btnSearch" data-role="search">搜索</button>
+        </div>
+    </header>
+    <main>
+        <div id="dataArea">
+            <!-- 动态内容容器：列表/详情/表单将在此渲染 -->
+        </div>
+    </main>
+    <footer>
+        <p>© 2023 Note-App</p>
+    </footer>
+</body>
+</html>
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，根据他们的HTML结构。首先，我得仔细看看用户的需求。目标有六个点，我得一个一个满足。
+
+首先，用户希望通用风格，不依赖具体应用场景。这意味着我不能针对特定功能设计，比如不能假设数据Area是列表还是表单，所以样式要保持灵活。接下来是柔和色系和简洁布局。柔和色系可能需要使用低饱和度的颜色，比如浅灰、淡蓝之类的。简洁布局的话，应该避免过多装饰，保持干净的结构。
+
+然后是支持hover/active状态和响应式布局。响应式部分需要考虑宽度小于600px时堆叠，也就是移动端的布局调整。可能需要用媒体查询来处理。hover和active状态要确保按钮、输入框等元素有反馈。
+
+使用CSS变量定义主题，变量名是--bg、--accent、--text。所以需要在根元素定义这些变量，然后在各个部分引用。比如背景色用--bg，强调色用--accent，文字颜色用--text。
+
+为按钮、输入框、区域容器提供统一风格。按钮可能需要圆角、内边距、悬停效果。输入框要统一的边框、内边距，可能带焦点效果。区域容器可能需要边框、内边距，背景色等。
+
+现在，我需要根据HTML结构来写样式。HTML结构包括header、main、footer，以及其中的元素。header有h1和两个按钮，main有一个dataArea容器，footer有版权信息。
+
+首先设置根元素的字体、行高、颜色变量。比如，设置--bg为#f5f7fa，--accent为#4f46e5，--text为#1e293b。这些颜色比较柔和，符合要求。
+
+然后设置body的背景色为--bg，字体颜色为--text，内边距，确保内容居中。然后处理header部分，h1的字体大小、颜色，可能加粗。headerActions里的按钮，统一的样式，比如padding、圆角、背景色，悬停时颜色变化，active状态的阴影。
+
+按钮的样式需要考虑统一，可能用flex布局，按钮之间有间隙。然后是main中的dataArea，作为容器，可能有内边距，背景色，边框圆角，阴影，响应式调整。当屏幕宽度小于600px时，可能需要调整布局，比如让元素堆叠，或者改变flex方向。
+
+输入框和按钮的样式要统一，比如输入框的边框、内边距、焦点效果。可能需要为input和button设置相同的字体大小、圆角、边框颜色等。
+
+响应式部分，媒体查询在宽度小于600px时，可能调整headerActions的flex方向为column，按钮之间有margin，或者调整其他元素的布局。比如，dataArea在小屏幕上可能需要不同的内边距或者边距。
+
+还要确保所有元素的盒模型使用border-box，这样内边距不会影响宽度计算。过渡效果可能需要添加，比如按钮的hover和active状态有平滑的过渡。
+
+最后检查是否所有元素都应用了统一的样式，比如按钮、输入框、区域容器，是否有遗漏。同时确保没有使用任何特定于应用的类名，保持通用性。
+
+可能还需要处理footer的样式，比如背景色、内边距、文字居中等。确保整体布局在不同屏幕尺寸下都美观，符合响应式要求。
+
+现在把这些思路转化为具体的CSS代码，确保使用变量，结构清晰，符合所有要求。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #4f46e5;
+    --text: #1e293b;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background-color: var(--bg);
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: var(--accent);
+    flex: 1;
+}
+
+#headerActions {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    padding: 10px 16px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 6px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #4338ca;
+    box-shadow: 0 2px 6px rgba(70, 70, 230, 0.3);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+main {
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+#dataArea {
+    min-height: 100px;
+    padding: 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+footer {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.9rem;
+    padding: 10px 0;
+    border-top: 1px solid #e2e8f0;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 10px;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.2s ease;
+}
+
+input[type="text"]:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    #headerActions {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    main {
+        margin-bottom: 20px;
+    }
+}

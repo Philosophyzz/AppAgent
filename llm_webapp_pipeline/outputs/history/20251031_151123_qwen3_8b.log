@@ -1,0 +1,105 @@
+=== Prompt ===
+你是一名资深前端开发专家，请为一个通用型 Web 应用生成完整 HTML5 页面，
+其作用是作为 JS 功能逻辑的结构模板。
+
+【生成原则】
+1. 页面应有清晰的区域结构：
+   - header（顶栏）
+   - aside（可选侧栏）
+   - main（主要内容区）
+   - footer（可选底栏）
+2. 为所有潜在交互组件（如按钮、输入框、列表、弹窗）添加唯一 id。
+3. 对功能性元素添加 data-role 属性（例如 data-role="save" / "delete" / "filter"），
+   但不要写明具体业务逻辑。
+4. 若需要 JS 填充数据，请留空容器，如 <div id="listArea"></div>。
+5. 禁止内联事件（如 onclick），不包含任何 <script> 块。
+6. HTML 语义化结构明确，但行为逻辑留白。
+7. 页面引用：
+   - CSS：<link rel="stylesheet" href="style.css" />
+   - JS：<script src="app.js"></script>
+8. 输出纯 HTML，不含 markdown、注释或解释性文字。
+
+请生成完整 HTML。
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个通用型的Web应用HTML模板，符合他们提出的各项要求。首先，我得仔细理解用户的需求，确保每个细节都覆盖到。
+
+用户希望这个HTML页面作为JS功能逻辑的结构模板，所以重点在于结构的清晰和组件的可交互性。首先，页面需要有header、aside、main、footer这些区域，但aside和footer是可选的。我需要确保这些区域的正确放置，并且结构语义化。
+
+接下来，所有潜在的交互组件，比如按钮、输入框、列表、弹窗，都需要唯一的id。这意味着我需要为每个可能的交互元素分配id，比如搜索框、按钮、列表区域等。同时，要添加data-role属性，比如data-role="save"或"data-role="filter"，但不要涉及具体的业务逻辑。这部分需要仔细检查每个元素是否都正确标记。
+
+用户提到要留空容器，比如用于JS填充数据的区域，比如<div id="listArea"></div>。我需要确保这些容器存在，并且有正确的id，方便后续JS操作。
+
+禁止使用内联事件，比如onclick，所以所有事件处理必须通过JS绑定，比如addEventListener。同时，不能包含任何<script>标签，所以需要引用外部的CSS和JS文件。
+
+HTML的结构需要语义化，使用正确的标签，比如header、nav、main、footer、section、article等。同时，要确保页面布局合理，可能使用flex或grid布局，但用户没有特别要求，所以保持基本结构即可。
+
+页面引用部分需要包含CSS和JS的外部链接，所以要在head里添加<link>和<script>标签，注意顺序，先加载CSS再JS。
+
+现在，我需要考虑各个部分的具体内容。比如header里可能有导航栏，包含搜索框和按钮，这些都需要id和data-role。aside可能有侧边栏，比如过滤选项，同样需要id和data-role。main区域包含主要内容，比如列表区域，可能有分页按钮。footer可选，但如果有的话需要正确放置。
+
+需要确保每个交互元素都有唯一的id，比如搜索框的id是"searchInput"，按钮的id是"searchBtn"，列表区域是"listArea"，分页按钮有各自的id，弹窗的容器id是"modal"，关闭按钮的id是"modalClose"。同时，这些元素都要有data-role属性，比如搜索按钮的data-role是"search"，分页按钮的data-role是"pagination"，弹窗的data-role是"modal"等。
+
+还要注意表单元素，比如输入框和选择框，需要正确的标签和属性，比如data-role="filter"可能用于侧边栏的过滤选项。
+
+最后，检查是否所有要求都满足：结构清晰，唯一id，data-role属性，留空容器，无内联事件，正确的引用，纯HTML输出，没有注释或解释。确保没有遗漏任何部分，比如aside和footer是否可选，但用户可能希望有示例，所以可能包含aside和footer作为可选部分，但允许用户根据需要调整。
+
+现在，把这些思考整合成一个符合要求的HTML结构，确保每个部分都正确无误，没有语法错误，并且符合用户的所有生成原则。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>通用Web应用模板</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <div id="headerContainer">
+            <h1 data-role="app-title">应用标题</h1>
+            <div id="searchArea">
+                <input type="text" id="searchInput" data-role="search" placeholder="搜索...">
+                <button id="searchBtn" data-role="search">搜索</button>
+            </div>
+        </div>
+    </header>
+
+    <div id="pageContainer">
+        <aside id="sidebar">
+            <nav>
+                <button id="filterBtn" data-role="filter">筛选</button>
+                <div id="filterOptions">
+                    <select id="filterSelect" data-role="filter"></select>
+                </div>
+            </nav>
+        </aside>
+
+        <main>
+            <section id="contentArea">
+                <div id="listArea"></div>
+                <div id="paginationArea">
+                    <button id="prevPageBtn" data-role="pagination">上一页</button>
+                    <span id="pageInfo"></span>
+                    <button id="nextPageBtn" data-role="pagination">下一页</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer id="footerArea">
+        <p data-role="copyright">© 2023 通用应用</p>
+    </footer>
+
+    <div id="modal" data-role="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="modalClose" data-role="close">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+</body>
+</html>
+```

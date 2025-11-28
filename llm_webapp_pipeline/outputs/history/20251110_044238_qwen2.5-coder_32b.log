@@ -1,0 +1,196 @@
+=== Prompt ===
+你是资深前端工程师。请依据【需求】与【HTML骨架】生成“单文件、纯 JavaScript”脚本，用于浏览器端，无任何框架/打包器。
+
+【需求】
+{"app_name": "Note-App", "modules": [{"name": "笔记管理模块", "desc": "负责创建、修改、删除和管理个人笔记内容。", "inputs": ["笔记标题", "笔记内容"], "outputs": ["保存的笔记", "导出的文件"]}], "frontend": {"framework": "", "pages": ["主页（显示所有笔记列表）", "笔记编辑页（创建和修改笔记）"], "components": ["笔记列表组件", "笔记编辑器组件", "时间戳组件", "文件导出组件"]}, "backend": {"required": false, "framework": "", "apis": [], "has_auth": false}, "database": {"required": true, "type": "本地存储", "tables": ["notes（包含笔记ID、标题、内容、创建时间、修改时间）"]}, "constraints": {"frontend": ["简单直观的用户界面"], "backend": [], "database": ["本地存储"]}, "dependencies": ["需求文档"]}
+
+【HTML骨架（只读，不要复制到输出）】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <ul>
+                <li><a href="#notes-list">笔记列表</a></li>
+                <li><a href="#note-editor">编辑笔记</a></li>
+                <li><a href="#" id="export-notes" data-role="file-export">导出笔记</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main>
+        <section id="notes-list" aria-labelledby="list-title">
+            <h2 id="list-title">笔记列表</h2>
+            <ul id="note-items" data-role="notes-list">
+                <!-- 笔记项将通过 JavaScript 动态生成 -->
+            </ul>
+        </section>
+
+        <section id="note-editor" aria-labelledby="editor-title">
+            <h2 id="editor-title">笔记编辑器</h2>
+            <form id="note-form" data-role="note-form">
+                <label for="note-title">标题:</label>
+                <input type="text" id="note-title" name="title" required>
+                
+                <label for="note-content">内容:</label>
+                <textarea id="note-content" name="content" rows="10" required></textarea>
+
+                <button type="submit" id="save-note" data-role="save-note">保存笔记</button>
+            </form>
+        </section>
+
+        <aside id="timestamp" aria-labelledby="time-title">
+            <h3 id="time-title">时间戳</h3>
+            <p id="current-time" data-role="timestamp"></p>
+        </aside>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Note-App. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+【硬性规则——必须全部满足】
+1) 仅输出**纯 JavaScript 源码**，不允许出现：
+   - 任意 HTML/DOM 片段（如 <html>、<head>、<body>、<script>、<!DOCTYPE...>）
+   - 任意 CSS/样式
+   - 任意 Markdown、标题、列表、说明性文字
+   - 任意代码围栏（如 ```js / ```）
+   - 任意注释（// 或 /* */）
+2) 采用 IIFE 与 'use strict'
+3) 自动缓存所有带 id 的元素到同名常量；基于 data-role 绑定交互。
+4) 本地存储使用 localStorage + JSON.stringify/parse。
+5) 必须实现：创建/更新/删除、页面切换（通过 class/样式控制）、renderXxx() 渲染、Blob 导出。
+6) 失败容错：若某元素缺失，需空操作防崩溃（存在性判定后再绑定）。
+7) 统一以事件委托绑定列表项按钮（减少重复监听）。
+8) 不得使用 alert 作为占位；需要 TODO 请以空函数保留。
+9) 输出必须以两行边界标记包裹，仅此一次：
+   //__JS_BEGIN__
+   ...（你的 JS 源码，仅源码）
+   //__JS_END__
+
+【注意】仅输出两条边界标记之间的 JS 源码内容，其他任何文字一律不要输出。
+
+=== Output ===
+//__JS_BEGIN__
+(function() {
+    'use strict';
+
+    const notesList = document.getElementById('note-items');
+    const noteForm = document.getElementById('note-form');
+    const noteTitleInput = document.getElementById('note-title');
+    const noteContentInput = document.getElementById('note-content');
+    const saveNoteButton = document.getElementById('save-note');
+    const currentTimeDisplay = document.getElementById('current-time');
+    const exportNotesLink = document.getElementById('export-notes');
+
+    let notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+    function renderNotes() {
+        if (notesList) {
+            notesList.innerHTML = '';
+            notes.forEach((note, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <strong>${note.title}</strong><br>
+                    ${note.content}<br>
+                    创建时间: ${new Date(note.createdAt).toLocaleString()}<br>
+                    修改时间: ${new Date(note.updatedAt).toLocaleString()}<br>
+                    <button data-role="edit-note" data-id="${index}">编辑</button>
+                    <button data-role="delete-note" data-id="${index}">删除</button>
+                `;
+                notesList.appendChild(li);
+            });
+        }
+    }
+
+    function renderTimestamp() {
+        if (currentTimeDisplay) {
+            currentTimeDisplay.textContent = new Date().toLocaleString();
+        }
+    }
+
+    function saveNote(title, content) {
+        const noteIndex = notes.findIndex(note => note.id === noteForm.dataset.noteId);
+        const timestamp = new Date().toISOString();
+
+        if (noteIndex !== -1) {
+            notes[noteIndex] = { ...notes[noteIndex], title, content, updatedAt: timestamp };
+        } else {
+            const newNote = { id: notes.length ? Math.max(...notes.map(note => note.id)) + 1 : 0, title, content, createdAt: timestamp, updatedAt: timestamp };
+            notes.push(newNote);
+        }
+
+        localStorage.setItem('notes', JSON.stringify(notes));
+    }
+
+    function deleteNote(index) {
+        if (index >= 0 && index < notes.length) {
+            notes.splice(index, 1);
+            localStorage.setItem('notes', JSON.stringify(notes));
+        }
+    }
+
+    function editNote(index) {
+        const note = notes[index];
+        if (noteForm) {
+            noteForm.dataset.noteId = note.id;
+            noteTitleInput.value = note.title;
+            noteContentInput.value = note.content;
+        }
+    }
+
+    function exportNotes() {
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        if (exportNotesLink) {
+            exportNotesLink.href = URL.createObjectURL(blob);
+            exportNotesLink.download = 'notes.json';
+        }
+    }
+
+    if (noteForm) {
+        noteForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            saveNote(noteTitleInput.value, noteContentInput.value);
+            renderNotes();
+            noteForm.reset();
+            delete noteForm.dataset.noteId;
+        });
+    }
+
+    if (notesList) {
+        notesList.addEventListener('click', function(event) {
+            const targetRole = event.target.getAttribute('data-role');
+            const index = parseInt(event.target.getAttribute('data-id'), 10);
+
+            if (targetRole === 'edit-note') {
+                editNote(index);
+            } else if (targetRole === 'delete-note') {
+                deleteNote(index);
+                renderNotes();
+            }
+        });
+    }
+
+    if (exportNotesLink) {
+        exportNotesLink.addEventListener('click', function() {
+            exportNotes();
+        });
+    }
+
+    renderNotes();
+    renderTimestamp();
+
+    setInterval(renderTimestamp, 1000);
+})();
+//__JS_END__

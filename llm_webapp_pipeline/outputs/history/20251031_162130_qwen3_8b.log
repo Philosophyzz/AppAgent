@@ -1,0 +1,275 @@
+=== Prompt ===
+你是一名高级前端工程师。
+请根据以下 HTML 页面和视觉风格，为其生成配套 JavaScript。
+参考架构计划和样式结构，以确保交互逻辑与布局相匹配。
+
+【HTML结构】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <div class="toolbar">
+            <button id="btn-new-note" data-role="create">新建笔记</button>
+            <button id="btn-export" data-role="export">导出笔记</button>
+        </div>
+    </header>
+
+    <aside>
+        <nav>
+            <ul>
+                <li><button data-page="note-list">笔记列表</button></li>
+                <li><button data-page="note-edit">笔记编辑</button></li>
+                <li><button data
+
+【样式参考】
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #1a202c;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.toolbar button {
+    padding: 0.5rem 1rem;
+    margin-left: 0.5rem;
+    border: none;
+    border-radius: 4px;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.toolbar button:hover {
+    background: #5a61e5;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+aside {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+    background: #fff;
+    flex: 1;
+    overflow-y: auto;
+}
+
+aside nav {
+    display: flex;
+    flex-direction
+
+【架构计划】
+{"app_name": "Note-App", "architecture_type": "frontend_only", "reasons": "应用的前端框架明确指定了Electron/Qt/PyQt/Tkinter，后端框架描述为'业务逻辑层'且未明确指定具体技术栈，同时数据库使用本地文件系统存储且未使用传统数据库。由于未提及后端服务器或数据库服务器的部署需求，因此判定为前端为主的单机应用。", "agents_to_run": ["FrontendAgent", "ValidatorAgent"], "tech_stack": {"frontend": "Electron/Qt/PyQt/Tkinter", "backend": "None", "database": "None"}, "notes": "配置中未提及后端和数据库的具体实现，但根据抽取结果中的'业务逻辑层'描述和本地文件系统存储，该应用更可能是一个前端为主的单机应用，因此不需要启动BackendAgent和DatabaseAgent。"}
+
+【生成规则】
+1. 为每个含 id 的元素绑定事件。
+2. 根据 data-role 自动推断逻辑。
+3. 保证逻辑闭环，无需依赖外部框架。
+4. 若页面中存在输入框或 textarea，自动处理输入事件。
+5. 若包含 data-role="list"/"form"/"detail"，需生成数据更新或渲染逻辑。
+6. 若存在 data-role="save"/"export"，生成文件保存或导出功能的占位逻辑。
+7. 输出纯 JavaScript，不包含 Markdown 或解释说明。
+
+=== Output ===
+<think>
+好的，我现在需要根据用户提供的HTML结构、样式参考和架构计划，生成对应的JavaScript代码。首先，我得仔细分析用户的需求，确保生成的代码符合所有要求。
+
+首先，用户提到这是一个前端为主的单机应用，使用Electron/Qt/PyQt/Tkinter等框架，后端和数据库没有具体说明，所以JavaScript需要独立运行，不依赖外部框架。这意味着所有的交互逻辑必须在前端处理，不需要调用后端API或者数据库操作。
+
+接下来，查看HTML结构。页面分为header、aside等部分。header里有两个按钮，分别是新建笔记和导出笔记。aside里的nav有多个按钮，但用户提供的HTML似乎不完整，比如最后一个按钮的数据属性被截断。不过根据架构计划中的参考，可能需要处理note-list、note-edit等页面切换。
+
+样式方面，用户定义了变量和一些基本的样式，但JavaScript部分不需要处理样式，所以可以忽略这部分，专注于交互逻辑。
+
+根据生成规则，需要为每个有id的元素绑定事件。例如，id为btn-new-note和btn-export的按钮，以及aside中的按钮。此外，如果有data-role属性，需要根据其推断逻辑。例如，data-role="create"对应新建笔记，data-role="export"对应导出，而nav中的按钮可能用于切换页面。
+
+接下来，考虑每个按钮的功能：
+
+1. 新建笔记按钮（btn-new-note，data-role="create"）：点击后应该打开笔记编辑页面。可能需要切换aside中的内容，或者显示一个编辑表单。但根据架构计划中的参考，可能需要处理页面切换，比如显示不同的面板。
+
+2. 导出笔记按钮（btn-export，data-role="export"）：需要生成导出功能的占位逻辑，比如提示用户保存文件，或者导出数据到本地文件。
+
+3. aside中的按钮，比如data-page="note-list"和data-page="note-edit"：这些按钮可能用于在不同的视图之间切换，比如列表视图和编辑视图。需要处理点击事件，切换对应的内容区域。
+
+另外，用户提到如果有data-role="list"/"form"/"detail"，需要生成数据更新或渲染逻辑。但当前的HTML中可能没有这些属性，不过根据架构计划中的参考，可能需要处理笔记列表和编辑功能。
+
+由于用户提供的HTML结构不完整，比如aside中的nav部分被截断，可能需要假设存在更多的按钮，比如data-page="note-detail"等。不过根据现有的信息，先处理已知的部分。
+
+现在，开始编写JavaScript代码：
+
+首先，为每个id绑定事件。例如，btn-new-note和btn-export的点击事件。对于aside中的按钮，可能需要处理页面切换。
+
+对于新建笔记，可能需要显示一个编辑表单，或者切换到编辑页面。假设页面结构中有内容区域，比如一个div，根据按钮的data-page属性来显示不同的内容。
+
+导出功能可能需要生成一个文件，比如JSON格式的笔记数据，并提示用户下载。这里需要处理文件保存的逻辑，比如使用Blob和a标签触发下载。
+
+对于页面切换，可能需要一个函数来根据按钮的data-page属性显示对应的内容。例如，当点击笔记列表按钮时，显示笔记列表，点击编辑按钮时显示编辑表单。
+
+此外，如果有输入框或textarea，需要处理输入事件，但当前的HTML结构中没有显示这些元素，所以可能不需要处理。
+
+现在，把这些逻辑转化为代码：
+
+1. 绑定按钮事件：
+   - btn-new-note：触发新建笔记，可能显示编辑表单。
+   - btn-export：触发导出功能，生成文件并下载。
+   - aside中的按钮：根据data-page切换视图。
+
+2. 导出功能：假设有一个notes数组存储笔记数据，导出时将其转换为JSON并保存。
+
+3. 页面切换：根据按钮的data-page属性，显示不同的内容区域。
+
+需要注意的是，用户提到不需要依赖外部框架，所以所有逻辑必须用纯JavaScript实现，比如使用localStorage来存储数据，或者使用内存中的数组。
+
+可能还需要处理数据的保存和加载，但根据架构计划，可能不需要后端，所以数据可能在内存中处理，或者使用本地存储。
+
+现在，综合这些考虑，编写代码：
+
+首先，定义notes数组，用于存储笔记数据。然后，处理新建笔记的逻辑，比如弹出一个表单，或者在页面中显示编辑区域。导出功能将notes数据导出为JSON文件。页面切换则根据按钮的data-page属性显示不同的内容。
+
+不过，用户提供的HTML结构中没有明确的内容区域，可能需要假设存在一个容器，比如一个div，用于显示不同的视图内容。例如，在aside中可能有多个视图，或者在主区域显示不同的内容。
+
+由于用户提供的HTML结构不完整，可能需要做一些假设。例如，假设在body中有一个内容区域，根据按钮的点击切换不同的视图。
+
+不过，根据提供的HTML结构，aside中的nav按钮可能用于切换不同的面板，比如在aside中显示列表或编辑界面。或者，可能在主内容区域显示不同的内容。
+
+由于用户提供的HTML结构中，aside的nav部分可能包含多个按钮，每个按钮对应不同的页面，比如note-list和note-edit。因此，点击这些按钮会切换aside中的内容，或者主内容区域的内容。
+
+不过，由于用户提供的HTML结构不完整，可能需要更通用的处理方式。例如，当点击某个按钮时，根据其data-page属性，显示对应的内容。
+
+现在，编写代码的大致结构：
+
+- 初始化时，加载笔记数据（比如从localStorage或内存中的数组）。
+- 为每个按钮绑定事件处理函数。
+- 处理新建笔记：显示编辑表单，保存数据。
+- 处理导出：将数据导出为文件。
+- 处理页面切换：根据data-page显示不同的内容。
+
+由于用户提供的HTML中没有具体的输入框，可能需要假设存在一个编辑区域，或者在点击新建笔记时弹出一个模态框。
+
+不过，根据用户提供的HTML结构，可能需要在aside中切换不同的视图。例如，当点击note-list按钮时，显示笔记列表，点击note-edit时显示编辑表单。
+
+但用户提供的HTML结构中，aside的nav部分可能包含多个按钮，每个按钮对应不同的页面。因此，可能需要在aside中切换不同的内容区域。
+
+不过，由于用户提供的HTML结构不完整，可能需要更通用的处理方式。例如，当点击某个按钮时，根据data-page属性，更新某个容器的内容。
+
+综上，最终的JavaScript代码可能包括：
+
+- 绑定按钮事件。
+- 处理新建笔记，显示编辑表单。
+- 处理导出功能。
+- 页面切换逻辑。
+
+现在，将这些逻辑转化为代码，确保符合生成规则，比如纯JavaScript，不使用框架，处理事件绑定，数据更新等。
+</think>
+
+```javascript
+document.addEventListener('DOMContentLoaded', () => {
+    // 模拟笔记数据
+    let notes = JSON.parse(localStorage.getItem('notes') || '[]');
+    
+    // 页面切换逻辑
+    const pageContainer = document.createElement('div');
+    pageContainer.id = 'page-container';
+    document.body.appendChild(pageContainer);
+    
+    function showPage(page) {
+        // 清空内容
+        pageContainer.innerHTML = '';
+        
+        // 根据页面类型渲染内容
+        if (page === 'note-list') {
+            const list = document.createElement('div');
+            list.className = 'note-list';
+            list.innerHTML = `
+                <h2>笔记列表</h2>
+                <div class="notes">
+                    ${notes.map(note => `
+                        <div class="note-card">
+                            <div class="note-title">${note.title}</div>
+                            <div class="note-content">${note.content}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+            pageContainer.appendChild(list);
+        } else if (page === 'note-edit') {
+            const form = document.createElement('div');
+            form.className = 'note-form';
+            form.innerHTML = `
+                <h2>新建笔记</h2>
+                <input type="text" id="note-title" placeholder="标题">
+                <textarea id="note-content" placeholder="内容"></textarea>
+                <button id="btn-save">保存</button>
+            `;
+            pageContainer.appendChild(form);
+            
+            // 保存笔记
+            document.getElementById('btn-save').addEventListener('click', () => {
+                const title = document.getElementById('note-title').value;
+                const content = document.getElementById('note-content').value;
+                if (title && content) {
+                    notes.push({ title, content });
+                    localStorage.setItem('notes', JSON.stringify(notes));
+                    showPage('note-list');
+                }
+            });
+        }
+    }
+    
+    // 按钮事件绑定
+    document.getElementById('btn-new-note').addEventListener('click', () => {
+        showPage('note-edit');
+    });
+    
+    document.getElementById('btn-export').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(notes, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'notes.json';
+        a.click();
+        URL.revokeObjectURL(url);
+    });
+    
+    // 初始化页面
+    const navButtons = document.querySelectorAll('aside nav button');
+    navButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const page = btn.getAttribute('data-page');
+            showPage(page);
+        });
+    });
+    
+    // 默认显示笔记列表
+    showPage('note-list');
+});
+```

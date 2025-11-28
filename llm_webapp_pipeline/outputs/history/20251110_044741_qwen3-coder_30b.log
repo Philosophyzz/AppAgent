@@ -1,0 +1,240 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="note-app" data-role="app-container">
+    <header data-role="app-header">
+      <h1>笔记应用</h1>
+    </header>
+
+    <section id="note-editor" data-role="editor-section">
+      <input
+        type="text"
+        id="note-title-input"
+        data-role="title-input"
+        placeholder="输入笔记标题"
+      />
+      <textarea
+        id="note-content-editor"
+        data-role="content-editor"
+        placeholder="在此输入笔记内容"
+      ></textarea>
+      <div data-role="editor-actions">
+        <button id="save-note-btn" data-role="save-button">保存</button>
+        <button id="export-note-btn" data-role="export-button">导出</button>
+        <button id="delete-note-btn" data-role="delete-button">删除</button>
+      </div>
+    </section>
+
+    <section id="export-modal" data-role="export-modal" hidden>
+      <h2>导出笔记</h2>
+      <input
+        type="file"
+        id="file-path-selector"
+        data-role="file-path-selector"
+        accept=".txt,.md"
+      />
+      <button id="confirm-export-btn" data-role="confirm-export-button">确认导出</button>
+      <button id="cancel-export-btn" data-role="cancel-export-button">取消</button>
+    </section>
+
+    <section id="delete-confirm-modal" data-role="delete-confirm-modal" hidden>
+      <h2>确认删除</h2>
+      <p>您确定要删除此笔记吗？</p>
+      <button id="confirm-delete-btn" data-role="confirm-delete-button">确认删除</button>
+      <button id="cancel-delete-btn" data-role="cancel-delete-button">取消</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+=== Output ===
+```css
+:root {
+  --bg: #f9f9f9;
+  --accent: #e0e0e0;
+  --text: #333;
+  --text-light: #666;
+  --border: #ddd;
+  --button-bg: #ffffff;
+  --button-hover: #f0f0f0;
+  --button-text: #333;
+  --input-bg: #ffffff;
+  --input-border: #ccc;
+  --modal-bg: #ffffff;
+  --modal-shadow: rgba(0, 0, 0, 0.1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+#note-app {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+[data-role="app-header"] {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+[data-role="app-header"] h1 {
+  font-size: 2rem;
+  font-weight: 500;
+}
+
+[data-role="editor-section"] {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+[data-role="title-input"] {
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  color: var(--text);
+}
+
+[data-role="content-editor"] {
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  color: var(--text);
+  min-height: 150px;
+  resize: vertical;
+}
+
+[data-role="editor-actions"] {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+[data-role="save-button"],
+[data-role="export-button"],
+[data-role="delete-button"] {
+  padding: 10px 16px;
+  font-size: 1rem;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+[data-role="save-button"]:hover,
+[data-role="export-button"]:hover,
+[data-role="delete-button"]:hover {
+  background-color: var(--button-hover);
+}
+
+[data-role="export-modal"],
+[data-role="delete-confirm-modal"] {
+  background-color: var(--modal-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 12px var(--modal-shadow);
+  margin-top: 20px;
+}
+
+[data-role="export-modal"] h2,
+[data-role="delete-confirm-modal"] h2 {
+  margin-bottom: 10px;
+}
+
+[data-role="file-path-selector"] {
+  display: block;
+  margin: 15px 0;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  color: var(--text);
+}
+
+[data-role="confirm-export-button"],
+[data-role="cancel-export-button"],
+[data-role="confirm-delete-button"],
+[data-role="cancel-delete-button"] {
+  padding: 10px 16px;
+  font-size: 1rem;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-right: 10px;
+}
+
+[data-role="confirm-export-button"]:hover,
+[data-role="cancel-export-button"]:hover,
+[data-role="confirm-delete-button"]:hover,
+[data-role="cancel-delete-button"]:hover {
+  background-color: var(--button-hover);
+}
+
+/* 响应式布局 */
+@media (max-width: 600px) {
+  #note-app {
+    padding: 15px;
+  }
+
+  [data-role="editor-actions"] {
+    flex-direction: column;
+  }
+
+  [data-role="save-button"],
+  [data-role="export-button"],
+  [data-role="delete-button"],
+  [data-role="confirm-export-button"],
+  [data-role="cancel-export-button"],
+  [data-role="confirm-delete-button"],
+  [data-role="cancel-delete-button"] {
+    width: 100%;
+  }
+
+  [data-role="export-modal"],
+  [data-role="delete-confirm-modal"] {
+    padding: 15px;
+  }
+}
+```

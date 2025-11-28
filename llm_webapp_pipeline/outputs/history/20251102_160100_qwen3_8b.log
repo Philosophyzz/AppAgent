@@ -1,0 +1,190 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题，支持导出笔记为常见文件格式（.txt, .md, .pdf）
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页"
+]
+
+【页面组件建议】
+[
+  "笔记列表组件",
+  "编辑器组件",
+  "文件导出选择器",
+  "提示弹窗"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要处理用户的请求，生成符合要求的语义化HTML结构。首先，用户是一名前端架构工程师，负责根据模块化需求生成HTML。应用名称是Note-App，功能模块包括笔记管理，支持创建、修改、删除笔记，自动记录时间，重命名标题，导出为多种格式。页面结构建议是笔记列表页和笔记编辑页，组件建议有笔记列表、编辑器、文件导出选择器和提示弹窗。
+
+用户的目标是生成语义化的HTML5结构，符合模块和页面层级。顶部要有header显示标题和操作按钮，左侧aside用于导航或切换页面，主体main包含主要功能区块，每个模块对应section，添加输入框、按钮、占位div。所有交互元素要有唯一id，添加data-role属性，如创建、修改、删除、导出等。多页面的话在main里用div.page结构，禁止内联事件和JS逻辑，引用外部CSS和JS。
+
+首先，我需要确定页面结构。用户提到两个页面：笔记列表页和笔记编辑页。所以main里应该有两个div.page，分别对应这两个页面，用data-page属性区分。每个页面对应的section需要包含相应的组件。
+
+顶部header应该包含应用标题和常用操作按钮，比如新建笔记按钮，可能还有导出按钮？不过导出可能在编辑页或者列表页。左侧aside可能用于导航，比如切换列表页和编辑页，或者作为侧边栏导航其他模块，但用户只提到两个页面，所以可能作为切换按钮。
+
+主体main中的每个页面，比如笔记列表页，对应的section应该包含笔记列表组件，可能有搜索框、创建按钮、列表项等。每个列表项需要有删除和修改的data-role，以及重命名功能，可能需要一个按钮触发重命名，但用户可能希望用data-role="edit"来标识修改操作。
+
+笔记编辑页的section需要包含编辑器组件，可能有标题输入框，内容区域，保存按钮，导出选择器，以及删除按钮。导出选择器可能是一个下拉菜单或者按钮，触发导出操作，所以data-role="export"。同时，删除按钮的data-role="delete"。
+
+所有交互元素必须有唯一id，比如创建按钮的id可以是create-note-btn，删除按钮的id是delete-note-btn，导出选择器的id是export-options，提示弹窗的id是confirm-modal。
+
+需要确保每个模块的section有正确的结构，比如笔记列表页的section包含搜索框、创建按钮、列表容器，每个列表项有标题、修改和删除按钮。笔记编辑页的section包含标题输入框、内容编辑器、保存按钮、导出选择器、删除按钮。
+
+还要注意，用户提到自动记录保存时间和修改时间，可能需要在HTML中预留占位div，比如时间显示区域，但用户可能希望用data-role="save"或者类似属性，但用户没有明确说明，所以可能需要添加一个div用于显示时间，但不确定是否需要，可能按照用户给出的结构处理。
+
+另外，提示弹窗的id是confirm-modal，可能在需要确认删除时显示，但用户没有详细说明，所以可能需要一个div，但根据用户要求，可能不需要具体实现，只要存在即可。
+
+现在开始构建HTML结构：
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="create-note-btn" data-role="create">新建笔记</button>
+            <button id="export-all-btn" data-role="export">导出所有</button>
+        </nav>
+    </header>
+    <aside>
+        <nav>
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">笔记编辑</button>
+        </nav>
+    </aside>
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section">
+                <div class="search-container">
+                    <input type="search" id="search-notes" placeholder="搜索笔记..." data-role="search">
+                </div>
+                <div id="note-list" data-role="list">
+                    <!-- 笔记项将在此动态生成 -->
+                </div>
+                <button id="add-note-btn" data-role="create">添加新笔记</button>
+            </section>
+        </div>
+        <div class="page" data-page="note-edit">
+            <section id="note-edit-section">
+                <div class="editor-header">
+                    <input type="text" id="note-title" placeholder="标题" data-role="title">
+                    <div class="time-display" data-role="time">
+                        <span>创建时间: <span id="create-time"></span></span>
+                        <span>修改时间: <span id="update-time"></span></span>
+                    </div>
+                </div>
+                <div class="editor-content">
+                    <textarea id="note-content" data-role="content"></textarea>
+                </div>
+                <div class="actions">
+                    <button id="save-note-btn" data-role="save">保存</button>
+                    <button id="export-btn" data
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="create-note-btn" data-role="create">新建笔记</button>
+            <button id="export-all-btn" data-role="export">导出所有</button>
+        </nav>
+    </header>
+    <aside>
+        <nav>
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">笔记编辑</button>
+        </nav>
+    </aside>
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section">
+                <div class="search-container">
+                    <input type="search" id="search-notes" placeholder="搜索笔记..." data-role="search">
+                </div>
+                <div id="note-list" data-role="list">
+                    <!-- 笔记项将在此动态生成 -->
+                </div>
+                <button id="add-note-btn" data-role="create">添加新笔记</button>
+            </section>
+        </div>
+        <div class="page" data-page="note-edit">
+            <section id="note-edit-section">
+                <div class="editor-header">
+                    <input type="text" id="note-title" placeholder="标题" data-role="title">
+                    <div class="time-display" data-role="time">
+                        <span>创建时间: <span id="create-time"></span></span>
+                        <span>修改时间: <span id="update-time"></span></span>
+                    </div>
+                </div>
+                <div class="editor-content">
+                    <textarea id="note-content" data-role="content"></textarea>
+                </div>
+                <div class="actions">
+                    <button id="save-note-btn" data-role="save">保存</button>
+                    <button id="export-btn" data-role="export">导出笔记</button>
+                    <button id="delete-note-btn" data-role="delete">删除笔记</button>
+                </div>
+                <div id="export-options" data-role="export-options" class="hidden">
+                    <select id="export-format" data-role="export-format">
+                        <option value="txt">文本文件 (.txt)</option>
+                        <option value="md">Markdown 文件 (.md)</option>
+                        <option value="pdf">PDF 文件 (.pdf)</option>
+                    </select>
+                    <button id="confirm-export-btn" data-role="export-confirm">确认导出</button>
+                </div>
+            </section>
+        </div>
+    </main>
+    <div id="confirm-modal" class="modal" data-role="confirm">
+        <div class="modal-content">
+            <p>确定要删除此笔记吗？</p>
+            <button id="confirm-delete-btn" data-role="delete-confirm">确认删除</button>
+            <button id="cancel-delete-btn" data-role="delete-cancel">取消</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
+```

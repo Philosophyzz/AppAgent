@@ -1,0 +1,164 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题
+- 导出功能: 支持将笔记导出为常见文件格式（如 .txt 、.md 、.pdf ）
+- 异常处理: 处理文件无法读取、删除操作确认、导出路径权限不足等异常情况
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页",
+  "导出设置页"
+]
+
+【页面组件建议】
+[
+  "笔记列表",
+  "编辑器",
+  "文件选择对话框",
+  "时间戳显示",
+  "导出格式选择"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个符合要求的语义化HTML结构。首先，用户的需求是为Note-App应用创建前端架构，涉及三个页面和多个功能模块。我要仔细分析用户提供的所有信息，确保每个部分都符合他们的要求。
+
+首先，用户提到的应用名称是Note-App，功能模块包括笔记管理、导出功能和异常处理。页面结构建议有三个页面：笔记列表页、笔记编辑页和导出设置页。组件建议包括笔记列表、编辑器、文件选择对话框、时间戳显示和导出格式选择。生成目标有多个，包括语义化HTML、结构布局、唯一id、data-role属性、页面切换结构，以及不使用内联事件和JS逻辑。
+
+我需要先确定HTML的整体结构。根据用户的要求，顶部是<header>，左侧是<aside>，主体是<main>，里面包含不同的页面。每个页面需要有对应的class="page"和data-page属性。每个模块对应一个<section>，并且每个元素要有唯一的id和适当的data-role。
+
+首先处理<header>部分，应用标题和常用操作按钮。这里可能需要一个h1标签显示应用名称，然后是几个按钮，比如新建笔记、导出和设置。这些按钮需要有唯一的id和data-role，比如data-role="create"、"export"等。
+
+接下来是<aside>，作为导航或列表。可能需要一个导航菜单，链接到不同的页面，比如笔记列表页、编辑页和导出设置页。每个导航项应该有一个链接，指向对应的页面，可能使用锚点或者动态切换，但这里不需要JS，所以用data-page属性来标识。
+
+然后是<main>部分，里面包含三个页面，每个页面用div.page包裹，data-page属性对应页面名称。每个页面内部有对应的模块。例如，笔记列表页需要包含笔记列表组件，可能有搜索框、列表项，每个列表项有删除和编辑按钮，data-role对应删除和编辑。同时，时间戳显示可能在每个笔记项里，需要id和data-role。
+
+笔记编辑页需要编辑器组件，可能有标题输入框、内容编辑区域，保存按钮，data-role为save。同时可能有重命名标题的输入框，data-role为rename。时间戳显示可能在页面底部，显示创建和修改时间。
+
+导出设置页需要导出格式选择组件，比如下拉菜单或按钮，选择导出格式，data-role为export。文件选择对话框可能是一个输入元素，type为file，用于选择导出路径，data-role为select。同时，处理异常的情况，比如权限不足提示，可能需要一个div来显示错误信息，但用户没有要求动态内容，所以可能用静态文本，但根据要求，可能不需要，所以暂时不处理。
+
+每个元素需要唯一id，比如笔记列表页的笔记列表id为note-list，每个笔记项有id如note-1，note-2等。编辑器的id为editor，保存按钮为save-btn，导出格式选择的id为export-format，文件选择的id为file-select。
+
+还要注意，所有交互元素必须有data-role，比如删除按钮的data-role="delete"，编辑按钮的data-role="edit"，导出按钮的data-role="export"。其他操作如保存可能用data-role="save"，搜索可能用data-role="search"。
+
+需要确保结构符合语义化，使用正确的HTML标签，比如nav用于导航，section用于模块，article可能用于笔记项，但用户没有特别要求，所以可能用div。同时，引用外部CSS和JS，放在head和body底部。
+
+现在，检查是否有遗漏的部分。比如，异常处理可能需要错误提示区域，但用户可能希望在JS处理，这里不包含JS，所以可能不需要。或者可能在页面中添加一个错误信息的div，但用户没有明确要求，所以暂时忽略。
+
+最后，确保所有元素都有唯一id，结构正确，页面切换用div.page，每个页面有对应的结构。可能需要为每个页面添加适当的标题或说明，但用户没有特别要求，所以保持简洁。
+
+现在，将这些思考整合成符合要求的HTML结构，确保没有内联事件，正确使用语义标签，结构清晰。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="new-note-btn" data-role="create">新建笔记</button>
+            <button id="export-btn" data-role="export">导出笔记</button>
+            <button id="settings-btn" data-role="settings">设置</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav aria-label="页面导航">
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">编辑笔记</button>
+            <button id="export-page-btn" data-Page="export-settings">导出设置</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list" id="note-list-page">
+            <section id="note-list" data-role="list">
+                <div class="search-bar">
+                    <input type="search" id="search-input" data-role="search" placeholder="搜索笔记...">
+                </div>
+                <div id="note-container">
+                    <!-- 笔记项将动态插入 -->
+                </div>
+                <div id="timestamp-section">
+                    <p>最后保存时间：<span id="last-save-time"></span></p>
+                    <p>最后修改时间：<span id="last-edit-time"></span></p>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit" id="note-edit-page">
+            <section id="editor-section">
+                <div class="note-header">
+                    <input type="text" id="note-title" data-role="rename" placeholder="笔记标题">
+                    <div id="timestamp-display">
+                        <p>创建时间：<span id="create-time"></span></p>
+                        <p>修改时间：<span id="edit-time"></span></p>
+                    </div>
+                </div>
+                <div id="editor" data-role="edit" contenteditable="true"></div>
+                <div class="action-bar">
+                    <button id="save-btn" data-role="save">保存笔记</button>
+                    <button id="delete-btn" data-role="delete">删除笔记</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="export-settings" id="export-settings-page">
+            <section id="export-section">
+                <div class="export-options">
+                    <label for="export-format">导出格式：</label>
+                    <select id="export-format" data-role="export">
+                        <option value="txt">纯文本 (.txt)</option>
+                        <option value="md">Markdown (.md)</option>
+                        <option value="pdf">PDF (.pdf)</option>
+                    </select>
+                </div>
+                <div class="file-options">
+                    <label for="file-select">选择导出路径：</label>
+                    <input type="file" id="file-select" data-role="select" accept=".txt,.md,.pdf">
+                </div>
+                <div id="export-error" class="error-message" data-role="alert">
+                    <p>错误：无法访问指定路径，请检查权限设置。</p>
+                </div>
+                <button id="export-confirm" data-role="export">确认导出</button>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+```

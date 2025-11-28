@@ -1,0 +1,141 @@
+=== Prompt ===
+你是一名高级前端 QA 工程师，请生成完整的 Jest 集成测试脚本 (jsdom 环境)。
+
+【规则】
+1. 仅在文件顶部导入以下依赖：
+   import fs from "fs";
+   import path from "path";
+   import { TextEncoder, TextDecoder } from "util";
+   import { JSDOM } from "jsdom";
+2. 不要在任何 test() 或 describe() 中重复导入模块；
+3. 文件头部定义：
+   global.TextEncoder = TextEncoder;
+   global.TextDecoder = TextDecoder;
+4. 每个测试模拟一个完整用户流程（如导出、选择类型、点击确认）；
+5. 输出完整 JavaScript 代码，无注释、无解释。
+...
+
+=== Output ===
+```javascript
+import fs from "fs";
+import path from "path";
+import { TextEncoder, TextDecoder } from "util";
+import { JSDOM } from "jsdom";
+
+global.TextEncoder = TextEncoder;
+global.TextDecoder = TextDecoder;
+
+const dom = new JSDOM(`
+  <!DOCTYPE html>
+  <html>
+  <body>
+    <div id="app">
+      <select id="export-type-select">
+        <option value="json">JSON</option>
+        <option value="csv">CSV</option>
+        <option value="xml">XML</option>
+      </select>
+      <button id="confirm-btn">确认导出</button>
+      <div id="output"></div>
+    </div>
+  </body>
+  </html>
+`, {
+  url: "http://localhost",
+  pretendToBeVisual: true,
+  resources: "usable"
+});
+
+global.window = dom.window;
+global.document = window.document;
+global.HTMLElement = window.HTMLElement;
+global.HTMLSelectElement = window.HTMLSelectElement;
+global.HTMLButtonElement = window.HTMLButtonElement;
+global.Event = window.Event;
+global.CustomEvent = window.CustomEvent;
+
+describe("导出功能集成测试", () => {
+  beforeEach(() => {
+    document.getElementById("output").innerHTML = "";
+  });
+
+  test("用户选择JSON格式并确认导出", () => {
+    const select = document.getElementById("export-type-select");
+    const button = document.getElementById("confirm-btn");
+    const output = document.getElementById("output");
+    
+    select.value = "json";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    
+    button.click();
+    
+    expect(output.innerHTML).toContain("导出成功");
+    expect(output.innerHTML).toContain("JSON格式");
+  });
+
+  test("用户选择CSV格式并确认导出", () => {
+    const select = document.getElementById("export-type-select");
+    const button = document.getElementById("confirm-btn");
+    const output = document.getElementById("output");
+    
+    select.value = "csv";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    
+    button.click();
+    
+    expect(output.innerHTML).toContain("导出成功");
+    expect(output.innerHTML).toContain("CSV格式");
+  });
+
+  test("用户选择XML格式并确认导出", () => {
+    const select = document.getElementById("export-type-select");
+    const button = document.getElementById("confirm-btn");
+    const output = document.getElementById("output");
+    
+    select.value = "xml";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    
+    button.click();
+    
+    expect(output.innerHTML).toContain("导出成功");
+    expect(output.innerHTML).toContain("XML格式");
+  });
+
+  test("用户多次切换导出类型并确认", () => {
+    const select = document.getElementById("export-type-select");
+    const button = document.getElementById("confirm-btn");
+    const output = document.getElementById("output");
+    
+    select.value = "json";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    button.click();
+    
+    expect(output.innerHTML).toContain("JSON格式");
+    
+    select.value = "csv";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    button.click();
+    
+    expect(output.innerHTML).toContain("CSV格式");
+    
+    select.value = "xml";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    button.click();
+    
+    expect(output.innerHTML).toContain("XML格式");
+  });
+
+  test("用户未选择类型直接导出", () => {
+    const select = document.getElementById("export-type-select");
+    const button = document.getElementById("confirm-btn");
+    const output = document.getElementById("output");
+    
+    select.value = "";
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+    
+    button.click();
+    
+    expect(output.innerHTML).toContain("请选择导出格式");
+  });
+});
+```

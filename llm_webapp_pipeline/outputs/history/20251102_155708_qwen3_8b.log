@@ -1,0 +1,371 @@
+=== Prompt ===
+你是一名高级前端工程师。
+请根据以下 HTML 页面和视觉风格，为其生成配套 JavaScript。
+参考架构计划和样式结构，以确保交互逻辑与布局相匹配。
+
+【HTML结构】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Note-App</h1>
+    <nav>
+      <button id="create-note" data-role="create">新建笔记</button>
+    </nav>
+  </header>
+
+  <aside>
+    <nav>
+      <button id="nav-list" data-role="switch-page" data-page="note-list">笔记列表</button>
+      <button id="nav-edit" data-role="switch-page" data-page="note-edit">编辑笔记</button>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="page" data-page="note-list">
+      <section id="note-list-section" data-role="list">
+        <div id="note-list" data-role="container">
+          <!-- 笔记项将动态插入 -->
+        </div>
+        <button id="export-all" data-role="export">导出全部笔记</button>
+      </section>
+    </div>
+
+    <div class="page" data-page="note-edit">
+      <section id="note-edit-section" data-role="edit">
+        <div id="note-editor" contenteditable="true" data-role="content"></div>
+        <button id="save-note" data-role="save">保存笔记</button>
+        <button id="export-note" data-role="export">导出笔记</button>
+        <button id="delete-note" data-role="delete">删除笔记</button>
+      </section>
+    </div>
+  </main>
+
+  <div id="confirm-dialog" data-role="confirm" style="display:none;">
+    <div>
+      <p id="confirm-message"></p>
+      <button id="confirm-yes">确认</button>
+      <button id="confirm-no">取消</button>
+    </div>
+  </div>
+</body>
+</html>
+
+【样式参考】
+:root {
+  --bg: #f5f7fa;
+  --accent: #6c6ce5;
+  --text: #1a202c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  display: flex;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+nav button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--accent);
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+nav button:hover {
+  background-color: #5a5fcf;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  padding: 1rem;
+}
+
+.page {
+  display: none;
+  flex: 1;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  overflow: hidden;
+}
+
+.page.active {
+  display:
+
+【架构计划】
+{"app_name": "Note-App", "meta_path": "outputs/meta.json", "config_path": "outputs/config.json", "agents_to_run": ["FrontendAgent", "ValidatorAgent", "TestGenAgent"], "explain": "需要运行 FrontendAgent 来构建纯前端界面应用架构，包括实现笔记列表页、笔记编辑页等页面组件。需要运行 ValidatorAgent 来验证前端组件是否符合本地存储约束和纯前端架构要求。需要运行 TestGenAgent 来生成前端功能测试用例，覆盖笔记创建、修改、删除、导出等核心功能。", "artifacts": {"frontend_dir": "outputs/frontend", "tests_dir": "outputs/tests", "logs_dir": "outputs/logs"}}
+
+【生成规则】
+1. 为每个含 id 的元素绑定事件。
+2. 根据 data-role 自动推断逻辑。
+3. 保证逻辑闭环，无需依赖外部框架。
+4. 若页面中存在输入框或 textarea，自动处理输入事件。
+5. 若包含 data-role="list"/"form"/"detail"，需生成数据更新或渲染逻辑。
+6. 若存在 data-role="save"/"export"，生成文件保存或导出功能的占位逻辑。
+7. 输出纯 JavaScript，不包含 Markdown 或解释说明。
+
+=== Output ===
+<think>
+嗯，用户需要我根据提供的HTML结构和样式，生成对应的JavaScript代码。首先，我得仔细看一下HTML的结构，理解各个部分的功能。然后根据架构计划和生成规则来编写代码。
+
+首先，HTML中有两个主要页面：note-list和note-edit。还有导航按钮用于切换页面。需要处理按钮的点击事件，切换对应的页面显示。然后，每个页面有不同的功能，比如列表页需要显示笔记，编辑页需要处理保存、导出、删除等操作。
+
+接下来，查看data-role属性。例如，按钮有data-role="create"，应该触发新建笔记的逻辑。可能需要在点击时切换到编辑页面，并清空输入框。导航按钮的data-role是switch-page，需要切换对应的页面。
+
+对于列表页，需要处理导出全部笔记的功能。这可能需要将当前显示的笔记数据导出为文件。而编辑页中的保存按钮需要将内容保存到数据存储，可能需要本地存储，比如localStorage。导出笔记按钮可能需要将当前编辑的内容导出为文件，删除按钮可能需要确认操作，并从存储中删除。
+
+另外，有确认对话框，当用户点击删除时，弹出确认框。需要处理确认和取消按钮的逻辑，可能需要在点击删除时显示对话框，并根据用户选择执行操作。
+
+还要注意，用户要求纯JavaScript，不依赖外部框架，所以需要手动处理事件绑定、DOM操作和数据存储。可能需要使用localStorage来保存笔记数据，因为用户提到纯前端架构，不依赖后端。
+
+接下来，我需要为每个元素绑定事件。例如，id为create-note的按钮点击时，切换到编辑页面，并初始化编辑器内容。导航按钮切换页面时，需要隐藏当前页面，显示目标页面。
+
+在列表页，需要渲染笔记列表。可能需要从localStorage中读取保存的笔记数据，并动态生成DOM元素。每个笔记项可能有删除和编辑按钮，但根据HTML结构，可能没有，所以可能需要在点击导出时处理。
+
+保存按钮点击时，将编辑器的内容保存到localStorage，并更新列表。导出笔记按钮可能需要将当前内容保存为文件。删除按钮需要触发确认对话框，确认后从localStorage中删除对应笔记。
+
+确认对话框的显示和隐藏需要根据事件触发，比如点击删除按钮时显示，确认或取消后隐藏，并执行相应操作。
+
+还需要处理输入事件，比如在编辑器中输入内容时，可能需要实时保存，但根据规则，如果有输入框或textarea，需要处理输入事件，但用户可能希望保存在点击保存按钮时才保存，所以可能需要在保存时获取当前内容。
+
+另外，导出全部笔记按钮需要将所有笔记导出为文件，可能需要将数据转换为JSON格式，并下载为文件。
+
+需要确保逻辑闭环，比如切换页面时，如果当前页面是编辑页，需要保存数据，或者在切换时处理数据状态。
+
+可能还需要处理初始化时加载已保存的笔记数据，确保页面加载后显示正确的列表。
+
+现在，把这些逻辑转化为JavaScript代码。首先，事件绑定，然后处理各个按钮的逻辑，数据存储，以及DOM操作。
+
+可能需要注意，每个页面的active状态，通过添加active类来显示对应的页面。例如，当点击导航按钮时，切换对应的page元素的active类。
+
+对于列表页的渲染函数，需要从localStorage获取数据，然后动态生成每个笔记项的DOM元素，并添加到note-list容器中。
+
+导出功能可能需要创建Blob对象，并触发下载。
+
+删除操作需要先显示确认对话框，用户确认后，从localStorage中删除对应的笔记，并重新渲染列表。
+
+保存按钮需要将当前编辑器的内容保存到localStorage，并可能更新列表。
+
+还需要处理编辑页的初始化，当切换到编辑页时，可能需要根据当前选中的笔记填充编辑器内容，或者新建笔记时清空内容。
+
+可能还需要处理多个笔记的情况，比如列表中的每个笔记项有对应的ID，以便在删除时定位。
+
+总之，需要将各个部分的逻辑串联起来，确保事件处理正确，数据存储和更新正确，界面切换正确，以及确认对话框的处理。
+</think>
+
+```javascript
+document.addEventListener('DOMContentLoaded', () => {
+  // 初始化状态
+  const pages = document.querySelectorAll('.page');
+  const navButtons = document.querySelectorAll('[data-role="switch-page"]');
+  const createNoteBtn = document.getElementById('create-note');
+  const confirmDialog = document.getElementById('confirm-dialog');
+  const confirmMessage = document.getElementById('confirm-message');
+  const saveNoteBtn = document.getElementById('save-note');
+  const exportNoteBtn = document.getElementById('export-note');
+  const deleteNoteBtn = document.getElementById('delete-note');
+  const exportAllBtn = document.getElementById('export-all');
+  const noteEditor = document.getElementById('note-editor');
+  const noteListContainer = document.getElementById('note-list');
+  
+  // 页面切换逻辑
+  function showPage(pageId) {
+    pages.forEach(page => {
+      page.classList.remove('active');
+      if (page.getAttribute('data-page') === pageId) {
+        page.classList.add('active');
+      }
+    });
+  }
+  
+  // 导航按钮点击事件
+  navButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const page = btn.getAttribute('data-page');
+      showPage(page);
+      
+      // 如果是编辑页，初始化编辑器
+      if (page === 'note-edit') {
+        noteEditor.textContent = '';
+        // 如果有选中的笔记，填充内容
+        const selectedNote = getSelectedNote();
+        if (selectedNote) {
+          noteEditor.textContent = selectedNote.content;
+        }
+      }
+    });
+  });
+  
+  // 新建笔记按钮点击事件
+  createNoteBtn.addEventListener('click', () => {
+    showPage('note-edit');
+    noteEditor.textContent = '';
+  });
+  
+  // 保存笔记
+  saveNoteBtn.addEventListener('click', () => {
+    const content = noteEditor.textContent.trim();
+    if (content) {
+      const note = {
+        id: Date.now(),
+        content: content,
+        createdAt: new Date().toISOString()
+      };
+      
+      // 保存到本地存储
+      const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+      notes.push(note);
+      localStorage.setItem('notes', JSON.stringify(notes));
+      
+      // 切换回列表页并刷新
+      showPage('note-list');
+      renderNoteList();
+    }
+  });
+  
+  // 导出笔记
+  exportNoteBtn.addEventListener('click', () => {
+    const content = noteEditor.textContent;
+    if (content) {
+      const blob = new Blob([content], {type: 'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'note.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  });
+  
+  // 删除笔记
+  deleteNoteBtn.addEventListener('click', () => {
+    confirmMessage.textContent = '确定要删除当前笔记吗？';
+    confirmDialog.style.display = 'block';
+    
+    document.getElementById('confirm-yes').addEventListener('click', () => {
+      const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+      const selectedNote = getSelectedNote();
+      
+      if (selectedNote) {
+        const newNotes = notes.filter(note => note.id !== selectedNote.id);
+        localStorage.setItem('notes', JSON.stringify(newNotes));
+        showPage('note-list');
+        renderNoteList();
+      }
+      
+      confirmDialog.style.display = 'none';
+    });
+    
+    document.getElementById('confirm-no').addEventListener('click', () => {
+      confirmDialog.style.display = 'none';
+    });
+  });
+  
+  // 导出全部笔记
+  exportAllBtn.addEventListener('click', () => {
+    const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+    if (notes.length > 0) {
+      const blob = new Blob([JSON.stringify(notes, null, 2)], {type: 'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'notes.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  });
+  
+  // 渲染笔记列表
+  function renderNoteList() {
+    const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+    noteListContainer.innerHTML = '';
+    
+    notes.forEach(note => {
+      const noteItem = document.createElement('div');
+      noteItem.className = 'note-item';
+      noteItem.innerHTML = `
+        <div class="note-content">${note.content}</div>
+        <div class="note-actions">
+          <button class="edit-btn">编辑</button>
+          <button class="delete-btn">删除</button>
+        </div>
+      `;
+      
+      // 编辑按钮点击事件
+      noteItem.querySelector('.edit-btn').addEventListener('click', () => {
+        showPage('note-edit');
+        noteEditor.textContent = note.content;
+        setSelectedNote(note);
+      });
+      
+      // 删除按钮点击事件
+      noteItem.querySelector('.delete-btn').addEventListener('click', () => {
+        confirmMessage.textContent = '确定要删除此笔记吗？';
+        confirmDialog.style.display = 'block';
+        
+        document.getElementById('confirm-yes').addEventListener('click', () => {
+          const newNotes = notes.filter(n => n.id !== note.id);
+          localStorage.setItem('notes', JSON.stringify(newNotes));
+          renderNoteList();
+          confirmDialog.style.display = 'none';
+        });
+        
+        document.getElementById('confirm-no').addEventListener('click', () => {
+          confirmDialog.style.display = 'none';
+        });
+      });
+      
+      noteListContainer.appendChild(noteItem);
+    });
+  }
+  
+  // 获取选中的笔记
+  function getSelectedNote() {
+    // 这里可以添加更复杂的选中逻辑，例如通过数据属性标记
+    return JSON.parse(localStorage.getItem('selectedNote') || null);
+  }
+  
+  // 设置选中的笔记
+  function setSelectedNote(note) {
+    localStorage.setItem('selectedNote', JSON.stringify(note));
+  }
+  
+  // 初始化渲染
+  renderNoteList();
+});
+```

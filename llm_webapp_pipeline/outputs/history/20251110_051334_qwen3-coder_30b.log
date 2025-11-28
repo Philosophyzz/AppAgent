@@ -1,0 +1,200 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app-container" data-role="app-container">
+    <header data-role="app-header">
+      <h1>笔记应用</h1>
+    </header>
+
+    <section id="note-list-section" data-role="note-list-section">
+      <h2>笔记列表</h2>
+      <div id="note-list" data-role="note-list"></div>
+    </section>
+
+    <section id="note-editor-section" data-role="note-editor-section">
+      <h2>编辑笔记</h2>
+      <div id="note-editor" data-role="note-editor"></div>
+    </section>
+
+    <section id="export-section" data-role="export-section">
+      <h2>导出笔记</h2>
+      <div id="export-buttons" data-role="export-buttons"></div>
+    </section>
+
+    <div id="confirm-dialog" data-role="confirm-dialog" hidden></div>
+    <div id="error-message" data-role="error-message" hidden></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+=== Output ===
+```css
+:root {
+  --bg: #f8f9fa;
+  --accent: #6c757d;
+  --text: #333;
+  --border: #e0e0e0;
+  --hover-bg: #e9ecef;
+  --button-bg: #ffffff;
+  --button-hover: #f1f3f5;
+  --input-bg: #ffffff;
+  --input-border: #ced4da;
+  --error: #dc3545;
+  --success: #28a745;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+#app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+[data-role="app-header"] {
+  text-align: center;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+[data-role="app-header"] h1 {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+section {
+  margin-bottom: 30px;
+  padding: 20px;
+  background-color: var(--button-bg);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+section h2 {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  color: var(--accent);
+}
+
+[data-role="note-list"],
+[data-role="note-editor"],
+[data-role="export-buttons"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+[data-role="note-list"] {
+  min-height: 100px;
+}
+
+[data-role="note-editor"] {
+  flex-direction: column;
+}
+
+[data-role="confirm-dialog"],
+[data-role="error-message"] {
+  padding: 15px;
+  border-radius: 6px;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+[data-role="confirm-dialog"] {
+  background-color: var(--accent);
+  color: white;
+}
+
+[data-role="error-message"] {
+  background-color: var(--error);
+  color: white;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: var(--button-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  color: var(--text);
+}
+
+button:hover {
+  background-color: var(--button-hover);
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+input,
+textarea {
+  padding: 10px;
+  border: 1px solid var(--input-border);
+  border-radius: 6px;
+  background-color: var(--input-bg);
+  font-family: inherit;
+  transition: border-color 0.2s ease;
+}
+
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(108, 117, 125, 0.2);
+}
+
+@media (max-width: 600px) {
+  #app-container {
+    padding: 10px;
+  }
+
+  section {
+    padding: 15px;
+  }
+
+  [data-role="note-list"],
+  [data-role="note-editor"],
+  [data-role="export-buttons"] {
+    flex-direction: column;
+  }
+
+  button {
+    width: 100%;
+  }
+}
+```

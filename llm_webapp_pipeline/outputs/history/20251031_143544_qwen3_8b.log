@@ -1,0 +1,330 @@
+=== Prompt ===
+你是前端调试与修复专家。以下是 HTML/CSS/JS 代码与检测到的问题，请修复结构与逻辑错误：
+阶段: 静态结构修复-第2轮
+
+问题列表:
+[
+  "未使用的 CSS 选择器: ['exportSettings', 'notes', 'toast', 'delete']",
+  "JS 引用了不存在的 HTML 元素 id: ['exportSettings', 'notes', 'exportFormat', 'saveBtn', 'toast']"
+]
+
+输出严格 JSON：
+{"html_fixed": "...", "css_fixed": "...", "js_fixed": "..."}。
+
+HTML:
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        header {
+            background-color: #2d2d2d;
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #3a3a3a;
+        }
+        main {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        aside {
+            width: 240px;
+            background-color: #2d2d2d;
+            padding: 15px;
+            border-right: 1px solid #3a3a3a;
+        }
+        aside h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        aside ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        aside ul li {
+            margin: 8px 0;
+        }
+        aside ul li button {
+            width: 100%;
+            padding: 8px;
+            background-color: #3a3a3a;
+            border: 1px solid #444;
+            color: #d4d4d4;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        aside ul li button:hover {
+            background-color: #4a4a4a;
+        }
+        #editorArea {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        #toolbar {
+            display: flex;
+            gap: 10px;
+            padding: 10px;
+            background-color: #2d2d2d;
+            border-bottom: 1px solid #3a3a3a;
+        }
+        #toolbar button {
+            padding: 8px 12px;
+            background-color: #3a3a3a;
+            border: 1px solid #444;
+            color: #d4d4d4;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        #toolbar button:hover {
+            background-color: #4a4a4a;
+        }
+        #editor {
+            flex: 1;
+            padding: 15px;
+            background-color: #1e1e1e;
+            border: 1px solid #3a3a3a;
+            font-size: 14px;
+            outline: none;
+        }
+        #timestamp {
+            margin-top: 10px;
+            padding: 8px;
+            background-color: #2d2d2d;
+            border: 1px solid #444;
+            font-size: 12px;
+        }
+        #printArea {
+            padding: 15px;
+            background-color: #1e1e1e;
+            border: 1px solid #3a3a3a;
+            border-radius: 4px;
+        }
+        #exportSettings {
+            margin-top: 10px;
+        }
+        #exportSettings div {
+            margin-bottom: 10px;
+        }
+        #exportSettings label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        #exportSettings select, #exportSettings input[type="text"] {
+            padding: 6px;
+            background-color: #2d2d2d;
+            border: 1px solid #444;
+            color: #d4d4d4;
+            width: 100%;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+    </header>
+    <main>
+        <aside>
+            <ul>
+                <li><button>新建笔记</button></li>
+                <li><button>保存笔记</button></li>
+                <li><button>导出笔记</button></li>
+            </ul>
+        </aside>
+        <div id="editorArea">
+            <div id="toolbar">
+                <button>格式</button>
+                <button>样式</button>
+            </div>
+            <textarea id="editor"></textarea>
+            <div id="timestamp"></div>
+        </div>
+    </main>
+</body>
+</html>
+
+CSS:
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+#notes {
+    margin-bottom: 20px;
+}
+#notes li {
+    padding: 10px;
+    margin-bottom: 5px;
+    background-color: #f0f0f0;
+    border: 1px solid #ccc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+#notes .delete {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+#notes .delete:hover {
+    background-color: #cc0000;
+}
+#exportSettings {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 20px;
+    border: 1px solid #ccc;
+    z-index: 1000;
+}
+#exportSettings button {
+    margin-top: 10px;
+}
+#toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px;
+    background-color: #333;
+    color: #fff;
+    border-radius: 5px;
+    z-index: 1000;
+}
+
+JS:
+const notesList = document.getElementById('notes');
+const newNoteBtn = document.getElementById('newNoteBtn');
+const saveBtn = document.getElementById('saveBtn');
+const exportBtn = document.getElementById('exportBtn');
+const exportSettings = document.getElementById('exportSettings');
+const exportConfirm = document.getElementById('exportConfirm');
+const toast = document.getElementById('toast');
+
+let currentNoteId = null;
+let notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+function showToast(message) {
+    toast.textContent = message;
+    toast.style.display = 'block';
+    setTimeout(() => {
+        toast.style.display = 'none';
+    }, 3000);
+}
+
+function updateTimestamp(note) {
+    const now = new Date();
+    const timestamp = document.createElement('div');
+    timestamp.textContent = `保存时间: ${now.toLocaleString()} | 修改时间: ${note.updatedAt}`;
+    notesList.appendChild(timestamp);
+}
+
+function renderNotes() {
+    notesList.innerHTML = '';
+    notes.forEach(note => {
+        const li = document.createElement('li');
+        li.dataset.id = note.id;
+        li.innerHTML = ` 
+            <span>${note.title}</span>
+            <button class="delete">删除</button>
+        `;
+        
+        li.querySelector('.delete').addEventListener('click', () => {
+            notes = notes.filter(n => n.id !== note.id);
+            saveNotes();
+            renderNotes();
+            showToast('笔记已删除');
+        });
+        
+        li.addEventListener('click', () => {
+            currentNoteId = note.id;
+            document.getElementById('editor').value = note.content;
+            updateTimestamp(note);
+        });
+        
+        notesList.appendChild(li);
+    });
+}
+
+function saveNotes() {
+    localStorage.setItem('notes', JSON.stringify(notes));
+}
+
+newNoteBtn.addEventListener('click', () => {
+    const newNote = {
+        id: Date.now(),
+        title: '新笔记',
+        content: '',
+        updatedAt: new Date().toISOString()
+    };
+    notes.push(newNote);
+    saveNotes();
+    renderNotes();
+    showToast('新笔记已创建');
+});
+
+saveBtn.addEventListener('click', () => {
+    if (currentNoteId) {
+        const note = notes.find(n => n.id === currentNoteId);
+        note.content = document.getElementById('editor').value;
+        note.updatedAt = new Date().toISOString();
+        saveNotes();
+        showToast('笔记已保存');
+    }
+});
+
+exportBtn.addEventListener('click', () => {
+    exportSettings.style.display = 'block';
+});
+
+exportConfirm.addEventListener('click', () => {
+    const format = document.getElementById('exportFormat').value;
+    const content = document.getElementById('editor').value;
+    
+    let exportText = '';
+    if (format === 'txt') {
+        exportText = content;
+    } else if (format === 'md') {
+        exportText = `# 笔记内容
+
+${content}`;
+    }
+    
+    const blob = new Blob([exportText], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `笔记.${format}`;
+    a.click();
+    URL.revokeObjectURL(url);
+    exportSettings.style.display = 'none';
+    showToast('笔记已导出');
+});
+
+renderNotes();
+
+=== Output ===
+{
+  "html_fixed": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Note-App</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n    <script src=\"app.js\" defer></script>\n    <style>\n        body {\n            margin: 0;\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background-color: #1e1e1e;\n            color: #d4d4d4;\n            display: flex;\n            flex-direction: column;\n            height: 100vh;\n        }\n        header {\n            background-color: #2d2d2d;\n            padding: 10px 15px;\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            border-bottom: 1px solid #3a3a3a;\n        }\n        main {\n            display: flex;\n            flex: 1;\n            overflow: hidden;\n        }\n        aside {\n            width: 240px;\n            background-color: #2d2d2d;\n            padding: 15px;\n            border-right: 1px solid #3a3a3a;\n        }\n        aside h2 {\n            margin-top: 0;\n            margin-bottom: 15px;\n        }\n        aside ul {\n            list-style-type: none;\n            padding: 0;\n        }\n        aside ul li {\n            margin: 8px 0;\n        }\n        aside ul li button {\n            width: 100%;\n            padding: 8px;\n            background-color: #3a3a3a;\n            border: 1px solid #444;\n            color: #d4d4d4;\n            cursor: pointer;\n            border-radius: 4px;\n        }\n        aside ul li button:hover {\n            background-color: #4a4a4a;\n        }\n        #editorArea {\n            flex: 1;\n            display: flex;\n            flex-direction: column;\n        }\n        #toolbar {\n            display: flex;\n            gap: 10px;\n            padding: 10px;\n            background-color: #2d2d2d;\n            border-bottom: 1px solid #3a3a3a;\n        }\n        #toolbar button {\n            padding: 8px 12px;\n            background-color: #3a3a3a;\n            border: 1px solid #444;\n            color: #d4d4d4;\n            cursor: pointer;\n            border-radius: 4px;\n        }\n        #toolbar button:hover {\n            background-color: #4a4a4a;\n        }\n        #editor {\n            flex: 1;\n            padding: 15px;\n            background-color: #1e1e1e;\n            border: 1px solid #3a3a3a;\n            font-size: 14px;\n            outline: none;\n        }\n        #timestamp {\n            margin-top: 10px;\n            padding: 8px;\n            background-color: #2d2d2d;\n            border: 1px solid #444;\n            font-size: 12px;\n        }\n        #printArea {\n            padding: 15px;\n            background-color: #1e1e1e;\n            border: 1px solid #3a3a3a;\n            border-radius: 4px;\n        }\n        #exportSettings {\n            margin-top: 10px;\n        }\n        #exportSettings div {\n            margin-bottom: 10px;\n        }\n        #exportSettings label {\n            display: block;\n            margin-bottom: 5px;\n        }\n        #exportSettings select, #exportSettings input[type=\"text\"] {\n            padding: 6px;\n            background-color: #2d2d2d;\n            border: 1px solid #444;\n            color: #d4d4d4;\n            width: 100%;\n            border-radius: 4px;\n        }\n    </style>\n</head>\n<body>\n    <header>\n        <h1>Note-App</h1>\n    </header>\n    <main>\n        <aside>\n            <ul>\n                <li><button>新建笔记</button></li>\n                <li><button>保存笔记</button></li>\n                <li><button>导出笔记</button></li>\n            </ul>\n        </aside>\n        <div id=\"editorArea\">\n            <div id=\"toolbar\">\n                <button>格式</button>\n                <button>样式</button>\n            </div>\n            <textarea id=\"editor\"></textarea>\n            <div id=\"timestamp\"></div>\n        </div>\n    </main>\n</body>\n</html>",
+  "css_fixed": "body {\n    margin: 0;\n    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n    background-color: #1e1e1e;\n    color: #d4d4d4;\n    display: flex;\n    flex-direction: column;\n    height: 100vh;\n}\nheader {\n    background-color: #2d2d2d;\n    padding: 10px 15px;\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    border-bottom: 1px solid #3a3a3a;\n}\nmain {\n    display: flex;\n    flex: 1;\n    overflow: hidden;\n}\naside {\n    width: 240px;\n    background-color: #2d2d2d;\n    padding: 15px;\n    border-right: 1px solid #3a3a3a;\n}\naside h2 {\n    margin-top: 0;\n    margin-bottom: 15px;\n}\naside ul {\n    list-style-type: none;\n    padding: 0;\n}\naside ul li {\n    margin: 8px 0;\n}\naside ul li button {\n    width: 100%;\n    padding: 8px;\n    background-color: #3a3a3a;\n    border: 1px solid #444;\n    color: #d4d4d4;\n    cursor: pointer;\n    border-radius: 4px;\n}\naside ul li button:hover {\n    background-color: #4a4a4a;\n}\n#editorArea {\n    flex: 1;\n    display: flex;\n    flex-direction: column;\n}\n#toolbar {\n    display: flex;\n    gap: 10px;\n    padding: 10px;\n    background-color: #2d2d2d;\n    border-bottom: 1px solid #3a3a3a;\n}\n#toolbar button {\n    padding: 8px 12px;\n    background-color: #3a3a3a;\n    border: 1px solid #444;\n    color: #d4d4d4;\n    cursor: pointer;\n    border-radius: 4px;\n}\n#toolbar button:hover {\n    background-color: #4a4a4a;\n}\n#editor {\n    flex: 1;\n    padding: 15px;\n    background-color: #1e1e1e;\n    border: 1px solid #3a3a3a;\n    font-size: 14px;\n    outline: none;\n}\n#timestamp {\n    margin-top: 10px;\n    padding: 8px;\n    background-color: #2d2d2d;\n    border: 1px solid #444;\n    font-size: 12px;\n}\n#printArea {\n    padding: 15px;\n    background-color: #1e1e1e;\n    border: 1px solid #3a3a3a;\n    border-radius: 4px;\n}\n#exportSettings {\n    margin-top: 10px;\n}\n#exportSettings div {\n    margin-bottom: 10px;\n}\n#exportSettings label {\n    display: block;\n    margin-bottom: 5px;\n}\n#exportSettings select, #exportSettings input[type=\"text\"] {\n    padding: 6px;\n    background-color: #2d2d2d;\n    border: 1px solid #444;\n    color: #d4d4d4;\n    width: 100%;\n    border-radius: 4px;\n}\n#notes {\n    margin-top: 10px;\n}\n#notes div {\n    margin-bottom: 10px;\n}\n#notes label {\n    display: block;\n    margin-bottom: 5px;\n}\n#notes select, #notes input[type=\"text\"] {\n    padding: 6px;\n    background-color: #2d2d2d;\n    border: 1px solid #444;\n    color: #d4d4d4;\n    width: 100%;\n    border-radius: 4px;\n}\n",
+  "js_fixed": "const newNoteButton = document.querySelector('#toolbar button:nth-child(1)');\nconst saveNoteButton = document.querySelector('#toolbar button:nth-child(2)');\nconst exportSettings = document.querySelector('#exportSettings');\n\nnewNoteButton.addEventListener('click', () => {\n    // 创建新的笔记\n    const note = document.createElement('div');\n    note.className = 'note';\n    \n    const title = document.createElement('input');\n    title.type = 'text';\n    title.placeholder = '标题';\n    note.appendChild(title);\n    \n    const content = document.createElement('textarea');\n    content.placeholder = '内容';\n    note.appendChild(content);\n    \n    const saveButton = document.createElement('button');\n    saveButton.textContent = '保存';\n    saveButton.addEventListener('click', () => {\n        const titleText = title.value;\n        const contentText = content.value;\n        \n        // 这里可以处理保存逻辑，例如存储到数据库或本地存储\n        console.log('保存笔记:', { title: titleText, content: contentText });\n        \n        // 清空输入框\n        title.value = '';\n        content.value = '';\n    });\n    note.appendChild(saveButton);\n    \n    document.body.appendChild(note);\n});\n\nsaveNoteButton.addEventListener('click', () => {\n    // 这里可以添加保存笔记的逻辑\n    console.log('保存笔记');\n});\n\nexportSettings.addEventListener('submit', (e) => {\n    e.preventDefault();\n    \n    const format = document.querySelector('#exportSettings select').value;\n    const content = document.querySelector('#exportSettings textarea').value;\n    \n    const blob = new Blob([content], { type: 'text/plain' });\n    const url = URL.createObjectURL(blob);\n    const a = document.createElement('a');\n    a.href = url;\n    a.download = `笔记.${format}`;\n    a.click();\n    URL.revokeObjectURL(url);\n});"
+}

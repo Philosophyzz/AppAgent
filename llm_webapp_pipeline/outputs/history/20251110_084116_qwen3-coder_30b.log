@@ -1,0 +1,314 @@
+=== Prompt ===
+你是资深前端测试工程师，请根据以下系统描述生成测试计划。
+
+【类型】integration
+- 如果是 unit：关注函数逻辑、元素存在性、单步操作；
+- 如果是 integration：关注用户完整操作流程（如导出、上传、表单提交）。
+
+【系统结构】
+{
+  "app_name": "Note-App",
+  "description": "Note-App 是一款面向单用户本地使用的轻量级笔记管理应用，具备创建、编辑、保存、删除笔记的功能。系统支持自动记录创建与修改时间，允许用户重命名笔记标题，并可将笔记导出为 .txt、.md、.pdf 等常见格式。系统采用纯前端架构，数据存储于本地，确保用户隐私安全和数据掌控权。",
+  "modules": [
+    {
+      "name": "笔记管理模块",
+      "desc": "负责笔记的创建、编辑、删除、保存及标题修改功能，支持时间戳自动生成与更新。",
+      "inputs": [
+        "用户输入笔记内容",
+        "用户点击保存/修改",
+        "用户点击删除",
+        "用户重命名笔记标题"
+      ],
+      "outputs": [
+        "成功保存笔记",
+        "显示错误提示（如文件读取失败）",
+        "删除成功提示",
+        "笔记标题更新成功"
+      ],
+      "extended_logic": "当用户保存笔记时，系统自动生成创建时间与修改时间；删除操作需用户确认；标题修改后需立即更新并保存。"
+    },
+    {
+      "name": "导出模块",
+      "desc": "支持将笔记内容导出为 .txt、.md、.pdf 格式，并处理导出路径权限问题。",
+      "inputs": [
+        "用户点击导出按钮",
+        "用户选择导出格式",
+        "用户选择导出路径"
+      ],
+      "outputs": [
+        "导出成功提示",
+        "导出失败提示（如无写入权限）",
+        "提示用户重新选择路径"
+      ],
+      "extended_logic": "若导出路径无写入权限，系统应提示错误并允许用户重新选择路径；支持多种格式导出。"
+    },
+    {
+      "name": "异常处理模块",
+      "desc": "处理系统运行中的异常情况，如文件读取失败、删除确认、导出权限不足等。",
+      "inputs": [
+        "文件读取失败",
+        "用户点击删除",
+        "导出路径无写入权限"
+      ],
+      "outputs": [
+        "错误提示信息",
+        "删除确认对话框",
+        "重新选择路径提示"
+      ],
+      "extended_logic": "系统需在用户操作前进行必要校验，如删除需用户确认，导出路径需检查权限。"
+    }
+  ],
+  "frontend": {
+    "framework": "React",
+    "pages": [
+      "主页（笔记列表页）",
+      "编辑页（笔记编辑页）",
+      "导出页（导出设置页）"
+    ],
+    "components": [
+      "笔记列表组件",
+      "笔记编辑器组件",
+      "导出设置组件",
+      "确认对话框组件",
+      "时间戳显示组件"
+    ],
+    "interactions": [
+      "用户点击新建笔记按钮",
+      "用户编辑笔记内容并保存",
+      "用户点击删除按钮",
+      "用户点击导出按钮并选择格式与路径"
+    ]
+  },
+  "backend": {
+    "required": false,
+    "framework": "无",
+    "apis": [],
+    "has_auth": false
+  },
+  "database": {
+    "required": true,
+    "type": "LocalStorage",
+    "tables": [
+      {
+        "name": "notes",
+        "fields": [
+          "id",
+          "title",
+          "content",
+          "created_at",
+          "updated_at"
+        ],
+        "relations": "无关系"
+      }
+    ]
+  },
+  "constraints": {
+    "frontend": [
+      "纯前端架构，不依赖后端服务",
+      "使用本地存储，不依赖网络请求",
+      "界面简洁直观，支持快速操作"
+    ],
+    "backend": [
+      "无后端服务，所有逻辑运行于前端"
+    ],
+    "database": [
+      "数据存储于浏览器本地存储（LocalStorage）",
+      "不支持数据持久化到服务器",
+      "不支持复杂查询或事务"
+    ]
+  },
+  "dependencies": [
+    "需求文档",
+    "模型推理结果"
+  ],
+  "inferred_notes": "根据文档中‘本地存储 + 纯前端界面架构’推断，系统无后端服务，所有功能运行于浏览器前端。数据库采用浏览器本地存储（LocalStorage），不支持远程同步。前端使用 React 框架，符合现代前端开发趋势。笔记模块是核心功能，导出模块支持多种格式。异常处理模块用于增强用户体验。"
+}
+
+【HTML】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Note-App</h1>
+  </header>
+
+  <main>
+    <section id="note-list-section" data-role="note-list">
+      <header>
+        <h2>笔记列表</h2>
+      </header>
+      <aside>
+        <button id="new-note-btn" data-role="new-note">新建笔记</button>
+      </aside>
+      <div id="notes-container" data-role="notes-container"></div>
+    </section>
+
+    <section id="note-editor-section" data-role="note-editor" style="display:none;">
+      <header>
+        <h2>编辑笔记</h2>
+      </header>
+      <div id="editor-content" data-role="editor-content"></div>
+      <footer>
+        <button id="save-note-btn" data-role="save-note">保存</button>
+        <button id="delete-note-btn" data-role="delete-note">删除</button>
+        <button id="cancel-edit-btn" data-role="cancel-edit">取消</button>
+      </footer>
+    </section>
+
+    <section id="export-section" data-role="export-settings" style="display:none;">
+      <header>
+        <h2>导出笔记</h2>
+      </header>
+      <div id="export-form" data-role="export-form">
+        <label for="export-format">格式：</label>
+        <select id="export-format" data-role="export-format">
+          <option value="txt">.txt</option>
+          <option value="md">.md</option>
+          <option value="pdf">.pdf</option>
+        </select>
+        <butt
+
+【JS】
+(() => {
+  'use strict';
+
+  const noteListSection = document.getElementById('note-list-section');
+  const noteEditorSection = document.getElementById('note-editor-section');
+  const exportSection = document.getElementById('export-section');
+  const confirmationDialogSection = document.getElementById('confirmation-dialog-section');
+
+  const newNoteBtn = document.getElementById('new-note-btn');
+  const saveNoteBtn = document.getElementById('save-note-btn');
+  const deleteNoteBtn = document.getElementById('delete-note-btn');
+  const cancelEditBtn = document.getElementById('cancel-edit-btn');
+  const exportBtn = document.getElementById('export-btn');
+  const confirmBtn = document.getElementById('confirm-btn');
+  const cancelDialogBtn = document.getElementById('cancel-dialog-btn');
+
+  const notesContainer = document.getElementById('notes-container');
+  const editorContent = document.getElementById('editor-content');
+  const exportFormat = document.getElementById('export-format');
+  const dialogMessage = document.getElementById('dialog-message');
+
+  const noteId = { value: null };
+  const currentNote = { value: null };
+
+  const renderNotes = () => {
+    const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+    notesContainer.innerHTML = '';
+    if (notes.length === 0) {
+      notesContainer.innerHTML = '<p>暂无笔记</p>';
+      return;
+    }
+    notes.forEach(note => {
+      const noteEl = document.createElement('div');
+      noteEl.className = 'note-item';
+      noteEl.inner
+
+输出 JSON 格式：
+{
+  "test_scope": "测试范围描述",
+  "test_items": [
+    {
+      "name": "测试项名称",
+      "target": "对应函数或流程",
+      "type": "integration",
+      "steps": ["测试步骤1", "测试步骤2"],
+      "expected": "预期结果"
+    }
+  ]
+}
+
+=== Output ===
+{
+  "test_scope": "针对 Note-App 纯前端笔记管理应用的集成测试，覆盖从用户新建笔记、编辑保存、删除、重命名到导出笔记的完整操作流程。测试重点在于用户操作流程的连贯性、本地存储数据的一致性、以及异常处理机制的有效性。",
+  "test_items": [
+    {
+      "name": "新建并保存笔记",
+      "target": "笔记管理模块 - 新建笔记与保存功能",
+      "type": "integration",
+      "steps": [
+        "点击主页的【新建笔记】按钮",
+        "进入编辑页后输入笔记内容",
+        "点击【保存】按钮",
+        "返回主页查看笔记是否成功创建并显示"
+      ],
+      "expected": "笔记成功创建并保存至本地存储，显示在笔记列表中，包含创建时间与默认标题"
+    },
+    {
+      "name": "编辑笔记并更新标题",
+      "target": "笔记管理模块 - 编辑与标题修改功能",
+      "type": "integration",
+      "steps": [
+        "点击笔记列表中的某条笔记进入编辑页",
+        "修改笔记标题与内容",
+        "点击【保存】按钮",
+        "返回主页查看笔记是否更新"
+      ],
+      "expected": "笔记标题与内容更新成功，更新时间戳同步更新，本地存储数据一致"
+    },
+    {
+      "name": "删除笔记并确认操作",
+      "target": "笔记管理模块 - 删除功能与确认对话框",
+      "type": "integration",
+      "steps": [
+        "点击笔记列表中的【删除】按钮",
+        "在弹出的确认对话框中点击【确认】",
+        "返回主页查看笔记是否被删除"
+      ],
+      "expected": "笔记被成功删除，本地存储中对应记录移除，弹出确认对话框并正确响应用户操作"
+    },
+    {
+      "name": "导出笔记为不同格式",
+      "target": "导出模块 - 导出笔记内容为 txt/md/pdf",
+      "type": "integration",
+      "steps": [
+        "进入笔记编辑页",
+        "点击【导出】按钮",
+        "选择导出格式（如 .txt）",
+        "确认导出路径（模拟用户选择）",
+        "查看导出是否成功"
+      ],
+      "expected": "笔记内容成功导出为所选格式，导出提示信息正确显示"
+    },
+    {
+      "name": "导出失败处理（无写入权限）",
+      "target": "异常处理模块 - 导出权限不足时的提示与重试机制",
+      "type": "integration",
+      "steps": [
+        "进入导出页",
+        "选择导出格式并模拟路径无写入权限",
+        "系统提示错误并允许用户重新选择路径"
+      ],
+      "expected": "系统提示“导出失败，无写入权限”并允许用户重新选择路径，不中断用户操作流程"
+    },
+    {
+      "name": "笔记列表为空时的展示",
+      "target": "笔记管理模块 - 空笔记列表展示",
+      "type": "integration",
+      "steps": [
+        "首次打开应用或清空所有笔记",
+        "进入主页查看笔记列表区域"
+      ],
+      "expected": "显示提示信息“暂无笔记”，界面友好且无错误"
+    },
+    {
+      "name": "笔记时间戳自动生成与更新",
+      "target": "笔记管理模块 - 时间戳逻辑",
+      "type": "integration",
+      "steps": [
+        "新建笔记",
+        "查看笔记创建时间",
+        "编辑笔记并保存",
+        "再次查看更新时间"
+      ],
+      "expected": "创建时间与更新时间正确生成并显示，更新时间在修改后同步更新"
+    }
+  ]
+}

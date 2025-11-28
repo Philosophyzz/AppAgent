@@ -1,0 +1,343 @@
+FAIL outputs/tests/unit.test.js
+  前端功能测试
+    ✕ 测试 note-list-page 元素存在 (2 ms)
+    ✕ 测试 note-list-heading 元素存在 (1 ms)
+    ✕ 测试 note-list-container 元素存在 (1 ms)
+    ✕ 测试 new-note-btn 按钮存在且文本为'新建笔记' (1 ms)
+    ✕ 测试 note-editor-page 元素存在
+    ✕ 测试 note-editor-heading 元素存在
+    ✕ 测试 title-input-container 元素存在 (1 ms)
+    ✕ 测试 note-title-input 输入框存在
+    ✕ 测试 note-content-textarea 元素存在 (1 ms)
+    ✕ 测试 note-actions 元素存在 (1 ms)
+    ✕ 测试 save-note-btn 按钮存在且文本为'保存'
+    ✕ 测试 delete-note-btn 按钮存在且文本为'删除'
+    ✕ 测试 export-page 元素存在 (1 ms)
+    ✕ 测试 export-heading 元素存在 (1 ms)
+    ✕ 测试 export-format-selector 元素存在
+    ✕ 测试 export-format 选择器存在
+    ✕ 测试 export-btn 按钮存在
+    ✓ 测试 note-title-input 输入框可输入并验证值变化 (1 ms)
+    ✓ 测试 note-content-textarea 输入框可输入并验证值变化 (1 ms)
+    ✓ 测试 localStorage 模拟数据加载 (1 ms)
+    ✕ 测试 note-list-container 渲染笔记列表 (21 ms)
+    ✕ 测试编辑按钮存在并可点击 (4 ms)
+    ✕ 测试删除按钮存在并可点击 (3 ms)
+    ✕ 测试 export-format 选项存在
+    ✕ 测试导出按钮存在并可点击 (1 ms)
+    ✓ 测试页面切换逻辑
+
+  ● 前端功能测试 › 测试 note-list-page 元素存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      16 |
+      17 |   test("测试 note-list-page 元素存在", () => {
+    > 18 |     expect(document.getElementById("note-list-page")).toBeInTheDocument();
+         |                                                       ^
+      19 |   });
+      20 |
+      21 |   test("测试 note-list-heading 元素存在", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:18:55)
+
+  ● 前端功能测试 › 测试 note-list-heading 元素存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      20 |
+      21 |   test("测试 note-list-heading 元素存在", () => {
+    > 22 |     expect(document.getElementById("note-list-heading")).toBeInTheDocument();
+         |                                                          ^
+      23 |   });
+      24 |
+      25 |   test("测试 note-list-container 元素存在", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:22:58)
+
+  ● 前端功能测试 › 测试 note-list-container 元素存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      24 |
+      25 |   test("测试 note-list-container 元素存在", () => {
+    > 26 |     expect(document.getElementById("note-list-container")).toBeInTheDocument();
+         |                                                            ^
+      27 |   });
+      28 |
+      29 |   test("测试 new-note-btn 按钮存在且文本为'新建笔记'", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:26:60)
+
+  ● 前端功能测试 › 测试 new-note-btn 按钮存在且文本为'新建笔记'
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      29 |   test("测试 new-note-btn 按钮存在且文本为'新建笔记'", () => {
+      30 |     const btn = document.getElementById("new-note-btn");
+    > 31 |     expect(btn).toBeInTheDocument();
+         |                 ^
+      32 |     expect(btn.textContent).toBe("新建笔记");
+      33 |   });
+      34 |
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:31:17)
+
+  ● 前端功能测试 › 测试 note-editor-page 元素存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      34 |
+      35 |   test("测试 note-editor-page 元素存在", () => {
+    > 36 |     expect(document.getElementById("note-editor-page")).toBeInTheDocument();
+         |                                                         ^
+      37 |   });
+      38 |
+      39 |   test("测试 note-editor-heading 元素存在", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:36:57)
+
+  ● 前端功能测试 › 测试 note-editor-heading 元素存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      38 |
+      39 |   test("测试 note-editor-heading 元素存在", () => {
+    > 40 |     expect(document.getElementById("note-editor-heading")).toBeInTheDocument();
+         |                                                            ^
+      41 |   });
+      42 |
+      43 |   test("测试 title-input-container 元素存在", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:40:60)
+
+  ● 前端功能测试 › 测试 title-input-container 元素存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      42 |
+      43 |   test("测试 title-input-container 元素存在", () => {
+    > 44 |     expect(document.getElementById("title-input-container")).toBeInTheDocument();
+         |                                                              ^
+      45 |   });
+      46 |
+      47 |   test("测试 note-title-input 输入框存在", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:44:62)
+
+  ● 前端功能测试 › 测试 note-title-input 输入框存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      46 |
+      47 |   test("测试 note-title-input 输入框存在", () => {
+    > 48 |     expect(document.getElementById("note-title-input")).toBeInTheDocument();
+         |                                                         ^
+      49 |   });
+      50 |
+      51 |   test("测试 note-content-textarea 元素存在", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:48:57)
+
+  ● 前端功能测试 › 测试 note-content-textarea 元素存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      50 |
+      51 |   test("测试 note-content-textarea 元素存在", () => {
+    > 52 |     expect(document.getElementById("note-content-textarea")).toBeInTheDocument();
+         |                                                              ^
+      53 |   });
+      54 |
+      55 |   test("测试 note-actions 元素存在", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:52:62)
+
+  ● 前端功能测试 › 测试 note-actions 元素存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      54 |
+      55 |   test("测试 note-actions 元素存在", () => {
+    > 56 |     expect(document.getElementById("note-actions")).toBeInTheDocument();
+         |                                                     ^
+      57 |   });
+      58 |
+      59 |   test("测试 save-note-btn 按钮存在且文本为'保存'", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:56:53)
+
+  ● 前端功能测试 › 测试 save-note-btn 按钮存在且文本为'保存'
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      59 |   test("测试 save-note-btn 按钮存在且文本为'保存'", () => {
+      60 |     const btn = document.getElementById("save-note-btn");
+    > 61 |     expect(btn).toBeInTheDocument();
+         |                 ^
+      62 |     expect(btn.textContent).toBe("保存");
+      63 |   });
+      64 |
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:61:17)
+
+  ● 前端功能测试 › 测试 delete-note-btn 按钮存在且文本为'删除'
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      65 |   test("测试 delete-note-btn 按钮存在且文本为'删除'", () => {
+      66 |     const btn = document.getElementById("delete-note-btn");
+    > 67 |     expect(btn).toBeInTheDocument();
+         |                 ^
+      68 |     expect(btn.textContent).toBe("删除");
+      69 |   });
+      70 |
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:67:17)
+
+  ● 前端功能测试 › 测试 export-page 元素存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      70 |
+      71 |   test("测试 export-page 元素存在", () => {
+    > 72 |     expect(document.getElementById("export-page")).toBeInTheDocument();
+         |                                                    ^
+      73 |   });
+      74 |
+      75 |   test("测试 export-heading 元素存在", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:72:52)
+
+  ● 前端功能测试 › 测试 export-heading 元素存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      74 |
+      75 |   test("测试 export-heading 元素存在", () => {
+    > 76 |     expect(document.getElementById("export-heading")).toBeInTheDocument();
+         |                                                       ^
+      77 |   });
+      78 |
+      79 |   test("测试 export-format-selector 元素存在", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:76:55)
+
+  ● 前端功能测试 › 测试 export-format-selector 元素存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      78 |
+      79 |   test("测试 export-format-selector 元素存在", () => {
+    > 80 |     expect(document.getElementById("export-format-selector")).toBeInTheDocument();
+         |                                                               ^
+      81 |   });
+      82 |
+      83 |   test("测试 export-format 选择器存在", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:80:63)
+
+  ● 前端功能测试 › 测试 export-format 选择器存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      82 |
+      83 |   test("测试 export-format 选择器存在", () => {
+    > 84 |     expect(document.getElementById("export-format")).toBeInTheDocument();
+         |                                                      ^
+      85 |   });
+      86 |
+      87 |   test("测试 export-btn 按钮存在", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:84:54)
+
+  ● 前端功能测试 › 测试 export-btn 按钮存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      86 |
+      87 |   test("测试 export-btn 按钮存在", () => {
+    > 88 |     expect(document.getElementById("export-btn")).toBeInTheDocument();
+         |                                                   ^
+      89 |   });
+      90 |
+      91 |   test("测试 note-title-input 输入框可输入并验证值变化", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:88:51)
+
+  ● 前端功能测试 › 测试 note-list-container 渲染笔记列表
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      117 |     localStorage.setItem("notes", JSON.stringify(mockNotes));
+      118 |     eval(appCode);
+    > 119 |     expect(document.querySelector(".note-item")).toBeInTheDocument();
+          |                                                  ^
+      120 |   });
+      121 |
+      122 |   test("测试编辑按钮存在并可点击", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:119:50)
+
+  ● 前端功能测试 › 测试编辑按钮存在并可点击
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      127 |     eval(appCode);
+      128 |     const editBtn = document.querySelector('[data-action="edit"]');
+    > 129 |     expect(editBtn).toBeInTheDocument();
+          |                     ^
+      130 |   });
+      131 |
+      132 |   test("测试删除按钮存在并可点击", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:129:21)
+
+  ● 前端功能测试 › 测试删除按钮存在并可点击
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      137 |     eval(appCode);
+      138 |     const deleteBtn = document.querySelector('[data-action="delete"]');
+    > 139 |     expect(deleteBtn).toBeInTheDocument();
+          |                       ^
+      140 |   });
+      141 |
+      142 |   test("测试 export-format 选项存在", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:139:23)
+
+  ● 前端功能测试 › 测试 export-format 选项存在
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      142 |   test("测试 export-format 选项存在", () => {
+      143 |     const select = document.getElementById("export-format");
+    > 144 |     expect(select).toBeInTheDocument();
+          |                    ^
+      145 |     expect(select.options.length).toBe(3);
+      146 |   });
+      147 |
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:144:20)
+
+  ● 前端功能测试 › 测试导出按钮存在并可点击
+
+    TypeError: expect(...).toBeInTheDocument is not a function
+
+      148 |   test("测试导出按钮存在并可点击", () => {
+      149 |     const btn = document.getElementById("export-btn");
+    > 150 |     expect(btn).toBeInTheDocument();
+          |                 ^
+      151 |   });
+      152 |
+      153 |   test("测试页面切换逻辑", () => {
+
+      at Object.toBeInTheDocument (outputs/tests/unit.test.js:150:17)
+
+Test Suites: 1 failed, 1 total
+Tests:       22 failed, 4 passed, 26 total
+Snapshots:   0 total
+Time:        0.908 s, estimated 1 s
+Ran all test suites matching outputs/tests/unit.test.js.
+Test results written to: outputs/tests/report_unit.json

@@ -1,0 +1,153 @@
+=== Prompt ===
+你是一名资深软件架构调度员。下面是 meta.json 的结构化需求，请分析后决定本次流水线需要执行哪些 Agent，以及顺序。
+仅能从以下可用 Agent 列表中选择，并给出充分理由（notes）：
+["FrontendAgent", "ValidatorAgent"]
+
+【meta.json】
+{
+  "app_name": "Note-App",
+  "description": "Note-App 是一个单用户本地笔记管理应用，专注于提供轻量级、易用且离线可用的笔记记录与管理功能。用户可在本地创建、编辑、保存、删除和导出笔记，支持多种文件格式（如 .txt、.md、.pdf），并具备自动时间戳记录、标题重命名等基础功能。系统采用纯前端架构，无需云同步，确保用户隐私和数据掌控。",
+  "modules": [
+    {
+      "name": "笔记创建模块",
+      "desc": "允许用户新建笔记，包括标题和内容输入。系统自动生成创建时间戳。",
+      "inputs": [
+        "笔记标题",
+        "笔记内容"
+      ],
+      "outputs": [
+        "新创建的笔记对象",
+        "成功提示"
+      ],
+      "extended_logic": "若标题为空，系统提示用户输入有效标题；若内容为空，允许保存但提示用户注意内容完整性。"
+    },
+    {
+      "name": "笔记编辑模块",
+      "desc": "支持对已有笔记进行内容修改、标题重命名等操作，系统自动更新修改时间戳。",
+      "inputs": [
+        "笔记ID",
+        "新标题",
+        "新内容"
+      ],
+      "outputs": [
+        "更新后的笔记对象",
+        "成功提示"
+      ],
+      "extended_logic": "修改标题后，系统需刷新页面显示最新标题；内容变更后自动保存。"
+    },
+    {
+      "name": "笔记删除模块",
+      "desc": "支持删除指定笔记，操作前需用户确认，防止误删。",
+      "inputs": [
+        "笔记ID"
+      ],
+      "outputs": [
+        "删除成功提示",
+        "失败提示（如文件不存在）"
+      ],
+      "extended_logic": "删除前弹出确认对话框，用户点击确认后执行删除操作。"
+    },
+    {
+      "name": "笔记导出模块",
+      "desc": "将笔记内容导出为 .txt、.md 或 .pdf 格式文件，支持用户自定义导出路径。",
+      "inputs": [
+        "笔记ID",
+        "导出格式",
+        "导出路径"
+      ],
+      "outputs": [
+        "导出成功提示",
+        "权限错误提示"
+      ],
+      "extended_logic": "若路径无写入权限，提示用户重新选择路径；导出前校验笔记内容是否为空。"
+    },
+    {
+      "name": "笔记加载模块",
+      "desc": "从本地存储中加载已有的笔记列表，并展示在用户界面。",
+      "inputs": [],
+      "outputs": [
+        "笔记列表展示",
+        "加载失败提示"
+      ],
+      "extended_logic": "若加载失败（如文件损坏），提示用户并允许重新加载或清理缓存。"
+    }
+  ],
+  "frontend": {
+    "framework": "React",
+    "pages": [
+      "笔记列表页",
+      "笔记编辑页",
+      "导出设置页"
+    ],
+    "components": [
+      "笔记列表组件",
+      "笔记编辑器组件",
+      "标题输入组件",
+      "导出按钮组件",
+      "确认对话框组件"
+    ],
+    "interactions": [
+      "新建笔记",
+      "编辑笔记内容",
+      "重命名标题",
+      "删除笔记",
+      "导出笔记",
+      "加载已有笔记"
+    ]
+  },
+  "backend": {
+    "required": false,
+    "framework": "无",
+    "apis": [],
+    "has_auth": false
+  },
+  "database": {
+    "required": true,
+    "type": "IndexedDB",
+    "tables": [
+      {
+        "name": "notes",
+        "fields": [
+          "id",
+          "title",
+          "content",
+          "created_at",
+          "updated_at",
+          "format"
+        ],
+        "relations": "无"
+      }
+    ]
+  },
+  "constraints": {
+    "frontend": [
+      "使用纯前端架构，不依赖后端服务",
+      "支持主流浏览器（Chrome、Firefox、Safari）"
+    ],
+    "backend": [
+      "无后端服务要求",
+      "所有逻辑运行在浏览器中"
+    ],
+    "database": [
+      "使用浏览器本地存储（IndexedDB）",
+      "支持基本的增删改查操作"
+    ]
+  },
+  "dependencies": [
+    "需求文档",
+    "模型推理结果"
+  ],
+  "inferred_notes": "由于文档未明确后端架构，且明确指出采用本地存储+纯前端架构，因此推断后端服务不存在，所有功能由前端实现。数据库使用浏览器本地存储（IndexedDB），符合本地存储场景。笔记导出功能使用浏览器API（如FileSaver.js）实现。前端框架推断为React，因其在现代Web应用中广泛使用且适合组件化开发。"
+}
+
+输出严格 JSON（不要解释文本），格式：
+{
+  "agents_to_run": ["FrontendAgent","ValidatorAgent","TestAgent"],
+  "notes": "为什么选择/排除某些 Agent"
+}
+
+=== Output ===
+{
+  "agents_to_run": ["FrontendAgent", "ValidatorAgent"],
+  "notes": "根据 meta.json 分析，Note-App 采用纯前端架构，使用 React 框架，并基于 IndexedDB 实现本地数据存储。所有功能（创建、编辑、删除、导出、加载笔记）均在浏览器端完成，无后端服务依赖。因此需要 FrontendAgent 来负责前端逻辑实现与页面交互。同时，由于涉及输入校验（如标题为空提示、内容完整性检查、导出权限校验等），需引入 ValidatorAgent 进行输入验证和业务逻辑合规性检查。TestAgent 未在可用列表中，且当前需求未明确测试相关要求，故排除。"
+}

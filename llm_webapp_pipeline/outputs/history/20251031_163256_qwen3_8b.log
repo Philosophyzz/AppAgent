@@ -1,0 +1,418 @@
+=== Prompt ===
+你是一名高级前端工程师。
+请根据以下 HTML 页面和视觉风格，为其生成配套 JavaScript。
+参考架构计划和样式结构，以确保交互逻辑与布局相匹配。
+
+【HTML结构】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="new-note-btn" data-role="create">新建笔记</button>
+            <button id="export-btn" data-role="export">导出设置</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav id="page-nav">
+            <button data-page="main" data-role="switch-page">主界面</button>
+            <button data-page="export-settings" data-role="switch-page">导出设置</button>
+        </nav>
+    </aside>
+
+    <main>
+        <!-- 主界面 -->
+        <div class="page" data-page="main">
+            <section id="note-section" data-role="note-management">
+                <div id="note-header">
+                    <input type="text" id="note-title" data-role="edit" placeholder="标题">
+                    <div id="timestamp-container">
+                        <span id="created-at" data-role="timestamp">创建时间: --</span>
+                        <span id="updated-at" data-related="updated-at" data-role="timestamp">修改时间: --</span>
+                    </div>
+                </div>
+                <div id="note-editor" data-role="edit" contenteditable="true"></div>
+                <div id="note-actions">
+                    <button id="save-note-btn" data-role="save">保存</button>
+                    <button id="delete-note-btn" data-role="delete">删除</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- 导出设置页面 -->
+        <div class="page" data-page="export-settings">
+            <section id="export-section" data-role="export-settings">
+                <h2>导出设置</h2>
+                <div id="export-options">
+                    <label for="export-format">选择导出格式:</label>
+                    <select id="export-format" data-role="export">
+                        <option value="txt">文本文件 (.txt)</option>
+                        <option value="md">Markdown (.md)</option>
+                        <option value="pdf">PDF 文件 (.pdf)</option>
+                    </select>
+                </div>
+                <div id="export-actions">
+                    <button id="export-notes-btn" data-role="export">执行导出</button>
+                    <button id="save-export-settings" data-role="save">保存设置</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src
+
+【样式参考】
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c6ce5;
+    --text: #2d3748;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin-right: 1rem;
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+nav button:hover {
+    background-color: #5a67d8;
+}
+
+aside {
+    width: 200px;
+    background-color: #ffffff;
+    padding: 1rem;
+    box-shadow: 2px 0 4px rgba(0,0,0,0.1);
+}
+
+aside nav
+
+【架构计划】
+{"app_name": "Note-App", "architecture_type": "frontend_only", "reasons": "应用的前端和后端逻辑都包含在同一个进程中，没有独立的后端服务或数据库。前端使用Electron/Qt/PyQt/Tkinter等框架，后端逻辑直接在前端处理，且使用本地文件系统存储数据。", "agents_to_run": ["FrontendAgent", "ValidatorAgent"], "tech_stack": {"frontend": "Electron/Qt/PyQt/Tkinter", "backend": "None", "database": "None"}, "notes": "应用没有独立的后端服务或数据库，因此不需要启动BackendAgent和DatabaseAgent。"}
+
+【生成规则】
+1. 为每个含 id 的元素绑定事件。
+2. 根据 data-role 自动推断逻辑。
+3. 保证逻辑闭环，无需依赖外部框架。
+4. 若页面中存在输入框或 textarea，自动处理输入事件。
+5. 若包含 data-role="list"/"form"/"detail"，需生成数据更新或渲染逻辑。
+6. 若存在 data-role="save"/"export"，生成文件保存或导出功能的占位逻辑。
+7. 输出纯 JavaScript，不包含 Markdown 或解释说明。
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个Note-App的JavaScript代码，根据提供的HTML结构和样式参考。首先，我得仔细分析用户的需求和提供的资料。
+
+首先，用户给了一个HTML结构，里面包含主界面和导出设置页面，还有导航按钮。样式方面，使用了自定义的CSS变量，布局是flex，分header、aside和main区域。架构计划指出这是一个前端应用，没有后端，所以所有逻辑都在前端处理，使用本地文件存储。
+
+接下来，我需要根据生成规则来处理。规则包括为每个有id的元素绑定事件，根据data-role推断逻辑，确保逻辑闭环，处理输入事件，以及生成保存和导出功能的占位逻辑。
+
+首先，我得检查所有带id的元素，比如new-note-btn、export-btn、page-nav里的按钮，还有note-title、note-editor、save-note-btn等。每个按钮的data-role属性可能对应不同的功能，比如create、switch-page、save、delete等。
+
+然后，我需要考虑各个页面之间的切换。比如，点击主界面的按钮或者导航栏的按钮，应该切换main和export-settings页面的显示。这可能需要通过JavaScript来控制class或者display属性。
+
+对于主界面，有保存和删除按钮，需要处理保存逻辑，可能涉及本地存储，比如localStorage或者文件系统。但用户提到使用本地文件系统，所以可能需要使用Electron的API，但用户可能希望用纯JavaScript，所以可能用FileSaver.js或者类似库，不过用户要求纯JS，所以可能需要模拟保存逻辑，比如用alert或者提示保存成功。
+
+导出设置页面需要处理导出格式的选择和执行导出按钮，以及保存设置。这里可能需要将用户选择的格式保存到本地存储，或者直接在导出时使用。
+
+另外，note-editor是contenteditable，需要处理输入事件，可能记录修改时间。标题输入框可能需要实时更新时间戳。
+
+接下来，我需要为每个元素绑定事件。例如，new-note-btn的data-role是create，可能触发新建笔记，可能需要切换到主界面并清空内容。导出设置的按钮可能切换页面。
+
+对于data-role="switch-page"的按钮，需要切换对应的页面显示。可能需要一个函数来处理页面切换，根据data-page属性来显示对应的div。
+
+保存按钮的data-role是save，需要处理保存逻辑，可能包括获取标题、内容，记录创建和更新时间，然后保存到本地存储。删除按钮可能需要确认删除并清空内容。
+
+导出设置中的执行导出按钮需要根据选择的格式，将笔记内容导出为对应格式。保存设置按钮可能将格式选项保存到localStorage。
+
+需要注意，用户提到没有后端，所以所有数据操作都是本地的，比如使用localStorage或者文件系统API。但用户可能希望用纯JavaScript，所以可能需要模拟保存，比如用alert或者提示用户保存成功。
+
+另外，时间戳的更新，当用户输入内容时，需要更新修改时间，初始创建时间可能在保存时设置。
+
+现在，我需要将这些逻辑转化为JavaScript代码，确保每个元素的事件绑定正确，并且逻辑闭环，不依赖外部框架。
+
+可能的步骤：
+
+1. 初始化页面，设置默认显示主界面。
+2. 绑定所有按钮的点击事件，处理对应的功能。
+3. 处理页面切换逻辑。
+4. 处理保存和删除笔记的逻辑。
+5. 处理导出设置的保存和导出功能。
+6. 处理输入事件，更新时间戳。
+
+需要特别注意，用户可能希望使用Electron的API，但根据架构计划，可能不需要，所以可能用纯JS处理，比如使用FileSaver.js，但用户要求纯JavaScript，所以可能需要使用Blob和download方法。
+
+现在，开始编写代码：
+
+首先，页面切换部分，需要根据按钮的data-page属性来切换对应的main中的page元素。例如，点击nav中的按钮，或者主界面的按钮，切换到对应的页面。
+
+然后，新建笔记按钮可能触发创建新笔记，可能需要清空当前内容，或者切换到主界面并初始化。
+
+保存按钮需要获取标题和内容，记录时间，并保存到本地存储。删除按钮则删除当前笔记。
+
+导出设置页面，执行导出按钮需要将内容按照选择的格式导出，保存设置按钮将格式保存到本地。
+
+时间戳的更新，当用户输入内容时，更新修改时间，创建时间可能在保存时设置。
+
+现在，编写具体的代码：
+
+首先，处理页面切换：
+
+document.querySelectorAll('[data-role="switch-page"]').forEach(button => {
+    button.addEventListener('click', () => {
+        const page = button.dataset.page;
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.querySelector(`.page[data-page="${page}"]`).classList.add('active');
+    });
+});
+
+然后，新建笔记按钮，可能触发创建新笔记，比如切换到主界面并清空内容：
+
+document.getElementById('new-note-btn').addEventListener('click', () => {
+    // 切换到主界面
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelector('.page[data-page="main"]').classList.add('active');
+    // 清空内容
+    document.getElementById('note-title').value = '';
+    document.getElementById('note-editor').innerHTML = '';
+    document.getElementById('created-at').textContent = '创建时间: --';
+    document.getElementById('updated-at').textContent = '修改时间: --';
+});
+
+保存按钮的逻辑：
+
+document.getElementById('save-note-btn').addEventListener('click', () => {
+    const title = document.getElementById('note-title').value.trim();
+    const content = document.getElementById('note-editor').innerHTML;
+    const now = new Date();
+    const createdAt = now.toLocaleString();
+    const updatedAt = now.toLocaleString();
+    // 保存到本地存储
+    // 这里可能需要一个保存函数，比如使用localStorage
+    // 假设保存为一个对象，或者直接使用一个变量
+    // 为了简单，这里模拟保存
+    alert('保存成功');
+    // 更新时间戳
+    document.getElementById('created-at').textContent = `创建时间: ${createdAt}`;
+    document.getElementById('updated-at').textContent = `修改时间: ${updatedAt}`;
+});
+
+删除按钮：
+
+document.getElementById('delete-note-btn').addEventListener('click', () => {
+    if (confirm('确定要删除此笔记吗？')) {
+        // 清空内容
+        document.getElementById('note-title').value = '';
+        document.getElementById('note-editor').innerHTML = '';
+        document.getElementById('created-at').textContent = '创建时间: --';
+        document.getElementById('updated-at').textContent = '修改时间: --';
+    }
+});
+
+导出设置页面的导出按钮：
+
+document.getElementById('export-notes-btn').addEventListener('click', () => {
+    const format = document.getElementById('export-format').value;
+    const title = document.getElementById('note-title').value;
+    const content = document.getElementById('note-editor').innerHTML;
+    // 根据格式生成内容
+    let exportContent;
+    switch (format) {
+        case 'txt':
+            exportContent = `${title}\n\n${content}`;
+            break;
+        case 'md':
+            exportContent = `# ${title}\n\n${content}`;
+            break;
+        case 'pdf':
+            // 这里可能需要生成PDF，但纯JS可能无法直接生成，所以模拟
+            exportContent = 'PDF格式无法直接导出，建议使用其他工具';
+            break;
+        default:
+            exportContent = '未知格式';
+    }
+    // 使用FileSaver.js或者Blob下载
+    const blob = new Blob([exportContent], { type: 'text/plain' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'note.' + format;
+    link.click();
+});
+
+保存导出设置的按钮：
+
+document.getElementById('save-export-settings').addEventListener('click', () => {
+    const format = document.getElementById('export-format').value;
+    // 保存到本地存储
+    localStorage.setItem('exportFormat', format);
+    alert('设置已保存');
+});
+
+还需要处理输入事件，比如note-title和note-editor的输入，更新时间戳：
+
+document.getElementById('note-title').addEventListener('input', () => {
+    // 更新修改时间
+    const now = new Date();
+    document.getElementById('updated-at').textContent = `修改时间: ${now.toLocaleString()}`;
+});
+
+document.getElementById('note-editor').addEventListener('input', () => {
+    const now = new Date();
+    document.getElementById('updated-at').textContent = `修改时间: ${now.toLocaleString()}`;
+});
+
+可能还需要处理初始时间戳，比如当页面加载时，如果存在保存的笔记，显示创建时间。
+
+不过用户可能希望这些逻辑都包含在代码中，所以需要整合所有部分。
+
+现在，将这些代码整合成一个完整的JavaScript文件，注意处理所有元素的事件绑定，并确保逻辑正确。
+
+需要检查是否有遗漏的元素，比如导出设置页面的按钮是否正确绑定事件，以及页面切换是否正确。
+
+最后，确保代码没有使用任何外部库，只使用纯JavaScript，并且符合用户的要求。
+</think>
+
+```javascript
+document.addEventListener('DOMContentLoaded', () => {
+    // 页面切换逻辑
+    document.querySelectorAll('[data-role="switch-page"]').forEach(button => {
+        button.addEventListener('click', () => {
+            const page = button.dataset.page;
+            document.querySelectorAll('.page').forEach(p => 
+                p.classList.remove('active')
+            );
+            document.querySelector(`.page[data-page="${page}"]`).classList.add('active');
+        });
+    });
+
+    // 新建笔记按钮
+    document.getElementById('new-note-btn').addEventListener('click', () => {
+        document.querySelectorAll('.page').forEach(p => 
+            p.classList.remove('active')
+        );
+        document.querySelector('.page[data-page="main"]').classList.add('active');
+        document.getElementById('note-title').value = '';
+        document.getElementById('note-editor').innerHTML = '';
+        document.getElementById('created-at').textContent = '创建时间: --';
+        document.getElementById('updated-at').textContent = '修改时间: --';
+    });
+
+    // 导出设置保存
+    document.getElementById('save-export-settings').addEventListener('click', () => {
+        const format = document.getElementById('export-format').value;
+        localStorage.setItem('exportFormat', format);
+        alert('导出设置已保存');
+    });
+
+    // 导出操作
+    document.getElementById('export-notes-btn').addEventListener('click', () => {
+        const format = document.getElementById('export-format').value;
+        const title = document.getElementById('note-title').value;
+        const content = document.getElementById('note-editor').innerHTML;
+        
+        let exportContent;
+        switch (format) {
+            case 'txt':
+                exportContent = `${title}\n\n${content}`;
+                break;
+            case 'md':
+                exportContent = `# ${title}\n\n${content}`;
+                break;
+            case 'pdf':
+                exportContent = 'PDF格式需要专用工具生成\n\n' + content;
+                break;
+            default:
+                exportContent = '未知格式';
+        }
+
+        const blob = new Blob([exportContent], { type: 'text/plain' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = `note.${format}`;
+        link.click();
+    });
+
+    // 保存笔记
+    document.getElementById('save-note-btn').addEventListener('click', () => {
+        const title = document.getElementById('note-title').value.trim();
+        const content = document.getElementById('note-editor').innerHTML;
+        const now = new Date();
+        
+        document.getElementById('created-at').textContent = 
+            `创建时间: ${now.toLocaleString()}`;
+        document.getElementById('updated-at').textContent = 
+            `修改时间: ${now.toLocaleString()}`;
+        
+        alert('笔记已保存');
+    });
+
+    // 删除笔记
+    document.getElementById('delete-note-btn').addEventListener('click', () => {
+        if (confirm('确定要删除此笔记吗？')) {
+            document.getElementById('note-title').value = '';
+            document.getElementById('note-editor').innerHTML = '';
+            document.getElementById('created-at').textContent = '创建时间: --';
+            document.getElementById('updated-at').textContent = '修改时间: --';
+        }
+    });
+
+    // 输入实时更新时间戳
+    document.getElementById('note-title').addEventListener('input', () => {
+        const now = new Date();
+        document.getElementById('updated-at').textContent = 
+            `修改时间: ${now.toLocaleString()}`;
+    });
+
+    document.getElementById('note-editor').addEventListener('input', () => {
+        const now = new Date();
+        document.getElementById('updated-at').textContent = 
+            `修改时间: ${now.toLocaleString()}`;
+    });
+
+    // 页面加载时恢复上次状态
+    const savedFormat = localStorage.getItem('exportFormat') || 'txt';
+    document.getElementById('export-format').value = savedFormat;
+});
+```

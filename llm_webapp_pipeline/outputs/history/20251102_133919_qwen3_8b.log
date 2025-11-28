@@ -1,0 +1,161 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题
+- 导出模块: 支持将笔记导出为常见文件格式（如 .txt 、.md 、.pdf ）
+- 异常处理模块: 处理文件读取异常、删除确认、导出路径权限检查等
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页",
+  "导出设置页"
+]
+
+【页面组件建议】
+[
+  "笔记列表",
+  "编辑区域",
+  "时间戳显示",
+  "导出按钮",
+  "确认对话框"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个语义化的HTML结构，用于他们的Note-App应用。首先，我要仔细理解用户的需求。用户是前端架构工程师，负责根据模块化需求生成HTML。应用名称是Note-App，功能模块包括笔记管理、导出模块和异常处理模块。页面结构建议有三个页面：笔记列表页、笔记编辑页和导出设置页。页面组件建议包括笔记列表、编辑区域、时间戳显示、导出按钮和确认对话框。
+
+首先，我需要确保生成的HTML符合语义化的要求，使用正确的HTML5标签。顶部要有<header>，显示应用标题和常用操作按钮。左侧是<aside>，用于导航或列表，可能用于切换不同的页面或模块。主体部分是<main>，里面包含主要功能区块，每个模块对应一个<section>。每个section需要根据模块的输入输出结构添加相应的输入框、按钮和占位div。所有交互元素必须有唯一的id，并且添加data-role属性，比如创建、修改、删除、导出等。如果有多个页面，在<main>里为每页创建<div class="page" data-page="xxx">结构。不能使用内联事件，也不包含JS逻辑。还要引用外部的CSS和JS文件。
+
+接下来，我需要考虑各个页面的结构。笔记列表页应该包含笔记列表组件，可能有创建按钮，以及每个笔记项的编辑和删除操作。笔记编辑页需要编辑区域，时间戳显示，保存按钮等。导出设置页要有导出按钮和相关设置，可能包括导出格式选择和路径设置。同时，异常处理模块需要处理文件读取异常、删除确认、导出路径权限检查等，这些可能需要确认对话框组件。
+
+在结构上，顶部的<header>应该有应用标题和操作按钮，比如创建笔记的按钮。左侧的<aside>可能有导航链接，切换不同的页面，比如笔记列表、编辑页、导出设置。主体部分的<main>里，每个页面用div.page包裹，data-page属性对应页面名称。每个页面内的section对应不同的模块，比如笔记列表页的section可能包含笔记列表和时间戳显示，而编辑页的section包含编辑区域和保存按钮。
+
+需要为每个交互元素分配唯一的id，比如创建按钮的id可能是#note-create，编辑按钮的id是#note-edit，删除按钮的id是#note-delete。导出按钮的id可能是#export-button，确认对话框的id是#confirm-dialog。每个模块的data-role属性要正确，比如创建类的data-role="create"，修改类的data-role="edit"等。
+
+还要注意，用户提到的异常处理模块，可能需要在删除操作时触发确认对话框，所以确认对话框应该在页面中存在，并且通过data-role或其他属性关联到相应的操作。导出模块可能需要处理导出路径的权限检查，这可能在导出按钮的点击事件中处理，但根据用户要求，不包含JS逻辑，所以可能只需要在HTML中设置相应的结构，比如导出设置页中的输入框用于指定路径。
+
+现在开始组织HTML结构。首先，基本的HTML骨架，包含header、aside、main。在header里放应用标题和操作按钮。aside里放导航链接。main里每个页面用div.page包裹，每个页面内的section对应不同的模块。例如，笔记列表页的div.page有data-page="note-list"，里面包含section.note-list，里面有笔记列表组件，以及创建按钮。编辑页的div.page有data-page="note-edit"，里面包含编辑区域和保存按钮。导出设置页的div.page有data-page="export-settings"，里面包含导出按钮和相关设置。
+
+每个组件需要添加id和data-role。例如，笔记列表中的每个笔记项可能有编辑和删除按钮，它们的data-role分别是edit和delete，并且有唯一的id。确认对话框可能在某个页面中，比如删除操作时显示，所以需要在main中包含一个div#confirm-dialog，可能在某个页面内，或者全局存在，但根据用户要求，可能每个页面都有自己的结构。
+
+需要确保所有交互元素都有唯一的id，比如导出按钮的id是#export-button，导出设置页中的路径输入框id是#export-path。时间戳显示可能在笔记编辑页或笔记列表页中，所以需要在相应的section里添加。
+
+最后，引用外部的CSS和JS文件，确保在head部分正确引入。整个结构要符合语义化，使用正确的标签，比如nav用于导航，section用于模块，article用于笔记项等。需要检查每个部分是否符合用户的要求，特别是模块和页面的层级关系，以及data-role的正确使用。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="note-create" data-role="create">新建笔记</button>
+            <button id="export-button" data-role="export">导出笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav aria-label="页面导航">
+            <button id="page-nav-list" data-page="note-list">笔记列表</button>
+            <button id="page-nav-edit" data-page="note-edit">编辑笔记</button>
+            <button id="page-nav-export" data"page="export-settings">导出设置</button>
+        </nav>
+    </aside>
+
+    <main>
+        <div class="page" data-page="note-list">
+            <section class="note-list" id="note-list-section">
+                <h2>我的笔记</h2>
+                <div id="note-list-items" data-role="list">
+                    <!-- 笔记项将动态插入 -->
+                </div>
+                <div id="note-timestamps" data-role="timestamp">
+                    <p>最后保存时间: <span id="last-save-time"></span></p>
+                    <p>最后修改时间: <span id="last-edit-time"></span></p>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="note-edit">
+            <section class="edit-area" id="edit-section">
+                <h2>编辑笔记</h2>
+                <textarea id="note-content" data-role="edit"></textarea>
+                <div id="edit-controls">
+                    <button id="save-button" data-role="save">保存笔记</button>
+                    <button id="delete-button" data-role="delete">删除笔记</button>
+                </div>
+                <div id="edit-timestamps" data-role="timestamp">
+                    <p>最后保存时间: <span id="edit-save-time"></span></p>
+                </div>
+            </section>
+        </div>
+
+        <div class="page" data-page="export-settings">
+            <section class="export-settings" id="export-section">
+                <h2>导出设置</h2>
+                <div id="export-options">
+                    <label for="export-format">导出格式:</label>
+                    <select id="export-format" data-role="export">
+                        <option value="txt">文本文件 (.txt)</option>
+                        <option value="md">Markdown 文件 (.md)</option>
+                        <option value="pdf">PDF 文件 (.pdf)</option>
+                    </select>
+                    <br><br>
+                    <label for="export-path">保存路径:</label>
+                    <input type="text" id="export-path" data-role="export-path">
+                    <button id="export-confirm" data-role="export">确认导出</button>
+                </div>
+                <div id="export-logs" data-role="log">
+                    <p>导出日志将显示在此处</p>
+                </div>
+            </section>
+        </div>
+
+        <div id="confirm-dialog" class="modal" data-role="confirm">
+            <div class="modal-content">
+                <h3>确认操作</h3>
+                <p id="confirm-message"></p>
+                <div>
+                    <button id="confirm-yes" data-role="confirm">确认</button>
+                    <button id="confirm-no" data-role="cancel">取消</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+```

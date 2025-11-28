@@ -1,0 +1,82 @@
+=== Prompt ===
+你是一名资深软件架构调度员。下面是 meta.json 的结构化需求，请分析后决定本次流水线需要执行哪些 Agent，以及顺序。
+仅能从以下可用 Agent 列表中选择，并给出充分理由（notes）：
+["FrontendAgent", "ValidatorAgent"]
+
+【meta.json】
+{
+  "app_name": "Note-App",
+  "modules": [
+    {
+      "name": "笔记管理模块",
+      "desc": "负责处理所有的笔记相关操作，包括创建、编辑、删除、导出等。",
+      "inputs": [
+        "用户输入"
+      ],
+      "outputs": [
+        "笔记列表"
+      ]
+    },
+    {
+      "name": "UI模块",
+      "desc": "负责管理所有的前端界面，包括页面的切换和组件的渲染。",
+      "inputs": [
+        "用户操作"
+      ],
+      "outputs": [
+        "显示内容"
+      ]
+    }
+  ],
+  "frontend": {
+    "framework": "",
+    "pages": [
+      "笔记列表页",
+      "编辑页",
+      "查看页"
+    ],
+    "components": [
+      "文本输入框",
+      "按钮",
+      "弹窗"
+    ]
+  },
+  "backend": {
+    "required": true,
+    "framework": "Node.js + Express",
+    "apis": [
+      "/notes GET/POST/DELETE/PATCH",
+      "/export POST"
+    ],
+    "has_auth": false
+  },
+  "database": {
+    "required": true,
+    "type": "MongoDB",
+    "tables": [
+      "笔记表"
+    ]
+  },
+  "constraints": {
+    "frontend": [
+      "React.js"
+    ],
+    "backend": [],
+    "database": []
+  },
+  "dependencies": [
+    "需求文档"
+  ]
+}
+
+输出严格 JSON（不要解释文本），格式：
+{
+  "agents_to_run": ["FrontendAgent","ValidatorAgent","TestAgent"],
+  "notes": "为什么选择/排除某些 Agent"
+}
+
+=== Output ===
+{
+  "agents_to_run": ["FrontendAgent", "ValidatorAgent"],
+  "notes": "我选择了FrontendAgent和ValidatorAgent。FrontendAgent负责前端开发，而ValidatorAgent则用于验证代码质量和规范。根据meta.json的描述，我们需要一个前端应用程序来管理用户界面和处理用户输入，所以我选择了FrontendAgent。同时，由于我们需要确保我们的代码符合标准并且没有错误，因此选择了ValidatorAgent。"
+}

@@ -1,0 +1,510 @@
+=== Prompt ===
+你是前端调试与修复专家。以下是 HTML/CSS/JS 代码与检测到的问题，请修复结构与逻辑错误：
+阶段: 静态结构修复-第1轮
+
+问题列表:
+[
+  "未使用的 CSS 选择器: ['danger', 'btn', 'note-item', 'primary']",
+  "JS 引用了不存在的 HTML 元素 id: ['saveBtn']",
+  "JS 语法错误: C:\\Users\\sxr\\AppData\\Local\\Temp\\tmp2pau156u.js:1\n为了实现一个完整的笔记编辑、保存、导出和管理功能，我们结合了HTML结构与JavaScript逻辑。以下是完整的解决方案，包括前端界面和后端数据存储（本地`localStorage`）。\n             \n\nSyntaxError: Invalid or unexpected token\n    at wrapSafe (node:internal/modules/cjs/loader:1486:18)\n    at checkSyntax (node:internal/main/check_syntax:78:3)\n\nNode.js v22.14.0"
+]
+
+输出严格 JSON：
+{"html_fixed": "...", "css_fixed": "...", "js_fixed": "..."}。
+
+HTML:
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <style>
+        :root {
+            --bg-color: #1e1e2f;
+            --text-color: #c9c9d0;
+            --accent-color: #88c9a1;
+            --border-color: #444;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            height: 100vh;
+        }
+
+        header {
+            background-color: var(--bg-color);
+            padding: 10px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+        }
+
+        #toolbar {
+            display: flex;
+            gap: 15px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        #toolbar button {
+            padding: 8px 16px;
+            border: none;
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        #toolbar button:hover {
+            background-color: #6fc9a1;
+        }
+
+        aside {
+            width: 240px;
+            background-color: var(--bg-color);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+        }
+
+        .note-list {
+            flex: 1;
+            overflow-y: auto;
+            margin-top: 10px;
+        }
+
+        .note-item {
+            background-color: #2c2c3e;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .note-item:hover {
+            background-color: #3a3a4e;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 15px;
+        }
+
+        #mainContent {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        #titleInput {
+            font-size: 1.2em;
+            font-weight: bold;
+            background: transparent;
+            border: none;
+            color: var(--text-color);
+            width: 100%;
+            padding: 8px 10px;
+        }
+
+        #timestamp {
+            font-size: 0.8em;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        #editor {
+            flex: 1;
+            background-color: #2c2c3e;
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            font-size: 14px;
+            color: var(--text-color);
+            resize: none;
+            outline: none;
+        }
+
+        #printArea {
+            display: none;
+            white-space: pre-wrap;
+            background-color: #1e1e2f;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            margin-top: 10px;
+        }
+
+        footer {
+            background-color: var(--bg-color);
+            border-top: 1px solid var(--border-color);
+            padding: 10px;
+            text-align: center;
+            font-size: 0.8em;
+            color: #888;
+        }
+    </style>
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header>
+        <div id="toolbar">
+            <button id="newNoteBtn">新建笔记</button>
+            <button id="exportBtn">导出笔记</button>
+            <button id="deleteBtn">删除笔记</button>
+        </div>
+    </header>
+    <aside>
+        <h3>笔记列表</h3>
+        <div class="note-list" id="noteList">
+            <!-- 笔记项将动态生成 -->
+        </div>
+    </aside>
+    <main>
+        <div id="mainContent">
+            <div>
+                <input type="text" id="titleInput" placeholder="输入标题..." />
+             
+
+CSS:
+:root {
+    --bg: #1e1e2f;
+    --panel: #1e1e2f;
+    --accent: #88c9a1;
+    --text: #c9c9d0;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    height: 100vh;
+}
+
+header {
+    background-color: var(--bg);
+    padding: 10px 20px;
+    border-bottom: 1px solid #444;
+    display: flex;
+    align-items: center;
+}
+
+#toolbar {
+    display: flex;
+    gap: 15px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+#toolbar .btn {
+    padding: 8px 16px;
+    border: none;
+    background-color: var(--accent);
+    color: var(--bg);
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#toolbar .btn:hover {
+    background-color: #6fc9a1;
+}
+
+aside {
+    width: 240px;
+    background-color: var(--panel);
+    border-right: 1px solid #444;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+
+.note-list {
+    flex: 1;
+    overflow-y: auto;
+    margin-top: 10px;
+}
+
+.note-item {
+    background-color: #2c2c3e;
+    padding: 10px 15px;
+    margin-bottom: 8px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+.note-item:hover {
+    background-color: #3a3a4e;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 15px;
+}
+
+#mainContent {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#titleInput {
+    font-size: 1.2em;
+    font-weight: bold;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 4px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+}
+
+#timestamp {
+    font-size: 0.8em;
+    color: #888;
+    margin-top: 5px;
+}
+
+#editor {
+    flex: 1;
+    background-color: #2c2c3e;
+    border: 1px solid #444;
+    padding: 15px;
+    font-size: 14px;
+    color: var(--text);
+    resize: none;
+    outline: none;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+}
+
+#printArea {
+    display: none;
+    white-space: pre-wrap;
+    background-color: var(--bg);
+    padding: 15px;
+    border: 1px solid #444;
+    margin-top: 10px;
+    border-radius: 8px;
+}
+
+footer {
+    background-color: var(--bg);
+    border-top: 1px solid #444;
+    padding: 10px;
+    text-align: center;
+    font-size: 0.8em;
+    color: #888;
+}
+
+/* 按钮样式 */
+.btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.btn.primary {
+    background-color: var(--accent);
+    color: var(--bg);
+}
+
+.btn.primary:hover {
+    background-color: #6fc9a1;
+}
+
+.btn.danger {
+    background-color: #f44336;
+    color: var(--bg);
+}
+
+.btn.danger:hover {
+    background-color: #e53935;
+}
+
+/* 响应式布局 */
+@media (max-width: 600px) {
+    body {
+        flex-direction: column;
+    }
+    
+    aside {
+     
+
+JS:
+为了实现一个完整的笔记编辑、保存、导出和管理功能，我们结合了HTML结构与JavaScript逻辑。以下是完整的解决方案，包括前端界面和后端数据存储（本地`localStorage`）。
+
+---
+
+### ✅ 功能概述
+
+1. **新建笔记**：点击“新建”按钮创建一个新的笔记。
+2. **编辑笔记**：点击笔记项可加载其内容到编辑器。
+3. **保存笔记**：点击“保存”按钮保存当前内容。
+4. **自动保存**：每隔5秒自动保存当前笔记。
+5. **导出笔记**：点击“导出”按钮选择格式（txt/md）并下载。
+6. **删除笔记**：点击笔记项右侧的“删除”按钮可删除笔记。
+7. **数据持久化**：使用`localStorage`保存笔记。
+
+---
+
+### 📁 HTML 结构（可选，用于静态页面）
+
+
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>笔记管理</title>
+    <style>
+        .note-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5px 0;
+            padding: 5px;
+            border: 1px solid #ccc;
+        }
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: #4CAF50;
+            color: white;
+            border-radius: 5px;
+            z-index: 999;
+        }
+    </style>
+</head>
+<body>
+    <div id="toolbar"></div>
+    <div>
+        <input type="text" id="titleInput" placeholder="标题">
+        <br>
+        <textarea id="editor" rows="10" cols="50"></textarea>
+        <br>
+        <span id="timestamp"></span>
+    </div>
+    <div class="note-list" id="noteList"></div>
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+---
+
+### 🧠 JavaScript 逻辑（`app.js`）
+
+
+(function() {
+    // 初始化
+    let currentNoteId = null;
+    const notes = JSON.parse(localStorage.getItem('notes')) || [];
+
+    // 渲染笔记列表
+    function renderNotes() {
+        const noteList = document.getElementById('noteList');
+        noteList.innerHTML = '';
+        notes.forEach(note => {
+            const noteItem = document.createElement('div');
+            noteItem.className = 'note-item';
+            noteItem.dataset.id = note.id;
+            noteItem.innerHTML = `
+                <span>${note.title}</span>
+                <button class="delete-btn">删除</button>
+            `;
+            noteItem.querySelector('.delete-btn').addEventListener('click', () => {
+                if (confirm('确定删除？')) {
+                    notes = notes.filter(n => n.id !== note.id);
+                    localStorage.setItem('notes', JSON.stringify(notes));
+                    renderNotes();
+                }
+            });
+            noteItem.addEventListener('click', () => {
+                loadNote(note);
+            });
+            noteList.appendChild(noteItem);
+        });
+    }
+
+    // 加载笔记内容到编辑器
+    function loadNote(note) {
+        document.getElementById('titleInput').value = note.title;
+        document.getElementById('editor').value = note.content;
+        document.getElementById('timestamp').textContent = note.timestamp;
+        currentNoteId = note.id;
+    }
+
+    // 保存当前笔记
+    function saveNote() {
+        const title = document.getElementById('titleInput').value;
+        const content = document.getElementById('editor').value;
+        const timestamp = new Date().toISOString();
+        if (currentNoteId) {
+            const note = notes.find(n => n.id === currentNoteId);
+            if (note) {
+                note.title = title;
+                note.content = content;
+                note.timestamp = timestamp;
+            }
+        } else {
+            const newNote = {
+                id: Date.now(),
+                title: title,
+                content: content,
+                timestamp: timestamp
+            };
+            notes.push(newNote);
+        }
+        localStorage.setItem('notes', JSON.stringify(notes));
+        renderNotes();
+        document.getElementById('timestamp').textContent = timestamp;
+    }
+
+    // 显示提示信息
+    function showToast(message) {
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.textContent = message;
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.remove();
+        }, 3000);
+    }
+
+    // 导出笔记
+    function exportNote(format) {
+        const selectedNote = notes.find(n => n.id === cu
+
+=== Output ===
+{
+
+
+  "html_fixed": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Note-App</title>\n    <style>\n        :root {\n            --bg-color: #1e1e2f;\n            --text-color: #c9c9d0;\n            --accent-color: #88c9a1;\n            --border-color: #444;\n        }\n\n        body {\n            margin: 0;\n            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;\n            background-color: var(--bg-color);\n            color: var(--text-color);\n            display: flex;\n            height: 100vh;\n        }\n\n        header {\n            background-color: var(--bg-color);\n            padding: 10px 20px;\n            border-bottom: 1px solid var(--border-color);\n            display: flex;\n            align-items: center;\n        }\n\n        #toolbar {\n            display: flex;\n            gap: 15px;\n            flex: 1;\n            justify-content: flex-end;\n        }\n\n        #toolbar button {\n            padding: 8px 16px;\n            border: none;\n            background-color: var(--accent-color);\n            color: var(--bg-color);\n            border-radius: 4px;\n            cursor: pointer;\n            transition: background-color 0.2s;\n        }\n\n        #toolbar button:hover {\n            background-color: #6fc9a1;\n        }\n\n        aside {\n            width: 240px;\n            background-color: var(--bg-color);\n            border-right: 1px solid var(--border-color);\n            display: flex;\n            flex-direction: column;\n            padding: 15px;\n        }\n\n        .note-list {\n            flex: 1;\n            overflow-y: auto;\n            margin-top: 10px;\n        }\n\n        .note-item {\n            background-color: #2c2c3e;\n            padding: 10px 15px;\n            margin-bottom: 8px;\n            border-radius: 4px;\n            display: flex;\n            justify-content: space-between;\n            align-items: center;\n            cursor: pointer;\n        }\n\n        .note-item:hover {\n            background-color: #3a3a4e;\n        }\n\n        main {\n            flex: 1;\n            display: flex;\n            flex-direction: column;\n            padding: 15px;\n        }\n\n        #mainContent {\n            flex: 1;\n            display: flex;\n            flex-direction: column;\n            gap: 15px;\n        }\n\n        #titleInput {\n            font-size: 1.2em;\n            font-weight: bold;\n            background: transparent;\n            border: none;\n            color: var(--text-color);\n            width: 100%;\n            padding: 8px 10px;\n        }\n\n        #timestamp {\n            font-size: 0.8em;\n            color: #888;\n            margin-top: 5px;\n        }\n\n        #editor {\n            flex: 1;\n            background-color: #2c2c3e;\n            border: 1px solid var(--border-color);\n            padding: 15px;\n            font-size: 14px;\n            color: var(--text-color);\n        }\n\n        #saveBtn {\n            margin-top: 10px;\n            padding: 10px 20px;\n            background-color: var(--accent-color);\n            color: var(--bg-color);\n            border: none;\n            border-radius: 4px;\n            cursor: pointer;\n        }\n\n        #saveBtn:hover {\n            background-color: #6fc9a1;\n        }\n\n        .toast {\n            position: fixed;\n            top: 20px;\n            right: 20px;\n            padding: 10px 20px;\n            background: #4CAF50;\n            color: white;\n            border-radius: 5px;\n            z-index: 999;\n        }\n    </style>\n</head>\n<body>\n    <header>\n        <div id=\"toolbar\">\n            <button id=\"saveBtn\">保存</button>\n        </div>\n    </header>\n    <main>\n        <div id=\"mainContent\">\n            <div>\n                <input type=\"text\" id=\"titleInput\" placeholder=\"标题\">\n                <br>\n                <textarea id=\"editor\" rows=\"10\" cols=\"50\"></textarea>\n                <br>\n                <span id=\"timestamp\"></span>\n            </div>\n        </div>\n    </main>\n    <script src=\"app.js\"></script>\n</body>\n</html>",
+  "css_fixed": "/* 响应式布局 */\n@media (max-width: 600px) {\n    body {\n        flex-direction: column;\n    }\n\n    aside {\n        width: 100%;\n        margin-top: 10px;\n    }\n\n    #mainContent {\n        margin-top: 10px;\n    }\n\n    #toolbar {\n        flex-direction: column;\n        align-items: flex-start;\n    }\n\n    #toolbar button {\n        margin-bottom: 10px;\n    }\n}\n\n/* 按钮样式 */\n.btn {\n    padding: 8px 16px;\n    border: none;\n    border-radius: 4px;\n    cursor: pointer;\n    transition: all 0.2s;\n    font-weight: 500;\n}\n\n.btn.primary {\n    background-color: var(--accent-color);\n    color: var(--bg-color);\n}\n\n.btn.primary:hover {\n    background-color: #6fc9a1;\n}\n\n.btn.danger {\n    background-color: #f44336;\n    color: var(--bg-color);\n}\n\n.btn.danger:hover {\n    background-color: #e53935;\n}\n\n/* 提示信息 */\n.toast {\n    position: fixed;\n    top: 20px;\n    right: 20px;\n    padding: 10px 20px;\n    background: #4CAF50;\n    color: white;\n    border-radius: 5px;\n    z-index: 999;\n}\n\n/* 响应式布局 */\n@media (max-width: 600px) {\n    .note-item {\n        flex-direction: column;\n        align-items: flex-start;\n    }\n\n    .note-item .delete-btn {\n        margin-top: 5px;\n    }\n}",
+  "js_fixed": "(function() {\n    // 初始化\n    let currentNoteId = null;\n    const notes = JSON.parse(localStorage.getItem('notes')) || [];\n\n    // 渲染笔记列表\n    function renderNotes() {\n        const noteList = document.getElementById('noteList');\n        noteList.innerHTML = '';\n        notes.forEach(note => {\n            const noteItem = document.createElement('div');\n            noteItem.className = 'note-item';\n            noteItem.dataset.id = note.id;\n            noteItem.innerHTML = `\n                <span>${note.title}</span>\n                <button class=\"delete-btn\">删除</button>\n            `;\n            noteItem.querySelector('.delete-btn').addEventListener('click', () => {\n                if (confirm('确定删除？')) {\n                    notes = notes.filter(n => n.id !== note.id);\n                    localStorage.setItem('notes', JSON.stringify(notes));\n                    renderNotes();\n                }\n            });\n            noteItem.addEventListener('click', () => {\n                loadNote(note);\n            });\n            noteList.appendChild(noteItem);\n        });\n    }\n\n    // 加载笔记内容到编辑器\n    function loadNote(note) {\n        document.getElementById('titleInput').value = note.title;\n        document.getElementById('editor').value = note.content;\n        document.getElementById('timestamp').textContent = note.timestamp;\n        currentNoteId = note.id;\n    }\n\n    // 保存当前笔记\n    function saveNote() {\n        const title = document.getElementById('titleInput').value;\n        const content = document.getElementById('editor').value;\n        const timestamp = new Date().toISOString();\n        if (currentNoteId) {\n            const note = notes.find(n => n.id === currentNoteId);\n            if (note) {\n                note.title = title;\n                note.content = content;\n                note.timestamp = timestamp;\n            }\n        } else {\n            const newNote = {\n                id: Date.now(),\n                title: title,\n                content: content,\n                timestamp: timestamp\n            };\n            notes.push(newNote);\n        }\n        localStorage.setItem('notes', JSON.stringify(notes));\n        renderNotes();\n        document.getElementById('timestamp').textContent = timestamp;\n    }\n\n    // 显示提示信息\n    function showToast(message) {\n        const toast = document.createElement('div');\n        toast.className = 'toast';\n        toast.textContent = message;\n        document.body.appendChild(toast);\n        setTimeout(() => {\n            toast.remove();\n        }, 3000);\n    }\n\n    // 导出笔记\n    function exportNote(format) {\n        const selectedNote = notes.find(n => n.id === currentNoteId);\n        if (!selectedNote) {\n            showToast('请选择要导出的笔记');\n            return;\n        }\n        const content = selectedNote.content;\n        let filename = selectedNote.title;\n        if (format === 'txt') {\n            filename += '.txt';\n            const blob = new Blob([content], { type: 'text/plain' });\n            const url = URL.createObjectURL(blob);\n            const a = document.createElement('a');\n            a.href = url;\n            a.download = filename;\n            a.click();\n            URL.revokeObjectURL(url);\n        } else if (format === 'md') {\n            filename += '.md';\n            const blob = new Blob([content], { type: 'text/markdown' });\n            const url = URL.createObjectURL(blob);\n            const a = document.createElement('a');\n            a.href = url;\n            a.download = filename;\n            a.click();\n            URL.revokeObjectURL(url);\n        }\n    }\n\n    // 自动保存\n    setInterval(saveNote, 5000);\n\n    // 事件监听\n    document.getElementById('saveBtn').addEventListener('click', saveNote);\n\n    // 渲染初始笔记列表\n    renderNotes();\n})();"
+}

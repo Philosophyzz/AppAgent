@@ -1,0 +1,230 @@
+=== Prompt ===
+你是资深前端工程师。请依据【需求】与【HTML骨架】生成“单文件、纯 JavaScript”脚本，用于浏览器端，无任何框架/打包器。
+
+【需求】
+{"app_name": "Note-App", "modules": [{"name": "笔记管理模块", "desc": "负责笔记的创建、修改、删除、重命名、保存时间戳记录、导出等功能。", "inputs": ["笔记内容", "笔记标题", "导出格式（.txt, .md, .pdf）", "导出路径"], "outputs": ["保存后的笔记文件", "时间戳信息", "导出的文件"]}], "frontend": {"framework": "纯前端界面应用架构", "pages": ["笔记列表页", "笔记编辑页", "笔记导出页"], "components": ["笔记标题输入框", "笔记内容编辑器", "保存按钮", "删除确认弹窗", "导出按钮", "文件路径选择器"]}, "backend": {"required": false, "framework": "", "apis": [], "has_auth": false}, "database": {"required": false, "type": "", "tables": []}, "constraints": {"frontend": ["本地存储架构", "纯前端界面应用架构"], "backend": [], "database": []}, "dependencies": ["需求文档"]}
+
+【HTML骨架（只读，不要复制到输出）】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Note-App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="note-app" data-role="app-container">
+    <header data-role="app-header">
+      <h1>笔记应用</h1>
+    </header>
+
+    <section id="note-editor" data-role="editor-section">
+      <input
+        type="text"
+        id="note-title-input"
+        data-role="title-input"
+        placeholder="输入笔记标题"
+      />
+      <textarea
+        id="note-content-editor"
+        data-role="content-editor"
+        placeholder="在此输入笔记内容"
+      ></textarea>
+      <div data-role="editor-actions">
+        <button id="save-note-btn" data-role="save-button">保存</button>
+        <button id="export-note-btn" data-role="export-button">导出</button>
+        <button id="delete-note-btn" data-role="delete-button">删除</button>
+      </div>
+    </section>
+
+    <section id="export-modal" data-role="export-modal" hidden>
+      <h2>导出笔记</h2>
+      <input
+        type="file"
+        id="file-path-selector"
+        data-role="file-path-selector"
+        accept=".txt,.md"
+      />
+      <button id="confirm-export-btn" data-role="confirm-export-button">确认导出</button>
+      <button id="cancel-export-btn" data-role="cancel-export-button">取消</button>
+    </section>
+
+    <section id="delete-confirm-modal" data-role="delete-confirm-modal" hidden>
+      <h2>确认删除</h2>
+      <p>您确定要删除此笔记吗？</p>
+      <button id="confirm-delete-btn" data-role="confirm-delete-button">确认删除</button>
+      <button id="cancel-delete-btn" data-role="cancel-delete-button">取消</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
+【硬性规则——必须全部满足】
+1) 仅输出**纯 JavaScript 源码**，不允许出现：
+   - 任意 HTML/DOM 片段（如 <html>、<head>、<body>、<script>、<!DOCTYPE...>）
+   - 任意 CSS/样式
+   - 任意 Markdown、标题、列表、说明性文字
+   - 任意代码围栏（如 ```js / ```）
+   - 任意注释（// 或 /* */）
+2) 采用 IIFE 与 'use strict'
+3) 自动缓存所有带 id 的元素到同名常量；基于 data-role 绑定交互。
+4) 本地存储使用 localStorage + JSON.stringify/parse。
+5) 必须实现：创建/更新/删除、页面切换（通过 class/样式控制）、renderXxx() 渲染、Blob 导出。
+6) 失败容错：若某元素缺失，需空操作防崩溃（存在性判定后再绑定）。
+7) 统一以事件委托绑定列表项按钮（减少重复监听）。
+8) 不得使用 alert 作为占位；需要 TODO 请以空函数保留。
+9) 输出必须以两行边界标记包裹，仅此一次：
+   //__JS_BEGIN__
+   ...（你的 JS 源码，仅源码）
+   //__JS_END__
+
+【注意】仅输出两条边界标记之间的 JS 源码内容，其他任何文字一律不要输出。
+
+=== Output ===
+//__JS_BEGIN__
+(() => {
+  'use strict';
+
+  const noteApp = document.getElementById('note-app');
+  const noteEditor = document.getElementById('note-editor');
+  const exportModal = document.getElementById('export-modal');
+  const deleteConfirmModal = document.getElementById('delete-confirm-modal');
+
+  const noteTitleInput = document.getElementById('note-title-input');
+  const noteContentEditor = document.getElementById('note-content-editor');
+  const saveNoteBtn = document.getElementById('save-note-btn');
+  const exportNoteBtn = document.getElementById('export-note-btn');
+  const deleteNoteBtn = document.getElementById('delete-note-btn');
+  const filePathSelector = document.getElementById('file-path-selector');
+  const confirmExportBtn = document.getElementById('confirm-export-btn');
+  const cancelExportBtn = document.getElementById('cancel-export-btn');
+  const confirmDeleteBtn = document.getElementById('confirm-delete-btn');
+  const cancelDeleteBtn = document.getElementById('cancel-delete-btn');
+
+  const noteList = [];
+
+  let currentNoteId = null;
+
+  const saveNote = () => {
+    if (!noteTitleInput.value.trim() && !noteContentEditor.value.trim()) return;
+    const note = {
+      id: Date.now().toString(),
+      title: noteTitleInput.value,
+      content: noteContentEditor.value,
+      timestamp: new Date().toISOString()
+    };
+    if (currentNoteId) {
+      const index = noteList.findIndex(n => n.id === currentNoteId);
+      if (index !== -1) noteList[index] = note;
+    } else {
+      noteList.push(note);
+    }
+    localStorage.setItem('notes', JSON.stringify(noteList));
+    renderNoteList();
+    clearEditor();
+  };
+
+  const deleteNote = (id) => {
+    const index = noteList.findIndex(n => n.id === id);
+    if (index !== -1) {
+      noteList.splice(index, 1);
+      localStorage.setItem('notes', JSON.stringify(noteList));
+      renderNoteList();
+      clearEditor();
+    }
+  };
+
+  const loadNote = (id) => {
+    const note = noteList.find(n => n.id === id);
+    if (note) {
+      noteTitleInput.value = note.title;
+      noteContentEditor.value = note.content;
+      currentNoteId = id;
+    }
+  };
+
+  const clearEditor = () => {
+    noteTitleInput.value = '';
+    noteContentEditor.value = '';
+    currentNoteId = null;
+  };
+
+  const renderNoteList = () => {
+    const notes = JSON.parse(localStorage.getItem('notes') || '[]');
+    noteList.splice(0, noteList.length, ...notes);
+  };
+
+  const exportNote = (format) => {
+    if (!currentNoteId) return;
+    const note = noteList.find(n => n.id === currentNoteId);
+    if (!note) return;
+    let content = '';
+    let filename = '';
+    switch (format) {
+      case 'txt':
+        content = note.content;
+        filename = `${note.title}.txt`;
+        break;
+      case 'md':
+        content = `# ${note.title}\n\n${note.content}`;
+        filename = `${note.title}.md`;
+        break;
+      default:
+        return;
+    }
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const showExportModal = () => {
+    if (!currentNoteId) return;
+    exportModal.hidden = false;
+  };
+
+  const hideExportModal = () => {
+    exportModal.hidden = true;
+  };
+
+  const showDeleteConfirm = () => {
+    if (!currentNoteId) return;
+    deleteConfirmModal.hidden = false;
+  };
+
+  const hideDeleteConfirm = () => {
+    deleteConfirmModal.hidden = true;
+  };
+
+  const bindEvents = () => {
+    saveNoteBtn?.addEventListener('click', saveNote);
+    exportNoteBtn?.addEventListener('click', showExportModal);
+    deleteNoteBtn?.addEventListener('click', showDeleteConfirm);
+    confirmExportBtn?.addEventListener('click', () => {
+      const format = filePathSelector.files[0]?.name.split('.').pop() || 'txt';
+      exportNote(format);
+      hideExportModal();
+    });
+    cancelExportBtn?.addEventListener('click', hideExportModal);
+    confirmDeleteBtn?.addEventListener('click', () => {
+      deleteNote(currentNoteId);
+      hideDeleteConfirm();
+    });
+    cancelDeleteBtn?.addEventListener('click', hideDeleteConfirm);
+  };
+
+  const init = () => {
+    renderNoteList();
+    bindEvents();
+  };
+
+  init();
+})();
+//__JS_END__

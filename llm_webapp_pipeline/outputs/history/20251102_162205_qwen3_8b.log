@@ -1,0 +1,251 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>WebApp</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>WebApp</h1>
+        <nav>
+            <button id="new-project" data-role="create">新建项目</button>
+            <button id="search-btn" data-role="search">搜索</button>
+        </nav>
+    </header>
+    <aside>
+        <nav id="module-nav">
+            <ul>
+                <li><button id="nav-dashboard" data-role="switch">仪表盘</button></li>
+                <li><button id="nav-users" data-role="switch">用户管理</button></li>
+                <li><button id="nav-reports" data-role="switch">报表中心</button></li>
+            </ul>
+        </nav>
+    </aside>
+    <main>
+        <section id="dashboard-section">
+            <h2>仪表盘</h2>
+            <div class="controls">
+                <input type="text" id="dashboard-filter" placeholder="输入过滤条件" />
+                <button id="dashboard-export" data-role="export">导出数据</button>
+            </div>
+            <div id="dashboard-content" class="content-area"></div>
+        </section>
+        <section id="users-section" class="hidden">
+            <h2>用户管理</h2>
+            <div class="form-group">
+                <input type="text" id="user-name" placeholder="用户名" />
+                <input type="email" id="user-email" placeholder="邮箱" />
+                <button id="user-create" data-role="create">创建用户</button>
+                <button id="user-edit" data,role="edit">修改用户</button>
+                <button id="user-delete" data-role="delete">删除用户</button>
+            </div>
+            <div id="user-list" class="content-area"></div>
+        </section>
+        <section id="reports-section" class="hidden">
+            <h2>报表中心</h2>
+            <div class="form-group">
+                <input type="date" id="report-date" />
+                <select id="report-type">
+                    <option value="daily">日报</option>
+                    <option value="weekly">周报</optio
+
+=== Output ===
+<think>
+好的，我现在需要帮用户生成一个现代化、通用的CSS样式，基于他们提供的HTML结构。首先，我得仔细阅读用户的需求，确保每个点都覆盖到。
+
+用户的目标有六个要点：通用风格、柔和色系、响应式布局、CSS变量、统一按钮和输入框样式，以及不输出解释。首先，我得确定使用CSS变量来定义主题颜色，比如--bg、--accent、--text。这样方便以后主题切换，也符合用户的要求。
+
+接下来是颜色选择。柔和色系的话，可能用浅色背景，比如#f5f7fa，然后accent颜色用淡蓝色#6c94f3，文字颜色深灰色#333。这样看起来比较柔和，不会太刺眼。
+
+然后是响应式布局。用户提到宽度小于600px时堆叠，所以需要媒体查询。在移动端，aside和main应该堆叠，可能用flex布局，改变flex-direction为column。同时，导航按钮可能需要调整布局，比如变成垂直排列。
+
+按钮的样式要统一。用户提供的按钮有不同data-role，但样式应该一致。悬停和激活状态需要不同的效果，比如背景颜色变化，阴影增加。还要注意按钮的圆角和内边距，保持一致。
+
+输入框和区域容器也需要统一风格。输入框要有圆角，边框颜色和背景色，焦点时边框变色。内容区域可能需要内边距和背景色，与整体保持一致。
+
+结构方面，header、aside、main的布局。在桌面端，aside在左边，main在右边，用flex布局。移动端则堆叠。需要确保在不同屏幕尺寸下布局正确。
+
+还要处理隐藏的section，比如用户提供的hidden类，可能用display: none;或者通过JavaScript控制，但CSS中可能不需要特别处理，除非有过渡效果，但用户没提到，所以暂时忽略。
+
+检查所有元素是否应用了变量，比如背景色、文字颜色。确保按钮、输入框、内容区域都使用相同的变量，保持统一。
+
+最后，测试响应式效果，确保在小屏幕时布局正确，元素堆叠，并且样式没有冲突。可能需要调整padding和margin，确保在不同尺寸下阅读体验良好。
+
+现在，把这些思路转化为CSS代码，确保没有注释，只输出CSS。注意使用CSS变量，媒体查询，以及统一的样式规则。可能需要多次调整颜色和间距，确保视觉上的和谐。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #6c94f3;
+    --text: #333;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #fff;
+    border-bottom: 1px solid #ddd;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+nav button:hover {
+    background-color: #5a7df1;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    padding: 1rem;
+    gap: 1rem;
+}
+
+aside {
+    width: 200px;
+    background-color: #fff;
+    border-right: 1px solid #ddd;
+    padding: 1rem;
+}
+
+aside nav ul {
+    list-style: none;
+}
+
+aside nav li {
+    margin-bottom: 0.5rem;
+}
+
+aside nav button {
+    width: 100%;
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    background-color: #f0f4ff;
+    border: 1px solid #e0e6ff;
+    transition: all 0.2s ease;
+}
+
+aside nav button:hover {
+    background-color: #d0d8ff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+main section {
+    flex: 1;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+}
+
+section h2 {
+    margin-bottom: 1rem;
+    color: var(--accent);
+}
+
+.controls {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+input[type="text"], input[type="email"], input[type="date"], select {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+input:focus {
+    border-color: var(--accent);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(108, 148, 243, 0.2);
+}
+
+.content-area {
+    padding: 1rem;
+    background-color: #fafafa;
+    border-radius: 4px;
+}
+
+button[data-role="create"], button[data-role="edit"], button[data-role="delete"], button[data-role="export"], button[data-role="search"] {
+    padding: 0.6rem 1rem;
+    border: none;
+    border-radius: 4px;
+    background-color: var(--accent);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button[data-role="create"]:hover, button[data-role="edit"]:hover, button[data-role="delete"]:hover, button[data-role="export"]:hover, button[data-role="search"]:hover {
+    background-color: #5a7df1;
+}
+
+@media (max-width: 600px) {
+    main {
+        flex-direction: column;
+    }
+    
+    aside {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+    
+    aside nav {
+        margin-bottom: 1rem;
+    }
+    
+    .controls {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

@@ -1,0 +1,98 @@
+=== Prompt ===
+你是一名专业的前端架构工程师，负责根据模块化需求生成语义化 HTML。
+
+【应用名称】
+Note-App
+
+【功能模块】
+- 笔记管理: 支持创建、修改、删除笔记，自动记录保存时间、修改时间，可重命名笔记标题
+- 导出模块: 支持将笔记导出为常见文件格式（如 .txt 、.md 、.pdf ）
+- 错误处理模块: 处理文件读取错误、删除操作确认、导出路径权限检查等异常情况
+
+【页面结构建议】
+[
+  "笔记列表页",
+  "笔记编辑页",
+  "导出设置页"
+]
+
+【页面组件建议】
+[
+  "笔记列表",
+  "编辑器",
+  "文件选择对话框",
+  "时间戳显示",
+  "导出格式选择"
+]
+
+【生成目标】
+1. 生成语义化 HTML5 结构，反映模块与页面层级。
+2. 顶部 <header>：显示应用标题与常用操作按钮。
+3. 左侧 <aside>：用于导航或列表（如模块或页面切换）。
+4. 主体 <main>：包含主要功能区块，每个模块对应一个 <section>。
+   每个 section 应根据模块的输入输出结构，添加相应输入框、按钮、占位 div。
+5. 所有交互元素必须添加唯一 id。
+6. 对应模块操作添加 data-role：
+   - 创建类：data-role="create"
+   - 修改类：data-role="edit"
+   - 删除类：data-role="delete"
+   - 导出类：data-role="export"
+   - 其他操作请根据语义推测（如保存、搜索等）。
+7. 若存在多个页面，请在 <main> 中为每页创建 <div class="page" data-page="xxx"> 结构。
+8. 禁止使用任何内联事件（如 onclick），不包含 JS 逻辑。
+9. 引用外部资源：
+   - <link rel="stylesheet" href="style.css" />
+   - <script src="app.js"></script>
+10. 输出纯 HTML，不包含 Markdown、注释或思考内容。
+
+=== Output ===
+<think>
+好的，我现在需要处理用户提供的关于生成语义化HTML的请求。首先，我要仔细阅读用户的指令，确保完全理解所有要求。用户希望为Note-App应用生成符合模块化需求的HTML结构，包含三个页面：笔记列表页、笔记编辑页和导出设置页。同时，需要遵循特定的页面结构建议，如顶部header、左侧aside、主体main中的各个部分，并且每个模块要有对应的section，每个元素要有唯一的id和data-role属性。
+
+首先，我需要确定页面结构。根据用户的要求，顶部是header，显示应用标题和常用操作按钮。左侧aside用于导航或切换页面，所以可能需要一个导航菜单，链接到不同的页面。主体main部分需要包含三个页面，每个页面用div包裹，并带有data-page属性。每个页面内的内容需要根据对应的模块来组织，比如笔记列表页需要笔记列表组件，编辑页需要编辑器等。
+
+接下来，每个模块需要对应的section元素，并且每个元素要有唯一的id和data-role。例如，创建笔记的按钮应该有data-role="create"，删除按钮是data-role="delete"，导出按钮是data-role="export"。同时，错误处理模块需要处理各种异常情况，可能需要在相关元素上添加data-role="error-handling"或者类似的属性，但用户可能希望将错误处理作为整体模块，而不是每个元素单独处理。
+
+然后，考虑各个页面组件。笔记列表页需要笔记列表组件，可能包括列表项，每个列表项可能有标题、时间戳等。编辑页需要编辑器，可能包括输入框、保存按钮等。导出设置页需要导出格式选择，可能包括下拉菜单或按钮，以及文件选择对话框。
+
+需要注意的是，用户要求禁止使用内联事件，所以所有交互元素不能有onclick，而是通过data-role属性来标识操作类型。同时，必须引用外部的CSS和JS文件，所以需要在head部分添加相应的link和script标签。
+
+现在，我需要组织HTML结构。首先，header部分包含应用标题和操作按钮，比如新建笔记和导出。aside部分可能是一个导航菜单，链接到不同的页面。main部分包含三个页面，每个页面用div包裹，data-page属性对应页面名称。每个页面内的section对应不同的模块，比如笔记列表页的section可能包含笔记列表、时间戳显示等组件。
+
+在笔记列表页的section中，需要包含笔记列表组件，每个列表项可能有标题、修改时间、操作按钮（创建、修改、删除）。每个按钮需要唯一的id和对应的data-role。同时，时间戳显示可能需要一个div来展示保存和修改时间。
+
+编辑页的section需要编辑器组件，可能包括标题输入框、内容区域、保存按钮，以及可能的导出按钮。导出设置页的section需要导出格式选择，可能包括下拉菜单，以及文件选择对话框，还有导出按钮。
+
+需要确保所有交互元素都有唯一的id，比如每个按钮的id是唯一的，比如“note-create-btn”、“note-edit-btn”等。同时，每个模块的data-role属性要正确，比如创建操作的按钮有data-role="create"，删除按钮有data-role="delete"，导出按钮有data-role="export"。
+
+还要处理错误处理模块，可能需要在相关元素上添加data-role="error-handling"，或者在某些操作按钮上添加错误处理相关的属性，但用户可能希望将错误处理作为整体模块，而不是每个元素单独处理，所以可能需要在某个section或组件中添加相应的属性。
+
+最后，确保所有标签正确闭合，结构符合HTML5的语义，比如使用header、aside、main、section、div等标签，并且每个部分都有正确的类名和属性。同时，外部资源的引用要正确，包括CSS和JS文件的链接。
+
+现在，将这些思考整合成一个结构化的HTML文档，确保符合用户的所有要求，包括页面结构、组件、id、data-role属性，以及外部资源的引用。检查是否有遗漏的部分，比如每个页面的div是否正确嵌套，每个模块的section是否正确放置，以及所有交互元素是否都有唯一的id和正确的data-role。
+</think>
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="new-note-btn" data-role="create">新建笔记</button>
+            <button id="export-btn" data-role="export">导出笔记</button>
+        </nav>
+    </header>
+
+    <aside>
+        <nav aria-label="页面导航">
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">编辑笔记</button>
+            <button id="export-page-btn" data
+```

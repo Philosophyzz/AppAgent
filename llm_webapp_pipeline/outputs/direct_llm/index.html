@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Note-App</h1>
+            <button id="addNote">新建笔记</button>
+        </header>
+        <main>
+            <div class="toolbar">
+                <input type="text" id="searchInput" placeholder="搜索笔记...">
+                <button id="exportBtn">导出所有笔记</button>
+            </div>
+            <div class="note-list" id="noteList">
+                <!-- 笔记项将动态生成 -->
+            </div>
+        </main>
+        <footer>
+            <p>© 2023 Note-App</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

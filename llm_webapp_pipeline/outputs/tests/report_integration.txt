@@ -1,0 +1,111 @@
+FAIL outputs/tests/integration.test.js
+  Note-App 集成功能测试
+    ✓ 页面结构完整性检查 (3 ms)
+    ✓ 新建并保存笔记 (21 ms)
+    ✓ 编辑并更新笔记 (7 ms)
+    ✓ 删除笔记（含确认弹窗） (2 ms)
+    ✕ 导出笔记为 .txt 格式 (4 ms)
+    ✕ 导出笔记为 .md 格式 (5 ms)
+    ✕ 导出笔记失败（无写入权限） (10 ms)
+    ✕ 保存笔记时未输入标题 (5 ms)
+    ✕ 保存笔记时未输入内容 (3 ms)
+
+  ● Note-App 集成功能测试 › 导出笔记为 .txt 格式
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "导出成功"
+
+    Number of calls: 0
+
+      128 |     exportBtn.click();
+      129 |
+    > 130 |     expect(alert).toHaveBeenCalledWith("导出成功");
+          |                   ^
+      131 |   });
+      132 |
+      133 |   test("导出笔记为 .md 格式", () => {
+
+      at Object.toHaveBeenCalledWith (outputs/tests/integration.test.js:130:19)
+
+  ● Note-App 集成功能测试 › 导出笔记为 .md 格式
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "导出成功"
+
+    Number of calls: 0
+
+      153 |     exportBtn.click();
+      154 |
+    > 155 |     expect(alert).toHaveBeenCalledWith("导出成功");
+          |                   ^
+      156 |   });
+      157 |
+      158 |   test("导出笔记失败（无写入权限）", () => {
+
+      at Object.toHaveBeenCalledWith (outputs/tests/integration.test.js:155:19)
+
+  ● Note-App 集成功能测试 › 导出笔记失败（无写入权限）
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "导出失败"
+
+    Number of calls: 0
+
+      178 |     exportBtn.click();
+      179 |
+    > 180 |     expect(alert).toHaveBeenCalledWith("导出失败");
+          |                   ^
+      181 |   });
+      182 |
+      183 |   test("保存笔记时未输入标题", () => {
+
+      at Object.toHaveBeenCalledWith (outputs/tests/integration.test.js:180:19)
+
+  ● Note-App 集成功能测试 › 保存笔记时未输入标题
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "请输入标题"
+    Received: "标题和内容不能为空"
+
+    Number of calls: 1
+
+      194 |     saveBtn.click();
+      195 |
+    > 196 |     expect(alert).toHaveBeenCalledWith("请输入标题");
+          |                   ^
+      197 |   });
+      198 |
+      199 |   test("保存笔记时未输入内容", () => {
+
+      at Object.toHaveBeenCalledWith (outputs/tests/integration.test.js:196:19)
+
+  ● Note-App 集成功能测试 › 保存笔记时未输入内容
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "请输入内容"
+    Received
+           1: "标题和内容不能为空"
+           2: "标题和内容不能为空"
+
+    Number of calls: 2
+
+      210 |     saveBtn.click();
+      211 |
+    > 212 |     expect(alert).toHaveBeenCalledWith("请输入内容");
+          |                   ^
+      213 |   });
+      214 | });
+
+      at Object.toHaveBeenCalledWith (outputs/tests/integration.test.js:212:19)
+
+Test Suites: 1 failed, 1 total
+Tests:       5 failed, 4 passed, 9 total
+Snapshots:   0 total
+Time:        0.906 s, estimated 1 s
+Ran all test suites matching outputs/tests/integration.test.js.
+Test results written to: outputs/tests/report_integration.json

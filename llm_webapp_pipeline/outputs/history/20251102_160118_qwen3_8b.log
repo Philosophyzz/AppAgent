@@ -1,0 +1,274 @@
+=== Prompt ===
+你是一名 Web 视觉设计专家，请根据以下 HTML 结构生成现代化、通用的 CSS 样式。
+
+【目标】
+1. 提供通用风格，不依赖具体应用场景。
+2. 采用柔和色系与简洁布局。
+3. 支持 hover/active 状态与响应式布局（宽度 < 600px 时堆叠）。
+4. 使用 CSS 变量（--bg, --accent, --text）定义主题。
+5. 为按钮、输入框、区域容器提供统一风格。
+6. 不输出解释、注释或 Markdown，仅输出 CSS。
+
+【HTML结构参考】
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-App</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header>
+        <h1>Note-App</h1>
+        <nav>
+            <button id="create-note-btn" data-role="create">新建笔记</button>
+            <button id="export-all-btn" data-role="export">导出所有</button>
+        </nav>
+    </header>
+    <aside>
+        <nav>
+            <button id="list-page-btn" data-page="note-list">笔记列表</button>
+            <button id="edit-page-btn" data-page="note-edit">笔记编辑</button>
+        </nav>
+    </aside>
+    <main>
+        <div class="page" data-page="note-list">
+            <section id="note-list-section">
+                <div class="search-container">
+                    <input type="search" id="search-notes" placeholder="搜索笔记..." data-role="search">
+                </div>
+                <div id="note-list" data-role="list">
+                    <!-- 笔记项将在此动态生成 -->
+                </div>
+                <button id="add-note-btn" data-role="create">添加新笔记</button>
+            </section>
+        </div>
+        <div class="page" data-page="note-edit">
+            <section id="note-edit-section">
+                <div class="editor-header">
+                    <input type="text" id="note-title" placeholder="标题" data-role="title">
+                    <div class="time-display" data-role="time">
+                        <span>创建时间: <span id="create-time"></span></span>
+                        <span>修改时间: <span id="update-time"></span></span>
+                    </div>
+                </div>
+                <div class="editor-content">
+                    <textarea id="note-content" data-role="content"></textarea>
+                </div>
+                <div class="actions">
+                    <button id="save-note-btn" data-role="save">保存</button>
+                    <button id="export-btn" data-role="export">导出笔记</button>
+                    <button id="delete-note-btn" data-role="delete">删除
+
+=== Output ===
+<think>
+嗯，用户让我生成一个现代化的CSS样式，基于他们提供的HTML结构。首先，我需要仔细分析他们的需求。他们希望通用风格，不依赖具体应用场景，所以不能针对特定功能做样式，得保持通用性。柔和色系和简洁布局是关键，可能要用低饱和度的颜色，比如浅灰、淡蓝之类的。还要支持hover和active状态，以及响应式布局，当宽度小于600px时堆叠。CSS变量定义主题，包括背景、accent和文本颜色。按钮、输入框、区域容器要统一风格。
+
+首先，我得定义CSS变量，放在:root里，这样方便主题切换。比如--bg设为#f5f7fa，--accent用#4f46e5，--text用#1e293b。然后，全局的body样式要使用这些变量，设置字体、行高、颜色等，确保整体一致。
+
+接下来是布局。响应式方面，需要媒体查询，当宽度小于600px时，侧边栏和内容区域堆叠。可能用flex布局，主容器flex-direction: column，在小屏幕上调整。同时，导航按钮和区域容器要保持简洁，可能用flex布局来排列按钮，或者grid。
+
+按钮的样式要统一，使用变量中的accent颜色，hover和active状态改变背景色和阴影。输入框和textarea也要有统一的边框、内边距、焦点状态。区域容器可能需要内边距、阴影，保持整洁。
+
+注意HTML结构中的各个元素，比如header、aside、main，可能需要不同的布局。header固定在顶部，aside作为侧边栏，main作为主要内容区。在响应式设计中，当屏幕小的时候，aside应该堆叠在main上面或者下方。可能用flex布局，设置flex-direction: column，在小屏幕上调整。
+
+还要检查各个元素的间距，使用rem或百分比，确保响应式。比如按钮之间的间距，输入框的边距，区域容器的padding。同时，确保所有元素在不同屏幕尺寸下都能良好显示，没有布局错乱。
+
+最后，测试一下各个状态，比如hover按钮颜色变化，输入框获得焦点时的边框颜色，以及在小屏幕下的布局是否正确。确保没有遗漏任何元素，比如时间显示部分的样式，可能需要调整字体大小或颜色。
+
+总之，需要综合考虑颜色、布局、响应式、统一风格，同时使用CSS变量方便主题调整。确保所有元素符合用户的要求，没有多余的内容，直接输出CSS代码。
+</think>
+
+:root {
+    --bg: #f5f7fa;
+    --accent: #4f46e5;
+    --text: #1e293b;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background-color: #ffffff;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+header h1 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: var(--text);
+}
+
+nav button {
+    padding: 0.5rem 1rem;
+    margin-left: 0.5rem;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+nav button:hover {
+    background-color: #3b30b3;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    padding: 1rem;
+    overflow: hidden;
+}
+
+.page {
+    flex: 1;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    padding: 1rem;
+    display: none;
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.search-container {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.search-container input {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.search-container input:focus {
+    border-color: var(--accent);
+    outline: none;
+}
+
+#note-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+    overflow-y: auto;
+}
+
+#note-list div {
+    background-color: #f1f5f9;
+    padding: 0.75rem;
+    border-radius: 0.375rem;
+    transition: background-color 0.2s;
+}
+
+#note-list div:hover {
+    background-color: #e2e8f0;
+}
+
+#add-note-btn {
+    margin-top: 1rem;
+}
+
+.editor-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.editor-header input {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+}
+
+.time-display {
+    font-size: 0.9rem;
+    color: #64748b;
+}
+
+.editor-content {
+    flex: 1;
+    margin-bottom: 1rem;
+}
+
+.editor-content textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    min-height: 200px;
+    resize: vertical;
+}
+
+.actions {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
+.actions button {
+    padding: 0.5rem 1rem;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.actions button:hover {
+    background-color: #3b30b3;
+}
+
+@media (max-width: 600px) {
+    main {
+        flex-direction: column;
+    }
+    
+    aside {
+        width: 100%;
+        order: 1;
+    }
+    
+    .page {
+        flex-direction: column;
+    }
+    
+    nav {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .search-container {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
